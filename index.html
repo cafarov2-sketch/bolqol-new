@@ -41,7 +41,7 @@ header{position:sticky;top:0;background:#02182b;padding:12px 20px;display:flex;j
 .layout{max-width:1500px;margin:0 auto;display:flex;gap:20px;padding:22px 16px 42px;align-items:flex-start;justify-content:center}
 aside{width:250px;flex-shrink:0;position:sticky;top:72px}
 .adside{width:200px;flex-shrink:0;position:sticky;top:72px}
-.adbox{background:#fff7ed;border:2px dashed #fdba74;border-radius:16px;padding:28px 12px;text-align:center;color:#9a3412;font-weight:bold;margin:14px 0}
+.adbox{background:#fff7ed;border:2px dashed #fdba74;border-radius:16px;padding:28px 12px;text-align:center;color:#9a3412;font-weight:bold;margin:14px 0;line-height:1.6}
 .adbox small{font-weight:normal}
 .adside .adbox{height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0}
 @media(max-width:1400px){.adside{display:none}}
@@ -118,19 +118,27 @@ h2.mt{margin-top:28px}
 .calc .result{margin-top:10px;font-size:16px;line-height:1.6}
 .calc .result b{color:#15803d}
 .info{background:#fff;border:1px solid #e0f2fe;border-radius:16px;padding:20px;line-height:1.65;box-shadow:0 6px 20px rgba(14,116,233,.10)}
-footer{background:#02182b;color:#bae6fd;text-align:center;padding:28px 18px;font-size:13px;line-height:1.7}
+footer{background:#02182b;color:#bae6fd;text-align:center;padding:28px 18px 90px;font-size:13px;line-height:1.7}
 footer b{color:#fff;font-size:18px}
-.counter{margin-top:10px;font-size:15px;color:#fde68a;font-weight:bold}
+#counter{color:#fde68a;font-weight:bold;font-size:15px;margin:8px 0}
 .modal{display:none;position:fixed;inset:0;background:rgba(2,24,43,.65);z-index:100;align-items:flex-end;justify-content:center}
-.modal.open{display:flex}
-.sheet{background:#fff;width:100%;max-width:440px;border-radius:22px 22px 0 0;padding:22px;text-align:center}
-.sheet h3{color:#082f49;margin-bottom:16px}
-.sharegrid{display:flex;justify-content:center;gap:18px}
-.sharegrid a,.sharegrid button{display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;color:#0c2d4d;font-size:13px;font-weight:bold;background:none;border:none;cursor:pointer}
-.sharegrid .icon{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;color:#fff}
-.wa{background:#25d366}.tg{background:#229ed9}.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}.cp{background:#64748b}
-.sheet .close{margin-top:18px;width:100%;padding:13px;border:none;border-radius:12px;background:#f1f5f9;font-size:15px;font-weight:bold;cursor:pointer;color:#334155}
-.stickyad{display:none}
+.modal.show{display:flex}
+.modal .sheet{background:#fff;width:100%;max-width:460px;border-radius:20px 20px 0 0;padding:22px;text-align:center}
+.modal h3{color:#075985;margin-bottom:16px}
+.sharegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sharegrid button{border:none;border-radius:14px;padding:16px 8px;font-size:16px;font-weight:bold;color:#fff;cursor:pointer}
+.sw{background:#25d366}.st{background:#229ed9}.si{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}.sc{background:#475569}
+.modal .close{margin-top:14px;background:#f1f5f9;border:none;width:100%;padding:13px;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer;color:#334155}
+#stickyAd{display:none}
+@media(max-width:760px){
+.hero h1{font-size:28px}.teams{font-size:18px}
+.layout{flex-direction:column}
+main{order:1;width:100%}
+aside{order:2;width:100%;position:static}
+.date{display:none}
+#stickyAd{display:block;position:fixed;left:0;right:0;bottom:0;background:#fff7ed;border-top:2px dashed #fdba74;text-align:center;padding:14px 44px 14px 12px;font-weight:bold;color:#9a3412;z-index:50}
+#stickyAd button{position:absolute;right:8px;top:8px;border:none;background:#fed7aa;border-radius:50%;width:28px;height:28px;cursor:pointer}
+}
 body.dark{background:#0b1622;color:#e2e8f0}
 body.dark .card,body.dark .side,body.dark .toolbar,body.dark .top3,body.dark .info,body.dark .empty{background:#122334;border-color:#1e3a4c;color:#e2e8f0}
 body.dark .teams,body.dark h2,body.dark .top3 h3{color:#e0f2fe}
@@ -141,16 +149,6 @@ body.dark .side summary{background:#0f2a3d;color:#7dd3fc}
 body.dark .toolbar input,body.dark .toolbar select{background:#0b1622;color:#fff;border-color:#1e4a66}
 body.dark .top3 .item{background:#0f2a3d}
 body.dark .conf{color:#cbd5e1}
-@media(max-width:760px){
-.hero h1{font-size:28px}.teams{font-size:18px}
-.layout{flex-direction:column}
-main{order:1;width:100%}
-aside{order:2;width:100%;position:static}
-.date{display:none}
-body{padding-bottom:58px}
-.stickyad{display:block;position:fixed;left:0;right:0;bottom:0;background:#fff7ed;border-top:2px dashed #fdba74;text-align:center;padding:13px 44px 13px 12px;font-weight:bold;color:#9a3412;z-index:50}
-.stickyad button{position:absolute;right:8px;top:8px;border:none;background:#fed7aa;border-radius:50%;width:28px;height:28px;cursor:pointer}
-}
 </style>
 </head>
 <body>
@@ -247,7 +245,9 @@ body{padding-bottom:58px}
 <div class="big">Seçim: Aris qalib gəlir • 1.25 • Əminlik 84%</div>
 </div>
 <div class="adbox">📢 REKLAM YERİ<br><small>300x250</small></div>
+
 <div class="top3"><h3>🥇 Top 3 etibarlı proqnoz</h3><div id="top3"></div></div>
+
 <div class="toolbar">
 <input id="search" type="text" placeholder="🔍 Komanda axtar... məsələn Galatasaray" oninput="applyFilters()">
 <select id="sort" onchange="sortCards()">
@@ -647,21 +647,21 @@ body{padding-bottom:58px}
 
 <footer>
 <b>⚽ BOLQOL</b><br>
+<div id="counter">👁️ Baxış sayı yüklənir...</div>
 Proqnozlar analizdir, qazanc zəmanəti deyil.<br>
 Məsuliyyətli oynayın • 18+
-<div class="counter">👁️ <span id="viewCount">...</span> baxış</div>
 </footer>
 
-<div class="stickyad" id="stickyAd">📢 REKLAM YERİ 320x50<button onclick="document.getElementById('stickyAd').remove();document.body.style.paddingBottom='0'">✕</button></div>
+<div id="stickyAd">📢 REKLAM YERİ 320x50<button onclick="document.getElementById('stickyAd').remove()">✕</button></div>
 
 <div class="modal" id="shareModal" onclick="if(event.target===this)closeShare()">
 <div class="sheet">
-<h3>Saytı paylaş</h3>
+<h3>📲 Saytı paylaş</h3>
 <div class="sharegrid">
-<a id="shareWa" target="_blank"><span class="icon wa">💬</span>WhatsApp</a>
-<a id="shareTg" target="_blank"><span class="icon tg">✈️</span>Telegram</a>
-<button onclick="shareInsta()"><span class="icon ig">📷</span>Instagram</button>
-<button onclick="copyLink(this)"><span class="icon cp">🔗</span><span id="copyText">Linki kopyala</span></button>
+<button class="sw" onclick="shareTo('whatsapp')">💬 WhatsApp</button>
+<button class="st" onclick="shareTo('telegram')">✈️ Telegram</button>
+<button class="si" onclick="shareTo('instagram')">📸 Instagram</button>
+<button class="sc" onclick="shareTo('copy')">🔗 Linki kopyala</button>
 </div>
 <button class="close" onclick="closeShare()">Bağla</button>
 </div>
@@ -735,28 +735,23 @@ const box=document.getElementById('calcResult');
 if(!a||a<=0){box.textContent='Məbləği yaz, mümkün qazancı hesablayım.';return;}
 box.innerHTML=a+' AZN qoysan, kupon tutsa <b>'+(a*3.82).toFixed(2)+' AZN</b> alarsan. Xalis qazanc: <b>'+(a*3.82-a).toFixed(2)+' AZN</b>.';
 }
-function openShare(){
+function openShare(){document.getElementById('shareModal').classList.add('show');}
+function closeShare(){document.getElementById('shareModal').classList.remove('show');}
+function shareTo(where){
+const url=window.location.href;
 const text='⚽ BOLQOL: Günün 20 proqnozu, ətraflı analizlə';
-const url=window.location.href;
-document.getElementById('shareWa').href='https://wa.me/?text='+encodeURIComponent(text+' '+url);
-document.getElementById('shareTg').href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text);
-document.getElementById('shareModal').classList.add('open');
+if(where==='whatsapp')window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank');
+if(where==='telegram')window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text),'_blank');
+if(where==='instagram'){copyLink(url);alert('Link kopyalandı. Instagram-da hekayəyə və ya bio-ya yapışdır.');window.open('https://www.instagram.com/','_blank');}
+if(where==='copy'){copyLink(url);alert('Link kopyalandı!');}
+closeShare();
 }
-function closeShare(){document.getElementById('shareModal').classList.remove('open');}
-function copyLink(){
-const url=window.location.href;
+function copyLink(url){
 if(navigator.clipboard){navigator.clipboard.writeText(url);}
-document.getElementById('copyText').textContent='Kopyalandı ✓';
-setTimeout(()=>{document.getElementById('copyText').textContent='Linki kopyala';},2000);
-}
-function shareInsta(){
-copyLink();
-alert('Link kopyalandı. Instagramda hekayəyə və ya bioya yapışdır.');
-window.open('https://www.instagram.com/','_blank');
+else{const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}
 }
 function updateCountdown(){
-const now=new Date();
-const next=new Date(now);
+const now=new Date();const next=new Date(now);
 next.setHours(12,0,0,0);
 if(now>=next)next.setDate(next.getDate()+1);
 const diff=next-now;
@@ -766,8 +761,8 @@ document.getElementById('countdown').textContent='⏳ Növbəti proqnozlara: '+h
 updateCountdown();setInterval(updateCountdown,1000);
 fetch('https://bolqol.goatcounter.com/counter/TOTAL.json')
 .then(r=>r.json())
-.then(d=>{document.getElementById('viewCount').textContent=d.count;})
-.catch(()=>{document.getElementById('viewCount').textContent='0';});
+.then(d=>{document.getElementById('counter').textContent='👁️ Ümumi baxış: '+d.count;})
+.catch(()=>{document.getElementById('counter').textContent='';});
 </script>
 <script data-goatcounter="https://bolqol.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
