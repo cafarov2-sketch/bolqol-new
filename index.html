@@ -1,0 +1,21 @@
+<script>
+// Telefonda proqnozlari one kecir, menyunu bagla
+if(window.innerWidth<=760){
+  document.querySelectorAll('.side').forEach(d=>d.removeAttribute('open'));
+  const layout=document.querySelector('.layout');
+  const main=document.querySelector('main');
+  layout.insertBefore(main,layout.firstChild);
+}
+// Proqnozlarin arasina reklam yerleri
+const adHTML='<div style="background:#fff7ed;border:2px dashed #fdba74;border-radius:16px;padding:28px 16px;text-align:center;color:#9a3412;font-weight:bold;margin:14px 0">📢 REKLAM YERİ<br><small style="font-weight:normal">300x250</small></div>';
+const allCards=document.querySelectorAll('#games .card');
+[4,9,14].forEach(i=>{
+  if(allCards[i]) allCards[i].insertAdjacentHTML('afterend',adHTML);
+});
+// Asagida baglana bilen banner (yalniz telefonda)
+if(window.innerWidth<=760){
+  document.body.insertAdjacentHTML('beforeend',
+  '<div id="stickyAd" style="position:fixed;left:0;right:0;bottom:0;background:#fff7ed;border-top:2px dashed #fdba74;text-align:center;padding:12px 40px 12px 12px;font-weight:bold;color:#9a3412;z-index:50">📢 REKLAM YERİ 320x50<button onclick="document.getElementById(\'stickyAd\').remove()" style="position:absolute;right:8px;top:8px;border:none;background:#fed7aa;border-radius:50%;width:28px;height:28px;cursor:pointer">✕</button></div>');
+  document.body.style.paddingBottom='60px';
+}
+</script>
