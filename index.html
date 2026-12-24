@@ -16,39 +16,43 @@
 <meta name="twitter:card" content="summary">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#eaf3fd 0%,#eef2f7 320px,#eef2f7 100%);color:#0c2d4d;min-height:100vh;position:relative}
-body::before{content:"⚽";position:fixed;right:-120px;top:180px;font-size:520px;opacity:.07;pointer-events:none;z-index:0;transform:rotate(-18deg)}
-body::after{content:"⚽";position:fixed;left:-160px;bottom:-80px;font-size:420px;opacity:.05;pointer-events:none;z-index:0;transform:rotate(24deg)}
+body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#dcecff 0%,#eaf4ff 260px,#f4f9ff 620px,#eef5fd 100%);color:#12365e;min-height:100vh;position:relative}
+body::before{content:"⚽";position:fixed;right:-130px;top:200px;font-size:540px;opacity:.08;pointer-events:none;z-index:0;transform:rotate(-18deg);filter:grayscale(.2)}
+body::after{content:"⚽";position:fixed;left:-170px;bottom:-90px;font-size:430px;opacity:.06;pointer-events:none;z-index:0;transform:rotate(24deg)}
 header,section,div,main,aside,footer{position:relative;z-index:1}
-header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;z-index:10;box-shadow:0 2px 12px rgba(15,45,80,.10)}
-.logo{font-size:25px;font-weight:900;letter-spacing:1px;color:#0b2a4a;line-height:1.35;white-space:nowrap;flex-shrink:0}.logo span{color:#1673e6}
+header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);padding:10px 18px;display:flex;justify-content:space-between;align-items:center;z-index:10;box-shadow:0 6px 22px rgba(20,70,140,.13);border-radius:0 0 22px 22px}
+.logo{display:flex;align-items:center;gap:9px;cursor:pointer;flex-shrink:0}
+.logoball{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;background:radial-gradient(circle at 32% 26%,#ffffff,#dbeafe 55%,#93c5fd);box-shadow:0 5px 14px rgba(22,115,230,.35),inset 0 2px 5px #fff,inset 0 -6px 10px rgba(30,90,180,.35);border:2px solid #fff}
+.logotext{font-size:30px;font-weight:900;letter-spacing:.5px;line-height:1;color:#0a2a5e;position:relative;padding-bottom:7px}
+.logotext .qol{background:linear-gradient(90deg,#1673e6,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logotext::after{content:"";position:absolute;left:2px;right:-4px;bottom:0;height:5px;border-radius:50%;background:linear-gradient(90deg,transparent,#1673e6 25%,#38bdf8 75%,transparent);transform:rotate(-2deg)}
 .headright{display:flex;gap:8px;align-items:center}
-.date{font-size:13px;color:#0b2a4a;background:#e8f1fc;border:1px solid #c9def7;padding:6px 12px;border-radius:999px;font-weight:bold}
-.darkbtn{background:#e8f1fc;border:1px solid #c9def7;color:#0b2a4a;font-size:16px;width:36px;height:36px;border-radius:50%;cursor:pointer}
-.hero{background:transparent;text-align:center;padding:18px 16px 16px;color:#0b2a4a}
-.hero .live{display:inline-flex;align-items:center;gap:8px;background:#e8f1fc;color:#1456a0;font-weight:bold;font-size:12px;padding:6px 14px;border-radius:999px;letter-spacing:.6px}
+.date{font-size:13px;color:#0a2a5e;background:#fff;border:1.5px solid #9ec8f5;padding:8px 13px;border-radius:12px;font-weight:bold;box-shadow:0 3px 10px rgba(22,115,230,.12)}
+.darkbtn{background:#eef6ff;border:1.5px solid #c9def7;color:#0a2a5e;font-size:16px;width:38px;height:38px;border-radius:12px;cursor:pointer}
+.hero{background:transparent;text-align:center;padding:20px 16px 16px;color:#0a2a5e}
+.hero .live{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.85);color:#1456a0;font-weight:bold;font-size:12px;padding:7px 15px;border-radius:999px;letter-spacing:.6px;box-shadow:0 4px 14px rgba(22,115,230,.15);border:1px solid #c9def7}
 .hero .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 1.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-.hero h1{font-size:32px;line-height:1.15;margin:10px 0 4px;font-weight:900;letter-spacing:-.5px}
-.hero h1 .gold{color:#1673e6}
-.ticker{background:#fff;color:#334155;overflow:hidden;white-space:nowrap;padding:9px 0;font-size:13px;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
+.hero h1{font-size:34px;line-height:1.15;margin:12px 0 4px;font-weight:900;letter-spacing:-.5px;color:#0a2a5e}
+.hero h1 .gold{background:linear-gradient(90deg,#1673e6,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ticker{background:rgba(255,255,255,.92);color:#334155;overflow:hidden;white-space:nowrap;padding:9px 0;font-size:13px;border-top:1px solid #d7e9fb;border-bottom:1px solid #d7e9fb}
 .ticker .track{display:inline-block;animation:scroll 34s linear infinite}
 .ticker span{margin:0 20px}.ticker i{font-style:normal;color:#1673e6}.ticker b{color:#16a34a}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .layout{max-width:1500px;margin:0 auto;display:flex;gap:20px;padding:22px 16px 42px;align-items:flex-start;justify-content:center}
-aside{width:250px;flex-shrink:0;position:sticky;top:72px}
-.adside{width:200px;flex-shrink:0;position:sticky;top:72px}
+aside{width:250px;flex-shrink:0;position:sticky;top:80px}
+.adside{width:200px;flex-shrink:0;position:sticky;top:80px}
 .adbox{background:#fff7ed;border:2px dashed #fdba74;border-radius:16px;padding:28px 12px;text-align:center;color:#9a3412;font-weight:bold;margin:14px 0;line-height:1.6}
 .adbox small{font-weight:normal}
 .adside .adbox{height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0}
 @media(max-width:1400px){.adside{display:none}}
-.side{background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 4px 16px rgba(15,45,80,.07);margin-bottom:16px;overflow:hidden}
-.side summary{cursor:pointer;list-style:none;padding:15px 16px;font-size:15px;font-weight:bold;text-transform:uppercase;letter-spacing:.6px;color:#0b2a4a;display:flex;justify-content:space-between;align-items:center;background:#f8fafc}
+.side{background:rgba(255,255,255,.97);border:1px solid #dbeafe;border-radius:20px;box-shadow:0 8px 24px rgba(20,70,140,.10);margin-bottom:16px;overflow:hidden}
+.side summary{cursor:pointer;list-style:none;padding:15px 16px;font-size:15px;font-weight:bold;text-transform:uppercase;letter-spacing:.6px;color:#0a2a5e;display:flex;justify-content:space-between;align-items:center;background:#f2f8ff}
 .side summary::-webkit-details-marker{display:none}
 .side summary .arrow{transition:transform .2s;color:#1673e6}
 .side[open] summary .arrow{transform:rotate(180deg)}
 .side .row{padding:8px 10px 12px}
-.side button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:none;font-size:15px;padding:8px 10px;border-radius:10px;cursor:pointer;color:#0c2d4d}
+.side button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:none;font-size:15px;padding:8px 10px;border-radius:10px;cursor:pointer;color:#12365e}
 .side button:hover{background:#eff6ff}
 .side button.active{background:#dcfce7;color:#15803d;font-weight:bold}
 .flag{width:24px;height:17px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex-shrink:0}
@@ -64,27 +68,27 @@ aside{width:250px;flex-shrink:0;position:sticky;top:72px}
 .b-copa{background:radial-gradient(circle at 32% 26%,#fca5a5,#7f1d1d 72%)}
 .b-afcon{background:radial-gradient(circle at 32% 26%,#86efac,#713f12 78%);font-size:8px}
 main{flex:1;min-width:0;max-width:760px}
-h2{font-size:23px;margin:4px 0 14px;color:#0b2a4a;border-left:5px solid #1673e6;padding-left:10px}
-h2.mt{margin-top:28px}
-.banko{background:#eef2f7;color:#000;border-radius:18px;padding:22px;box-shadow:0 4px 16px rgba(15,45,80,.07);margin-bottom:16px;border:2px solid #f5d67b}
+h2{font-size:24px;margin:4px 0 14px;color:#0a2a5e;border-left:5px solid #1673e6;padding-left:10px}
+h2.mt{margin-top:30px}
+.banko{background:rgba(255,255,255,.97);color:#000;border-radius:20px;padding:22px;box-shadow:0 10px 28px rgba(20,70,140,.12);margin-bottom:16px;border:2px solid #f5d67b}
 .banko .label{color:#dc2626;font-weight:900;letter-spacing:1px;font-size:20px;margin-bottom:14px}
-.krow{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;margin:8px 0;font-size:15px}
+.krow{display:flex;justify-content:space-between;gap:10px;background:#f8fbff;border:1px solid #dbeafe;border-radius:12px;padding:12px 14px;margin:8px 0;font-size:15px}
 .krow .game{color:#000;font-weight:bold}
 .krow .pick2{color:#1673e6;font-weight:bold}
 .krow .kodd{color:#dc2626;font-weight:900;white-space:nowrap}
-.banko .total2{margin-top:14px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px;text-align:center;font-size:17px;color:#000}
+.banko .total2{margin-top:14px;background:#f8fbff;border:1px solid #dbeafe;border-radius:12px;padding:12px;text-align:center;font-size:17px;color:#000}
 .banko .total2 b{color:#dc2626;font-size:23px}
-.top3{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(15,45,80,.07);margin-bottom:16px}
-.top3 h3{color:#0b2a4a;margin-bottom:10px}
+.top3{background:rgba(255,255,255,.97);border:1px solid #dbeafe;border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(20,70,140,.10);margin-bottom:16px}
+.top3 h3{color:#0a2a5e;margin-bottom:10px}
 .top3 .item{display:flex;justify-content:space-between;gap:10px;padding:10px;border-radius:10px;background:#eff6ff;margin:8px 0;cursor:pointer;font-size:14px}
 .top3 .item b{color:#15803d;white-space:nowrap}
-.toolbar{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:14px;box-shadow:0 4px 16px rgba(15,45,80,.07);margin-bottom:16px}
+.toolbar{background:rgba(255,255,255,.97);border:1px solid #dbeafe;border-radius:20px;padding:14px;box-shadow:0 8px 24px rgba(20,70,140,.10);margin-bottom:16px}
 .toolbar input{width:100%;font-size:16px;padding:12px 14px;border:2px solid #bfdbfe;border-radius:12px;outline:none}
-.toolbar select{width:100%;font-size:15px;padding:11px 12px;border:2px solid #bfdbfe;border-radius:12px;margin-top:10px;background:#fff;color:#0c2d4d}
+.toolbar select{width:100%;font-size:15px;padding:11px 12px;border:2px solid #bfdbfe;border-radius:12px;margin-top:10px;background:#fff;color:#12365e}
 .timebtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .timebtns button{background:#f1f5f9;border:1px solid #e2e8f0;color:#334155;font-weight:bold;font-size:14px;padding:8px 14px;border-radius:999px;cursor:pointer}
 .timebtns button.active{background:#1673e6;color:#fff;border-color:#1673e6}
-.card{background:rgba(255,255,255,.96);border:1px solid #e2e8f0;border-top:4px solid #1673e6;border-radius:18px;margin:14px 0;box-shadow:0 6px 20px rgba(15,45,80,.08);overflow:hidden}
+.card{background:rgba(255,255,255,.97);border:1px solid #dbeafe;border-top:4px solid #1673e6;border-radius:20px;margin:14px 0;box-shadow:0 10px 28px rgba(20,70,140,.12);overflow:hidden}
 .card.main-game{border-top-color:#f59e0b}
 .card summary{cursor:pointer;padding:18px;list-style:none;position:relative}
 .card summary::-webkit-details-marker{display:none}
@@ -93,8 +97,8 @@ h2.mt{margin-top:28px}
 .top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px;padding-right:44px}
 .league{font-size:11px;font-weight:bold;color:#1456a0;background:#e8f1fc;padding:4px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .time{background:#f1f5f9;color:#475569;font-weight:bold;padding:4px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
-.teams{font-size:20px;font-weight:800;margin-bottom:12px;color:#0b2a4a;text-align:center}
-.num{display:inline-block;background:#0b2a4a;color:#fbbf24;font-size:13px;font-weight:900;border-radius:8px;padding:3px 8px;margin-right:8px;vertical-align:2px}
+.teams{font-size:20px;font-weight:800;margin-bottom:12px;color:#0a2a5e;text-align:center}
+.num{display:inline-block;background:#0a2a5e;color:#fbbf24;font-size:13px;font-weight:900;border-radius:8px;padding:3px 8px;margin-right:8px;vertical-align:2px}
 .pick{display:flex;justify-content:space-between;gap:10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;font-size:15px}
 .pick b{color:#1456a0}
 .odds{font-weight:900;color:#b45309;white-space:nowrap}
@@ -106,46 +110,50 @@ h2.mt{margin-top:28px}
 .body{padding:0 18px 18px;line-height:1.75;font-size:15px;color:#1e3a4c}
 .body p{margin:12px 0}
 .body .alt{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px}
-.empty{display:none;background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:26px;text-align:center;color:#64748b}
-.info{background:rgba(255,255,255,.96);border:1px solid #e2e8f0;border-radius:18px;padding:20px;line-height:1.65;box-shadow:0 6px 20px rgba(15,45,80,.08)}
-.news-main{background:#fff;border:1px solid #e2e8f0;border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(15,45,80,.14);margin-bottom:14px}
+.empty{display:none;background:#fff;border:1px solid #dbeafe;border-radius:20px;padding:26px;text-align:center;color:#64748b}
+.info{background:rgba(255,255,255,.97);border:1px solid #dbeafe;border-radius:20px;padding:20px;line-height:1.65;box-shadow:0 10px 28px rgba(20,70,140,.12)}
+.news-main{background:rgba(255,255,255,.97);border:1px solid #dbeafe;border-radius:22px;overflow:hidden;box-shadow:0 12px 32px rgba(20,70,140,.16);margin-bottom:14px}
 .news-main img{width:100%;height:230px;object-fit:cover;display:block;background:#dbeafe}
-.news-main .nbody{padding:18px}
-.news-main h3{font-size:21px;color:#0b2a4a;margin:9px 0 7px}
-.news-main p{color:#475569;line-height:1.7;font-size:15px}
-.ntag{display:inline-block;font-size:11px;font-weight:900;color:#fff;background:linear-gradient(135deg,#38bdf8,#1673e6);padding:5px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px;box-shadow:0 3px 8px rgba(22,115,230,.35)}
-.ntag.gold{background:linear-gradient(135deg,#fbbf24,#d97706);box-shadow:0 3px 8px rgba(217,119,6,.35)}
-.ntag.green{background:linear-gradient(135deg,#4ade80,#16a34a);box-shadow:0 3px 8px rgba(22,163,74,.35)}
-.ntag.red{background:linear-gradient(135deg,#fb923c,#dc2626);box-shadow:0 3px 8px rgba(220,38,38,.35)}
-.news-item{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.97);border:1px solid #e2e8f0;border-radius:20px;padding:18px;box-shadow:0 10px 28px rgba(15,45,80,.12);margin:14px 0}
-.nicon{width:72px;height:72px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:38px;flex-shrink:0;border:2px solid rgba(255,255,255,.75);text-shadow:0 2px 6px rgba(0,0,0,.25)}
-.nicon.gold{background:linear-gradient(145deg,#fde68a,#f59e0b 55%,#b45309);box-shadow:0 10px 22px rgba(245,158,11,.45),inset 0 2px 6px rgba(255,255,255,.8),inset 0 -6px 12px rgba(146,64,14,.45)}
-.nicon.green{background:linear-gradient(145deg,#bbf7d0,#22c55e 55%,#15803d);box-shadow:0 10px 22px rgba(34,197,94,.45),inset 0 2px 6px rgba(255,255,255,.8),inset 0 -6px 12px rgba(20,83,45,.45)}
-.nicon.red{background:linear-gradient(145deg,#fed7aa,#f97316 50%,#dc2626);box-shadow:0 10px 22px rgba(249,115,22,.45),inset 0 2px 6px rgba(255,255,255,.8),inset 0 -6px 12px rgba(127,29,29,.45)}
-.news-item h3{font-size:17px;color:#0b2a4a;margin:8px 0 5px}
-.news-item p{color:#475569;line-height:1.65;font-size:14px}
-footer{background:#0b2a4a;color:#bfdbfe;text-align:center;padding:28px 18px 90px;font-size:13px;line-height:1.7}
+.news-main .nbody{padding:20px;position:relative;overflow:hidden}
+.news-main .nbody::after{content:"⚽";position:absolute;right:-45px;top:8px;font-size:210px;opacity:.09;pointer-events:none}
+.news-main h3{font-size:28px;line-height:1.2;color:#0a2a5e;margin:10px 0 8px;position:relative;z-index:1}
+.news-main p{color:#31567f;line-height:1.7;font-size:15px;position:relative;z-index:1}
+.ntag{display:inline-block;font-size:11px;font-weight:900;color:#1456a0;background:#dbeafe;padding:5px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px;position:relative;z-index:1}
+.ntag.gold{color:#b45309;background:#fef3c7}
+.ntag.green{color:#15803d;background:#dcfce7}
+.ntag.red{color:#c2410c;background:#ffedd5}
+.news-item{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.97);border:1px solid #dbeafe;border-radius:22px;padding:18px;box-shadow:0 12px 32px rgba(20,70,140,.14);margin:14px 0}
+.nicon{width:82px;height:82px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:44px;flex-shrink:0;border:2px solid rgba(255,255,255,.85);text-shadow:0 2px 6px rgba(0,0,0,.25)}
+.nicon.gold{background:linear-gradient(145deg,#fde68a,#f59e0b 55%,#b45309);box-shadow:0 12px 26px rgba(245,158,11,.5),inset 0 2px 6px rgba(255,255,255,.9),inset 0 -8px 14px rgba(146,64,14,.5)}
+.nicon.green{background:linear-gradient(145deg,#bbf7d0,#22c55e 55%,#15803d);box-shadow:0 12px 26px rgba(34,197,94,.5),inset 0 2px 6px rgba(255,255,255,.9),inset 0 -8px 14px rgba(20,83,45,.5)}
+.nicon.red{background:linear-gradient(145deg,#fed7aa,#f97316 50%,#dc2626);box-shadow:0 12px 26px rgba(249,115,22,.5),inset 0 2px 6px rgba(255,255,255,.9),inset 0 -8px 14px rgba(127,29,29,.5)}
+.news-item h3{font-size:18px;color:#0a2a5e;margin:8px 0 5px}
+.news-item p{color:#31567f;line-height:1.65;font-size:14px}
+footer{background:#0a2a5e;color:#bfdbfe;text-align:center;padding:28px 18px 90px;font-size:13px;line-height:1.7;border-radius:22px 22px 0 0}
 footer b{color:#fff;font-size:18px}
 #counter{color:#fde68a;font-weight:bold;font-size:15px;margin:8px 0}
 #stickyAd{display:none}
 @media(max-width:760px){
-.hero h1{font-size:27px}.teams{font-size:18px}
+.hero h1{font-size:28px}.teams{font-size:18px}
+.logotext{font-size:26px}.logoball{width:42px;height:42px;font-size:31px}
+.date{font-size:12px;padding:7px 10px}
 .layout{flex-direction:column}
 main{order:1;width:100%}
 aside{order:2;width:100%;position:static}
 .news-main img{height:190px}
-.nicon{width:62px;height:62px;font-size:33px;border-radius:17px}
+.news-main h3{font-size:25px}
+.nicon{width:70px;height:70px;font-size:38px;border-radius:19px}
 body::before{font-size:380px;right:-150px}
 #stickyAd{display:block;position:fixed;left:0;right:0;bottom:0;background:#fff7ed;border-top:2px dashed #fdba74;text-align:center;padding:14px 44px 14px 12px;font-weight:bold;color:#9a3412;z-index:50}
 #stickyAd button{position:absolute;right:8px;top:8px;border:none;background:#fed7aa;border-radius:50%;width:28px;height:28px;cursor:pointer}
 }
 body.dark{background:linear-gradient(180deg,#0f2233,#0b1622);color:#e2e8f0}
-body.dark header{background:rgba(15,34,51,.94)}
-body.dark .logo{color:#fff}
+body.dark header{background:rgba(15,34,51,.96)}
+body.dark .logotext{color:#fff}
 body.dark .hero{color:#fff}
 body.dark .hero h1{color:#fff}
 body.dark .ticker{background:#0f2233;color:#cbd5e1;border-color:#1e3a4c}
-body.dark .card,body.dark .side,body.dark .toolbar,body.dark .top3,body.dark .info,body.dark .empty,body.dark .news-main,body.dark .news-item{background:#122334;border-color:#1e3a4c;color:#e2e8f0}
+body.dark .card,body.dark .side,body.dark .toolbar,body.dark .top3,body.dark .info,body.dark .empty,body.dark .news-main,body.dark .news-item,body.dark .banko{background:#122334;border-color:#1e3a4c;color:#e2e8f0}
 body.dark .teams,body.dark h2,body.dark .top3 h3,body.dark .news-main h3,body.dark .news-item h3{color:#e0f2fe}
 body.dark .body,body.dark .news-main p,body.dark .news-item p{color:#cbd5e1}
 body.dark .body .alt{background:#0f2a3d;border-color:#1e4a66}
@@ -154,10 +162,12 @@ body.dark .side summary{background:#0f2a3d;color:#7dd3fc}
 body.dark .toolbar input,body.dark .toolbar select{background:#0b1622;color:#fff;border-color:#1e4a66}
 body.dark .top3 .item{background:#0f2a3d}
 body.dark .conf{color:#cbd5e1}
+body.dark .krow,body.dark .banko .total2{background:#0f2a3d;border-color:#1e4a66;color:#e2e8f0}
+body.dark .krow .game{color:#e2e8f0}
 </style>
 </head>
 <body>
-<header><div class="logo" onclick="location.reload()" style="cursor:pointer">⚽ BOL<span>QOL</span></div><div class="headright"><div class="date">24 Dekabr 2026</div><button class="darkbtn" onclick="toggleDark()" title="Qaranlıq rejim">🌙</button></div></header>
+<header><div class="logo" onclick="location.reload()"><span class="logoball">⚽</span><span class="logotext">BOL<span class="qol">QOL</span></span></div><div class="headright"><div class="date">📅 24 Dekabr 2026</div><button class="darkbtn" onclick="toggleDark()" title="Qaranlıq rejim">🌙</button></div></header>
 <section class="hero">
 <div class="live"><span class="dot"></span> GÜNÜN 20 OYUNU HAZIRDIR</div>
 <h1>QOLUNUZ <span class="gold">BOL OLSUN</span></h1>
@@ -612,7 +622,7 @@ body.dark .conf{color:#cbd5e1}
 <div class="news-main">
 <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&q=80&auto=format&fit=crop" alt="Futbol stadionu" onerror="this.style.display='none'">
 <div class="nbody">
-<span class="ntag">Türkiyə Kuboku</span>
+<span class="ntag">🏆 Türkiyə Kuboku</span>
 <h3>Galatasaray 7-0 qalib gəldi</h3>
 <p>Galatasaray kubokda Muş Sporu 7-0 hesabı ilə keçdi və növbəti mərhələyə yüksəldi. Oyun demək olar bir qapıya keçdi, fərq ilk hissədən böyük idi. Gənc oyunçular da özünü göstərdi və azarkeşlər oyundan razı qaldı. Növbəti rəqib sabah püşkatmada bilinəcək.</p>
 </div>
@@ -620,7 +630,7 @@ body.dark .conf{color:#cbd5e1}
 <div class="news-item">
 <div class="nicon gold">🏆</div>
 <div>
-<span class="ntag gold">Səudiyyə</span>
+<span class="ntag gold">Səudiyyə Liqası</span>
 <h3>Al-Nassr Super Kuboku qazandı</h3>
 <p>Al-Nassr finalda Al-Ahlini 3-1 hesabı ilə uddu və kuboku qaldırdı. Ronaldo yenə qol vurdu və oyunun əsas fiqurlarından oldu. Al-Ahli bir ara hesabı bərabərləşdirsə də, son dəqiqələrdə üstünlük yenə Al-Nassrda idi. Bu qələbə komandaya mövsümün davamı üçün böyük inam verəcək.</p>
 </div>
@@ -628,7 +638,7 @@ body.dark .conf{color:#cbd5e1}
 <div class="news-item">
 <div class="nicon green">🎟️</div>
 <div>
-<span class="ntag green">BOLQOL</span>
+<span class="ntag green">Kupon nəticəsi</span>
 <h3>Dünənki kupon tutdu</h3>
 <p>Dünənki 4.21 əmsallı kuponumuz tam tutdu. Aris, PAOK, Alanyaspor və Zamalek hamısı qalib gəldi. Ümumilikdə 20 proqnozdan 12-si tutdu, 8-i tutmadı. Bütün nəticələr şəffaflıq üçün aşağıda arxivdə saxlanılır.</p>
 </div>
@@ -636,7 +646,7 @@ body.dark .conf{color:#cbd5e1}
 <div class="news-item">
 <div class="nicon red">🔥</div>
 <div>
-<span class="ntag red">Bu gün</span>
+<span class="ntag red">Mərakeş Liqası</span>
 <h3>Kasablanka derbisi bu axşamdır</h3>
 <p>Bu gün saat 22:00-da Raja ilə Wydad üz-üzə gələcək. Bu oyun Mərakeş futbolunun ən böyük derbisidir və stadionda böyük ab-hava gözlənilir. Güclər bir-birinə yaxındır, heç kim uduzmaq istəmir. Bizim proqnozumuz heç-heçədir, ətraflı analizi yuxarıda 5-ci kartda oxuya bilərsiniz.</p>
 </div>
@@ -708,7 +718,7 @@ const cards=[...document.querySelectorAll('#games .card')];
 const today=new Date();
 const dateStr=String(today.getDate()).padStart(2,'0')+'.'+String(today.getMonth()+1).padStart(2,'0');
 const aylar=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
-document.querySelector('.date').textContent=today.getDate()+' '+aylar[today.getMonth()]+' '+today.getFullYear();
+document.querySelector('.date').textContent='📅 '+today.getDate()+' '+aylar[today.getMonth()]+' '+today.getFullYear();
 cards.forEach((card,i)=>{
 card.dataset.idx=i;
 const t=card.querySelector('.time');if(t)t.textContent=dateStr+' • '+t.textContent;
