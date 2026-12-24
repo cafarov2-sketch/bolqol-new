@@ -10,4 +10,4 @@ jobs:
       - name: Send
         env:
           TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-        run: curl -s -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" -d chat_id=@bolqol -d text="BolQol yoxlama postu. Sistem isleyir!"
+        run: curl -s -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" -d chat_id=@bolqol -d text="⚽ Günün oyunları və analizləri hazırdır 👉 https://bolqol.az/"
