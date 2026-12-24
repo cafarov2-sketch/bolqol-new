@@ -124,6 +124,10 @@ h2.mt{margin-top:30px}
 .ni-green{background:radial-gradient(circle at 32% 26%,#ecfdf5,#86efac 55%,#16a34a)}
 .ni-red{background:radial-gradient(circle at 32% 26%,#fff1f2,#fda4af 55%,#dc2626)}
 .ni-blue{background:radial-gradient(circle at 32% 26%,#eff6ff,#93c5fd 55%,#1673e6)}
+.nicon svg{width:66px;height:66px}
+.flameball{position:relative;display:flex;align-items:center;justify-content:center}
+.flameball .fl{font-size:64px;line-height:1}
+.flameball .bl{position:absolute;font-size:36px;bottom:2px;right:-4px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}
 .news-item h3{font-size:18px;color:#0a2a5e;margin:8px 0 5px}
 .news-item p{color:#31567f;line-height:1.65;font-size:14px}
 footer{background:#0a2a5e;color:#bfdbfe;text-align:center;padding:28px 18px 90px;font-size:13px;line-height:1.7;border-radius:22px 22px 0 0}
@@ -138,7 +142,7 @@ header{padding:8px 12px;gap:6px}.logo{padding-bottom:7px}.logorow{gap:6px}
 .hero h1{font-size:28px}.teams{font-size:18px}.layout{flex-direction:column}
 main{order:1;width:100%}aside{order:2;width:100%;position:static}
 .news-main img{height:200px}.news-main h3{font-size:25px}
-.nicon{width:82px;height:82px;font-size:43px}body::before{font-size:380px;right:-150px}
+.nicon{width:82px;height:82px;font-size:43px}.nicon svg{width:56px;height:56px}body::before{font-size:380px;right:-150px}
 #stickyAd{display:block;position:fixed;left:0;right:0;bottom:0;background:#fff7ed;border-top:2px dashed #fdba74;text-align:center;padding:14px 44px 14px 12px;font-weight:bold;color:#9a3412;z-index:50}
 #stickyAd button{position:absolute;right:8px;top:8px;border:none;background:#fed7aa;border-radius:50%;width:28px;height:28px;cursor:pointer}
 }
@@ -208,19 +212,19 @@ body.dark .top3 .item{background:#0f2a3d}body.dark .conf{color:#cbd5e1}body.dark
 <h3>Al Hilal liderdir, derbi 1 yanvardadır</h3>
 <p>Al Hilal Al Riyadhı 4-0 udub xalını 43-ə çatdırdı və Al Nassrdan 3 xal öndədir. İki komanda 1 yanvarda Ər-Riyad derbisində üz-üzə gələcək. Al Nassr qalib gəlsə, xallar bərabərləşəcək, Al Hilal udsa fərq 6-ya çıxacaq.</p></div></div>
 
-<div class="news-item"><div class="nicon ni-gold">🥇</div>
+<div class="news-item"><div class="nicon ni-gold">🏆</div>
 <div><span class="ntag gold">Super Kubok</span><h3>Al-Nassr Super Kuboku qazandı</h3>
 <p>Al-Nassr finalda Al-Ahlini 3-1 hesabı ilə uddu və kuboku qaldırdı. Ronaldo yenə qol vurdu. Komandanın növbəti oyunu 27 dekabrda Asiya Çempionlar Liqasında Al Wasla qarşıdır.</p></div></div>
 
-<div class="news-item"><div class="nicon ni-green">🎽</div>
+<div class="news-item"><div class="nicon ni-green"><svg viewBox="0 0 100 100"><path d="M28 42 L12 18" stroke="#f2c49b" stroke-width="9" stroke-linecap="round"/><path d="M72 42 L88 18" stroke="#f2c49b" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="26" r="11" fill="#3b2a20"/><path d="M30 40 Q50 32 70 40 L76 88 L24 88 Z" fill="#e11d48"/><path d="M50 36 L76 88 L50 88 Z" fill="#facc15"/><text x="50" y="74" font-size="26" font-weight="900" text-anchor="middle" fill="#fff">10</text></svg></div>
 <div><span class="ntag green">Türkiyə Kuboku</span><h3>Galatasaray 7-0 qalib gəldi</h3>
 <p>Galatasaray kubokda Muş Sporu 7-0 hesabı ilə keçdi və növbəti mərhələyə yüksəldi. Oyun demək olar bir qapıya keçdi, gənc oyunçular da özünü göstərdi.</p></div></div>
 
-<div class="news-item"><div class="nicon ni-red">📣</div>
+<div class="news-item"><div class="nicon ni-red"><svg viewBox="0 0 100 100"><path d="M14 22 L34 30 L40 52 L78 62 Q88 65 86 74 L84 80 L30 80 L22 58 Z" fill="#111827"/><path d="M30 80 L84 80 L84 88 L30 88 Z" fill="#f97316"/><circle cx="76" cy="34" r="17" fill="#fff" stroke="#111827" stroke-width="2"/><path d="M76 24 L82 31 L78 39 L69 37 L68 29 Z" fill="#111827"/></svg></div>
 <div><span class="ntag red">Mərakeş Liqası</span><h3>Kasablanka derbisi bu axşamdır</h3>
 <p>Raja ilə Wydad arasındakı derbi Mərakeş futbolunun ən böyük oyunudur. Güclər yaxındır, heç kim uduzmaq istəmir. Bizim proqnozumuz heç-heçə idi.</p></div></div>
 
-<div class="news-item"><div class="nicon ni-blue">🥁</div>
+<div class="news-item"><div class="nicon ni-blue"><span class="flameball"><span class="fl">🔥</span><span class="bl">⚽</span></span></div>
 <div><span class="ntag">İngiltərə</span><h3>Sabah Boxing Day oyunları başlayır</h3>
 <p>25 dekabrda Avropada demək olar oyun yoxdur, amma 26 dekabrdan İngiltərədə Boxing Day turu başlayır. Sabahın proqnozları bu axşam saat 23:00-da saytda olacaq.</p></div></div>
 
