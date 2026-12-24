@@ -625,9 +625,12 @@ try{favs=JSON.parse(localStorage.getItem('bolqolFavs')||'[]');}catch(e){favs=[];
 if(localStorage.getItem('bolqolDark')==='1')document.body.classList.add('dark');
 if(window.innerWidth<=760){document.querySelectorAll('.side').forEach(d=>d.removeAttribute('open'));}
 const cards=[...document.querySelectorAll('#games .card')];
+const today=new Date();
+const dateStr=String(today.getDate()).padStart(2,'0')+'.'+String(today.getMonth()+1).padStart(2,'0');
+document.querySelector('.date').textContent=today.toLocaleDateString('az-AZ',{day:'numeric',month:'long',year:'numeric'});
 cards.forEach((card,i)=>{
 card.dataset.idx=i;
-const t=card.querySelector('.time');if(t)t.textContent='23.12 • '+t.textContent;
+const t=card.querySelector('.time');if(t)t.textContent=dateStr+' • '+t.textContent;
 const conf=parseInt(card.dataset.conf||'65');
 const risk=conf>=75?'<span class="risk-low">Aşağı risk</span>':conf>=65?'<span class="risk-mid">Orta risk</span>':'<span class="risk-high">Yüksək risk</span>';
 const div=document.createElement('div');
