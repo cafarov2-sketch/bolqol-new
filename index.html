@@ -17,7 +17,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#dcecff 0%,#eaf4ff 260px,#f4f9ff 620px,#eef5fd 100%);color:#12365e;min-height:100vh;position:relative}
-body::before{content:"⚽";position:fixed;right:-130px;top:200px;font-size:540px;opacity:.08;pointer-events:none;z-index:0;transform:rotate(-18deg);filter:grayscale(.2)}
+body::before{content:"⚽";position:fixed;right:-130px;top:200px;font-size:540px;opacity:.08;pointer-events:none;z-index:0;transform:rotate(-18deg)}
 body::after{content:"⚽";position:fixed;left:-170px;bottom:-90px;font-size:430px;opacity:.06;pointer-events:none;z-index:0;transform:rotate(24deg)}
 header,section,div,main,aside,footer{position:relative;z-index:1}
 header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:10;box-shadow:0 6px 22px rgba(20,70,140,.13);border-radius:0 0 22px 22px}
@@ -33,11 +33,11 @@ header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:bl
 .headright{display:flex;gap:8px;align-items:center;flex-shrink:0}
 .date{font-size:13px;color:#0a2a5e;background:#fff;border:1.5px solid #9ec8f5;padding:8px 13px;border-radius:12px;font-weight:bold;box-shadow:0 3px 10px rgba(22,115,230,.12);white-space:nowrap}
 .darkbtn{background:#eef6ff;border:1.5px solid #c9def7;color:#0a2a5e;font-size:16px;width:38px;height:38px;border-radius:12px;cursor:pointer;flex-shrink:0}
-.hero{background:transparent;text-align:center;padding:20px 16px 16px;color:#0a2a5e}
+.hero{text-align:center;padding:20px 16px 16px;color:#0a2a5e}
 .hero .live{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.85);color:#1456a0;font-weight:bold;font-size:12px;padding:7px 15px;border-radius:999px;letter-spacing:.6px;box-shadow:0 4px 14px rgba(22,115,230,.15);border:1px solid #c9def7}
 .hero .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 1.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-.hero h1{font-size:34px;line-height:1.15;margin:12px 0 4px;font-weight:900;letter-spacing:-.5px;color:#0a2a5e}
+.hero h1{font-size:34px;line-height:1.15;margin:12px 0 4px;font-weight:900;color:#0a2a5e}
 .hero h1 .gold{background:linear-gradient(90deg,#1673e6,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ticker{background:rgba(255,255,255,.92);color:#334155;overflow:hidden;white-space:nowrap;padding:9px 0;font-size:13px;border-top:1px solid #d7e9fb;border-bottom:1px solid #d7e9fb}
 .ticker .track{display:inline-block;animation:scroll 34s linear infinite}
@@ -61,7 +61,7 @@ aside{width:250px;flex-shrink:0;position:sticky;top:86px}
 .side button.active{background:#dcfce7;color:#15803d;font-weight:bold}
 .flag{width:24px;height:17px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex-shrink:0}
 .flag-sm{width:20px;height:14px;object-fit:cover;border-radius:2px;vertical-align:-2px;margin-right:6px}
-.badge{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#fff;flex-shrink:0;border:2px solid #f5d67b;box-shadow:0 2px 8px rgba(0,0,0,.25);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.badge{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#fff;flex-shrink:0;border:2px solid #f5d67b;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .b-ucl{background:radial-gradient(circle at 32% 26%,#3b82f6,#0a1e5e 72%);font-size:17px}
 .b-uel{background:radial-gradient(circle at 32% 26%,#fdba74,#9a3412 72%)}
 .b-uecl{background:radial-gradient(circle at 32% 26%,#4ade80,#14532d 72%);font-size:8px}
@@ -74,29 +74,28 @@ aside{width:250px;flex-shrink:0;position:sticky;top:86px}
 main{flex:1;min-width:0;max-width:760px}
 h2{font-size:24px;margin:4px 0 14px;color:#0a2a5e;border-left:5px solid #1673e6;padding-left:10px}
 h2.mt{margin-top:30px}
-.banko{background:linear-gradient(160deg,#ffffff 0%,#eef6ff 55%,#e2efff 100%);color:#000;border-radius:20px;padding:22px;box-shadow:0 10px 28px rgba(20,70,140,.12);margin-bottom:16px;border:2px solid #f5d67b}
-.banko .label{color:#dc2626;font-family:"Segoe UI",Arial,Helvetica,sans-serif;font-weight:900;letter-spacing:.4px;font-size:22px;line-height:1.25;margin-bottom:14px}
+.banko{background:linear-gradient(160deg,#ffffff,#eef6ff 55%,#e2efff);color:#000;border-radius:20px;padding:22px;box-shadow:0 10px 28px rgba(20,70,140,.12);margin-bottom:16px;border:2px solid #f5d67b}
+.banko .label{color:#dc2626;font-family:"Segoe UI",Arial,sans-serif;font-weight:900;letter-spacing:.4px;font-size:22px;margin-bottom:14px}
 .krow{background:rgba(255,255,255,.75);border:1px solid #dbeafe;border-radius:12px;padding:12px 14px;margin:8px 0;font-size:15px}
-.krow .game{color:#000;font-weight:bold}
-.krow .pick2{color:#1673e6;font-weight:bold}
-.top3{background:linear-gradient(160deg,#ffffff 0%,#eef6ff 55%,#e2efff 100%);border:1px solid #cfe6ff;border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(20,70,140,.10);margin-bottom:16px}
+.krow .game{color:#000;font-weight:bold}.krow .pick2{color:#1673e6;font-weight:bold}
+.top3,.toolbar,.info{background:linear-gradient(160deg,#ffffff,#eef6ff 55%,#e2efff);border:1px solid #cfe6ff;border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(20,70,140,.10);margin-bottom:16px}
+.info{padding:20px;line-height:1.65}
 .top3 h3{color:#0a2a5e;margin-bottom:10px}
 .top3 .item{display:flex;justify-content:space-between;gap:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,.75);margin:8px 0;cursor:pointer;font-size:14px}
 .top3 .item b{color:#15803d;white-space:nowrap}
-.toolbar{background:linear-gradient(160deg,#ffffff 0%,#eef6ff 55%,#e2efff 100%);border:1px solid #cfe6ff;border-radius:20px;padding:14px;box-shadow:0 8px 24px rgba(20,70,140,.10);margin-bottom:16px}
 .toolbar input{width:100%;font-size:16px;padding:12px 14px;border:2px solid #bfdbfe;border-radius:12px;outline:none}
 .toolbar select{width:100%;font-size:15px;padding:11px 12px;border:2px solid #bfdbfe;border-radius:12px;margin-top:10px;background:#fff;color:#12365e}
 .timebtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .timebtns button{background:#f1f5f9;border:1px solid #e2e8f0;color:#334155;font-weight:bold;font-size:14px;padding:8px 14px;border-radius:999px;cursor:pointer}
 .timebtns button.active{background:#1673e6;color:#fff;border-color:#1673e6}
-.card{background:linear-gradient(160deg,#ffffff 0%,#eef6ff 55%,#e2efff 100%);border:1px solid #cfe6ff;border-top:4px solid #1673e6;border-radius:20px;margin:14px 0;box-shadow:0 10px 28px rgba(20,70,140,.12);overflow:hidden}
+.card{background:linear-gradient(160deg,#ffffff,#eef6ff 55%,#e2efff);border:1px solid #cfe6ff;border-top:4px solid #1673e6;border-radius:20px;margin:14px 0;box-shadow:0 10px 28px rgba(20,70,140,.12);overflow:hidden}
 .card.main-game{border-top-color:#f59e0b}
 .card summary{cursor:pointer;padding:18px;list-style:none;position:relative}
 .card summary::-webkit-details-marker{display:none}
 .favbtn{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.85);border:none;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer}
 .favbtn.on{background:#fee2e2}
 .top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px;padding-right:44px}
-.league{font-size:11px;font-weight:bold;color:#1456a0;background:#dbeafe;padding:4px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.league{font-size:11px;font-weight:bold;color:#1456a0;background:#dbeafe;padding:4px 9px;border-radius:999px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .time{background:rgba(255,255,255,.85);color:#475569;font-weight:bold;padding:4px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
 .teams{font-size:20px;font-weight:800;margin-bottom:12px;color:#0a2a5e;text-align:center}
 .num{display:inline-block;background:#0a2a5e;color:#fbbf24;font-size:13px;font-weight:900;border-radius:8px;padding:3px 8px;margin-right:8px;vertical-align:2px}
@@ -112,132 +111,59 @@ h2.mt{margin-top:30px}
 .body .alt{background:rgba(255,255,255,.75);border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px}
 .note{margin-top:14px;background:rgba(255,255,255,.65);border:1px dashed #9ec8f5;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#475569}
 .empty{display:none;background:#fff;border:1px solid #dbeafe;border-radius:20px;padding:26px;text-align:center;color:#64748b}
-.info{background:linear-gradient(160deg,#ffffff 0%,#eef6ff 55%,#e2efff 100%);border:1px solid #cfe6ff;border-radius:20px;padding:20px;line-height:1.65;box-shadow:0 10px 28px rgba(20,70,140,.12)}
-.news-main{background:linear-gradient(160deg,#ffffff 0%,#eef6ff 55%,#e2efff 100%);border:1px solid #cfe6ff;border-radius:22px;overflow:hidden;box-shadow:0 12px 32px rgba(20,70,140,.16);margin-bottom:14px}
+.news-main{background:linear-gradient(160deg,#ffffff,#eef6ff 55%,#e2efff);border:1px solid #cfe6ff;border-radius:22px;overflow:hidden;box-shadow:0 12px 32px rgba(20,70,140,.16);margin-bottom:14px}
 .news-main img{width:100%;height:230px;object-fit:cover;display:block;background:#dbeafe}
-.news-main .nbody{padding:20px;position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.65),rgba(219,234,254,.55))}
-.news-main .nbody::after{content:"⚽";position:absolute;right:-45px;top:8px;font-size:210px;opacity:.10;pointer-events:none}
-.news-main h3{font-size:28px;line-height:1.2;color:#0a2a5e;margin:10px 0 8px;position:relative;z-index:1}
-.news-main p{color:#31567f;line-height:1.7;font-size:15px;position:relative;z-index:1}
-.ntag{display:inline-block;font-size:11px;font-weight:900;color:#1456a0;background:#dbeafe;padding:5px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px;position:relative;z-index:1}
-.ntag.gold{color:#b45309;background:#fef3c7}
-.ntag.green{color:#15803d;background:#dcfce7}
-.ntag.red{color:#c2410c;background:#ffedd5}
-.news-item{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(160deg,#ffffff 0%,#eef6ff 55%,#e2efff 100%);border:1px solid #cfe6ff;border-radius:22px;padding:18px;box-shadow:0 12px 32px rgba(20,70,140,.14);margin:14px 0}
-.nphoto{width:96px;height:96px;border-radius:22px;flex-shrink:0;overflow:hidden;position:relative;border:2px solid rgba(255,255,255,.95);box-shadow:0 16px 32px rgba(10,42,94,.28),inset 0 2px 6px rgba(255,255,255,.7)}
+.news-main .nbody{padding:20px;position:relative;overflow:hidden}
+.news-main h3{font-size:28px;line-height:1.2;color:#0a2a5e;margin:10px 0 8px}
+.news-main p{color:#31567f;line-height:1.7;font-size:15px}
+.ntag{display:inline-block;font-size:11px;font-weight:900;color:#1456a0;background:#dbeafe;padding:5px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.ntag.gold{color:#b45309;background:#fef3c7}.ntag.green{color:#15803d;background:#dcfce7}.ntag.red{color:#c2410c;background:#ffedd5}
+.news-item{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(160deg,#ffffff,#eef6ff 55%,#e2efff);border:1px solid #cfe6ff;border-radius:22px;padding:18px;box-shadow:0 12px 32px rgba(20,70,140,.14);margin:14px 0}
+.nphoto{width:96px;height:96px;border-radius:22px;flex-shrink:0;overflow:hidden;position:relative;border:2px solid rgba(255,255,255,.95);box-shadow:0 16px 32px rgba(10,42,94,.28)}
 .nphoto img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.25) contrast(1.08) brightness(1.05)}
-.nphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.38),rgba(255,255,255,0) 42%,rgba(10,42,94,.18));pointer-events:none}
+.nphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.38),rgba(255,255,255,0) 42%,rgba(10,42,94,.18))}
 .news-item h3{font-size:18px;color:#0a2a5e;margin:8px 0 5px}
 .news-item p{color:#31567f;line-height:1.65;font-size:14px}
 footer{background:#0a2a5e;color:#bfdbfe;text-align:center;padding:28px 18px 90px;font-size:13px;line-height:1.7;border-radius:22px 22px 0 0}
-footer b{color:#fff;font-size:18px}
-footer a{color:#7dd3fc;font-weight:bold}
+footer b{color:#fff;font-size:18px}footer a{color:#7dd3fc;font-weight:bold}
 #counter{color:#fde68a;font-weight:bold;font-size:15px;margin:8px 0}
 #stickyAd{display:none}
 @media(max-width:760px){
-header{padding:8px 12px;gap:6px}
-.logo{padding-bottom:7px}
-.logorow{gap:6px}
-.logotext{font-size:21px;letter-spacing:0}
-.logoball{width:34px;height:34px;font-size:25px}
-.ballaccent{width:33px;bottom:-4px}
-.logoswoosh{height:8px}
-.headright{gap:6px}
-.date{font-size:11px;padding:6px 8px;border-radius:9px}
-.darkbtn{width:32px;height:32px;font-size:14px;border-radius:9px}
-.hero h1{font-size:28px}.teams{font-size:18px}
-.layout{flex-direction:column}
-main{order:1;width:100%}
-aside{order:2;width:100%;position:static}
-.news-main img{height:190px}
-.news-main h3{font-size:25px}
-.nphoto{width:82px;height:82px;border-radius:19px}
-body::before{font-size:380px;right:-150px}
+header{padding:8px 12px;gap:6px}.logo{padding-bottom:7px}.logorow{gap:6px}
+.logotext{font-size:21px;letter-spacing:0}.logoball{width:34px;height:34px;font-size:25px}
+.ballaccent{width:33px;bottom:-4px}.logoswoosh{height:8px}.headright{gap:6px}
+.date{font-size:11px;padding:6px 8px;border-radius:9px}.darkbtn{width:32px;height:32px;font-size:14px;border-radius:9px}
+.hero h1{font-size:28px}.teams{font-size:18px}.layout{flex-direction:column}
+main{order:1;width:100%}aside{order:2;width:100%;position:static}
+.news-main img{height:190px}.news-main h3{font-size:25px}
+.nphoto{width:82px;height:82px;border-radius:19px}body::before{font-size:380px;right:-150px}
 #stickyAd{display:block;position:fixed;left:0;right:0;bottom:0;background:#fff7ed;border-top:2px dashed #fdba74;text-align:center;padding:14px 44px 14px 12px;font-weight:bold;color:#9a3412;z-index:50}
 #stickyAd button{position:absolute;right:8px;top:8px;border:none;background:#fed7aa;border-radius:50%;width:28px;height:28px;cursor:pointer}
 }
 body.dark{background:linear-gradient(180deg,#0f2233,#0b1622);color:#e2e8f0}
-body.dark header{background:rgba(15,34,51,.96)}
-body.dark .logotext{color:#fff}
-body.dark .hero{color:#fff}
-body.dark .hero h1{color:#fff}
+body.dark header{background:rgba(15,34,51,.96)}body.dark .logotext,body.dark .hero,body.dark .hero h1{color:#fff}
 body.dark .ticker{background:#0f2233;color:#cbd5e1;border-color:#1e3a4c}
 body.dark .card,body.dark .side,body.dark .toolbar,body.dark .top3,body.dark .info,body.dark .empty,body.dark .news-main,body.dark .news-item,body.dark .banko{background:#122334;border-color:#1e3a4c;color:#e2e8f0}
-body.dark .news-main .nbody{background:transparent}
 body.dark .teams,body.dark h2,body.dark .top3 h3,body.dark .news-main h3,body.dark .news-item h3{color:#e0f2fe}
 body.dark .body,body.dark .news-main p,body.dark .news-item p{color:#cbd5e1}
 body.dark .body .alt,body.dark .note,body.dark .pick,body.dark .krow{background:#0f2a3d;border-color:#1e4a66;color:#cbd5e1}
-body.dark .side button{color:#e2e8f0}
-body.dark .side summary{background:#0f2a3d;color:#7dd3fc}
+body.dark .side button{color:#e2e8f0}body.dark .side summary{background:#0f2a3d;color:#7dd3fc}
 body.dark .toolbar input,body.dark .toolbar select{background:#0b1622;color:#fff;border-color:#1e4a66}
-body.dark .top3 .item{background:#0f2a3d}
-body.dark .conf{color:#cbd5e1}
-body.dark .krow .game{color:#e2e8f0}
+body.dark .top3 .item{background:#0f2a3d}body.dark .conf{color:#cbd5e1}body.dark .krow .game{color:#e2e8f0}
 </style>
 </head>
 <body>
-<header><div class="logo" onclick="location.reload()"><span class="logorow"><span class="logoballwrap"><span class="logoball">⚽</span><svg class="ballaccent" viewBox="0 0 60 12" xmlns="http://www.w3.org/2000/svg"><path d="M2 9 C 18 2, 42 1, 58 5 C 44 10, 18 12, 2 9 Z" fill="#22c55e"/><path d="M6 10 C 24 5, 44 4, 56 6 C 42 11, 20 12, 6 10 Z" fill="#1673e6" opacity=".85"/></svg></span><span class="logotext">BOL<span class="qol">QOL</span><sup>®</sup></span></span><svg class="logoswoosh" viewBox="0 0 240 16" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a2a5e"/><stop offset=".55" stop-color="#0a3d91"/><stop offset="1" stop-color="#1673e6"/></linearGradient></defs><path d="M3 10 C 55 2, 170 1, 237 4 C 175 13, 60 15, 3 10 Z" fill="url(#sw)"/></svg></div><div class="headright"><div class="date">📅 24 Dekabr 2026</div><button class="darkbtn" onclick="toggleDark()" title="Qaranlıq rejim">🌙</button></div></header>
-<section class="hero">
-<div class="live"><span class="dot"></span> GÜNÜN 20 OYUNU HAZIRDIR</div>
-<h1>QOLUNUZ <span class="gold">BOL OLSUN</span></h1>
-</section>
+<header><div class="logo" onclick="location.reload()"><span class="logorow"><span class="logoballwrap"><span class="logoball">⚽</span><svg class="ballaccent" viewBox="0 0 60 12"><path d="M2 9 C 18 2, 42 1, 58 5 C 44 10, 18 12, 2 9 Z" fill="#22c55e"/><path d="M6 10 C 24 5, 44 4, 56 6 C 42 11, 20 12, 6 10 Z" fill="#1673e6" opacity=".85"/></svg></span><span class="logotext">BOL<span class="qol">QOL</span><sup>®</sup></span></span><svg class="logoswoosh" viewBox="0 0 240 16" preserveAspectRatio="none"><defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a2a5e"/><stop offset=".55" stop-color="#0a3d91"/><stop offset="1" stop-color="#1673e6"/></linearGradient></defs><path d="M3 10 C 55 2, 170 1, 237 4 C 175 13, 60 15, 3 10 Z" fill="url(#sw)"/></svg></div><div class="headright"><div class="date">📅 25 Dekabr 2026</div><button class="darkbtn" onclick="toggleDark()">🌙</button></div></header>
+<section class="hero"><div class="live"><span class="dot"></span> GÜNÜN 20 OYUNU HAZIRDIR</div><h1>QOLUNUZ <span class="gold">BOL OLSUN</span></h1></section>
 <div class="ticker"><div class="track">
-<span>14:00 Qaziantep – Balıkesirspor: <i>2.5 qol üst</i></span><span>16:00 Keçiörengücü – Kocaelispor: <i>2.5 qol üst</i></span><span>18:00 Göztepe – Çorum: <i>2.5 qol üst</i></span><span>19:35 Sharjah – Al Ain: <i>Hər iki qol</i></span><span>22:00 Raja – Wydad: <i>Heç-heçə</i></span>
-<span>14:00 Qaziantep – Balıkesirspor: <i>2.5 qol üst</i></span><span>16:00 Keçiörengücü – Kocaelispor: <i>2.5 qol üst</i></span><span>18:00 Göztepe – Çorum: <i>2.5 qol üst</i></span><span>19:35 Sharjah – Al Ain: <i>Hər iki qol</i></span><span>22:00 Raja – Wydad: <i>Heç-heçə</i></span>
+<span>16:45 Persepolis – Chadormalu: <i>Persepolis qalib</i></span><span>21:00 USM Alger – MC Alger: <i>Heç-heçə</i></span><span>19:35 Shabab Al Ahli – Al Wahda: <i>Hər iki qol</i></span><span>16:50 Al Jazira – Al Dhafra: <i>Al Jazira qalib</i></span><span>14:00 Zaqatala – Şahdağ: <i>Hər iki qol</i></span>
+<span>16:45 Persepolis – Chadormalu: <i>Persepolis qalib</i></span><span>21:00 USM Alger – MC Alger: <i>Heç-heçə</i></span><span>19:35 Shabab Al Ahli – Al Wahda: <i>Hər iki qol</i></span><span>16:50 Al Jazira – Al Dhafra: <i>Al Jazira qalib</i></span><span>14:00 Zaqatala – Şahdağ: <i>Hər iki qol</i></span>
 </div></div>
 <div class="layout">
 <div class="adside"><div class="adbox">📢 REKLAM YERİ<br><small>200x600</small></div></div>
 <aside>
-<details class="side" open>
-<summary>🌍 Ölkələr <span class="arrow">▾</span></summary>
-<div class="row">
-<button class="active" onclick="filterGames('all',this)">⭐ Hamısı</button>
-<button onclick="filterGames('azerbaijan',this)"><img class="flag" src="https://flagcdn.com/w40/az.png" alt="">Azərbaycan</button>
-<button onclick="filterGames('turkiye',this)"><img class="flag" src="https://flagcdn.com/w40/tr.png" alt="">Türkiyə</button>
-<button onclick="filterGames('england',this)"><img class="flag" src="https://flagcdn.com/w40/gb-eng.png" alt="">İngiltərə</button>
-<button onclick="filterGames('spain',this)"><img class="flag" src="https://flagcdn.com/w40/es.png" alt="">İspaniya</button>
-<button onclick="filterGames('italy',this)"><img class="flag" src="https://flagcdn.com/w40/it.png" alt="">İtaliya</button>
-<button onclick="filterGames('germany',this)"><img class="flag" src="https://flagcdn.com/w40/de.png" alt="">Almaniya</button>
-<button onclick="filterGames('france',this)"><img class="flag" src="https://flagcdn.com/w40/fr.png" alt="">Fransa</button>
-<button onclick="filterGames('netherlands',this)"><img class="flag" src="https://flagcdn.com/w40/nl.png" alt="">Hollandiya</button>
-<button onclick="filterGames('portugal',this)"><img class="flag" src="https://flagcdn.com/w40/pt.png" alt="">Portuqaliya</button>
-<button onclick="filterGames('belgium',this)"><img class="flag" src="https://flagcdn.com/w40/be.png" alt="">Belçika</button>
-<button onclick="filterGames('scotland',this)"><img class="flag" src="https://flagcdn.com/w40/gb-sct.png" alt="">Şotlandiya</button>
-<button onclick="filterGames('austria',this)"><img class="flag" src="https://flagcdn.com/w40/at.png" alt="">Avstriya</button>
-<button onclick="filterGames('switzerland',this)"><img class="flag" src="https://flagcdn.com/w40/ch.png" alt="">İsveçrə</button>
-<button onclick="filterGames('denmark',this)"><img class="flag" src="https://flagcdn.com/w40/dk.png" alt="">Danimarka</button>
-<button onclick="filterGames('norway',this)"><img class="flag" src="https://flagcdn.com/w40/no.png" alt="">Norveç</button>
-<button onclick="filterGames('sweden',this)"><img class="flag" src="https://flagcdn.com/w40/se.png" alt="">İsveç</button>
-<button onclick="filterGames('poland',this)"><img class="flag" src="https://flagcdn.com/w40/pl.png" alt="">Polşa</button>
-<button onclick="filterGames('czechia',this)"><img class="flag" src="https://flagcdn.com/w40/cz.png" alt="">Çexiya</button>
-<button onclick="filterGames('croatia',this)"><img class="flag" src="https://flagcdn.com/w40/hr.png" alt="">Xorvatiya</button>
-<button onclick="filterGames('serbia',this)"><img class="flag" src="https://flagcdn.com/w40/rs.png" alt="">Serbiya</button>
-<button onclick="filterGames('ukraine',this)"><img class="flag" src="https://flagcdn.com/w40/ua.png" alt="">Ukrayna</button>
-<button onclick="filterGames('greece',this)"><img class="flag" src="https://flagcdn.com/w40/gr.png" alt="">Yunanıstan</button>
-<button onclick="filterGames('albania',this)"><img class="flag" src="https://flagcdn.com/w40/al.png" alt="">Albaniya</button>
-<button onclick="filterGames('romania',this)"><img class="flag" src="https://flagcdn.com/w40/ro.png" alt="">Rumıniya</button>
-<button onclick="filterGames('hungary',this)"><img class="flag" src="https://flagcdn.com/w40/hu.png" alt="">Macarıstan</button>
-<button onclick="filterGames('russia',this)"><img class="flag" src="https://flagcdn.com/w40/ru.png" alt="">Rusiya</button>
-<button onclick="filterGames('georgia',this)"><img class="flag" src="https://flagcdn.com/w40/ge.png" alt="">Gürcüstan</button>
-<button onclick="filterGames('kazakhstan',this)"><img class="flag" src="https://flagcdn.com/w40/kz.png" alt="">Qazaxıstan</button>
-<button onclick="filterGames('saudi',this)"><img class="flag" src="https://flagcdn.com/w40/sa.png" alt="">Səudiyyə Ərəbistanı</button>
-<button onclick="filterGames('uae',this)"><img class="flag" src="https://flagcdn.com/w40/ae.png" alt="">BƏƏ</button>
-<button onclick="filterGames('egypt',this)"><img class="flag" src="https://flagcdn.com/w40/eg.png" alt="">Misir</button>
-<button onclick="filterGames('morocco',this)"><img class="flag" src="https://flagcdn.com/w40/ma.png" alt="">Mərakeş</button>
-<button onclick="filterGames('iran',this)"><img class="flag" src="https://flagcdn.com/w40/ir.png" alt="">İran</button>
-<button onclick="filterGames('tunisia',this)"><img class="flag" src="https://flagcdn.com/w40/tn.png" alt="">Tunis</button>
-<button onclick="filterGames('usa',this)"><img class="flag" src="https://flagcdn.com/w40/us.png" alt="">ABŞ</button>
-<button onclick="filterGames('mexico',this)"><img class="flag" src="https://flagcdn.com/w40/mx.png" alt="">Meksika</button>
-<button onclick="filterGames('brazil',this)"><img class="flag" src="https://flagcdn.com/w40/br.png" alt="">Braziliya</button>
-<button onclick="filterGames('argentina',this)"><img class="flag" src="https://flagcdn.com/w40/ar.png" alt="">Argentina</button>
-<button onclick="filterGames('japan',this)"><img class="flag" src="https://flagcdn.com/w40/jp.png" alt="">Yaponiya</button>
-<button onclick="filterGames('korea',this)"><img class="flag" src="https://flagcdn.com/w40/kr.png" alt="">Cənubi Koreya</button>
-<button onclick="filterGames('australia',this)"><img class="flag" src="https://flagcdn.com/w40/au.png" alt="">Avstraliya</button>
-</div>
-</details>
-<details class="side" open>
-<summary>🏆 Beynəlxalq <span class="arrow">▾</span></summary>
-<div class="row">
+<details class="side" open><summary>🌍 Ölkələr <span class="arrow">▾</span></summary><div class="row" id="countries"></div></details>
+<details class="side" open><summary>🏆 Beynəlxalq <span class="arrow">▾</span></summary><div class="row">
 <button onclick="filterGames('ucl',this)"><span class="badge b-ucl">★</span>Çempionlar Liqası</button>
 <button onclick="filterGames('uel',this)"><span class="badge b-uel">UEL</span>Avropa Liqası</button>
 <button onclick="filterGames('uecl',this)"><span class="badge b-uecl">UECL</span>Konfrans Liqası</button>
@@ -247,27 +173,20 @@ body.dark .krow .game{color:#e2e8f0}
 <button onclick="filterGames('nations',this)"><span class="badge b-nations">NL</span>Millətlər Liqası</button>
 <button onclick="filterGames('copa',this)"><span class="badge b-copa">COPA</span>Kopa Amerika</button>
 <button onclick="filterGames('afcon',this)"><span class="badge b-afcon">AFCON</span>Afrika Kuboku</button>
-</div>
-</details>
+</div></details>
 </aside>
 <main>
-<div class="banko">
-<div class="label">🎟️ GÜNÜN SEÇİMLƏRİ</div>
-<div class="krow"><span class="game">Qaziantep – Balıkesirspor</span><br><span class="pick2">Seçim: 2.5 qol üst</span></div>
-<div class="krow"><span class="game">Keçiörengücü – Kocaelispor</span><br><span class="pick2">Seçim: 2.5 qol üst</span></div>
-<div class="krow"><span class="game">Göztepe – Çorum</span><br><span class="pick2">Seçim: 2.5 qol üst</span></div>
-<div class="krow"><span class="game">Paykan – Foolad</span><br><span class="pick2">Seçim: 2.5 qol alt</span></div>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div>
+<div class="banko"><div class="label">🎟️ GÜNÜN SEÇİMLƏRİ</div>
+<div class="krow"><span class="game">Persepolis – Chadormalu</span><br><span class="pick2">Seçim: Persepolis qalib gəlir</span></div>
+<div class="krow"><span class="game">Al Jazira – Al Dhafra</span><br><span class="pick2">Seçim: Al Jazira qalib gəlir</span></div>
+<div class="krow"><span class="game">Stade Tunisien – JS Omrane</span><br><span class="pick2">Seçim: Stade Tunisien qalib gəlir</span></div>
+<div class="krow"><span class="game">CA Bizertin – Sakiet Eddaïer</span><br><span class="pick2">Seçim: 2.5 qol alt</span></div>
+<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div></div>
 <div class="adbox">📢 REKLAM YERİ<br><small>300x250</small></div>
 <div class="top3"><h3>🥇 Top 3 etibarlı proqnoz</h3><div id="top3"></div></div>
 <div class="toolbar">
-<input id="search" type="text" placeholder="🔍 Komanda axtar... məsələn Göztepe" oninput="applyFilters()">
-<select id="sort" onchange="sortCards()">
-<option value="default">Sıralama: əsas oyunlar əvvəl</option>
-<option value="conf">Əminliyə görə (yüksəkdən)</option>
-<option value="time">Vaxta görə (tez başlayan)</option>
-</select>
+<input id="search" type="text" placeholder="🔍 Komanda axtar... məsələn Persepolis" oninput="applyFilters()">
+<select id="sort" onchange="sortCards()"><option value="default">Sıralama: əsas oyunlar əvvəl</option><option value="conf">Əminliyə görə (yüksəkdən)</option><option value="time">Vaxta görə (tez başlayan)</option></select>
 <div class="timebtns">
 <button class="active" onclick="setTime('all',this)">Hamısı</button>
 <button onclick="setTime('day',this)">🌤️ Gündüz</button>
@@ -275,476 +194,108 @@ body.dark .krow .game{color:#e2e8f0}
 <button onclick="setTime('night',this)">🌙 Gecə 22:00+</button>
 <button id="riskBtn" onclick="toggleRisk(this)">🛡️ Yalnız aşağı risk</button>
 <button id="favBtn" onclick="toggleFav(this)">❤️ Sevimlilər</button>
-</div>
-</div>
+</div></div>
 <h2>⭐ Günün əsas oyunları</h2>
-<div id="games">
-
-<details class="card main-game" data-cat="turkiye" data-time="14" data-conf="82"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/tr.png" alt="">Türkiyə Kuboku</span><span class="time">14:00</span></div>
-<div class="teams"><span class="num">1</span>Qaziantep – Balıkesirspor</div>
-<div class="pick">Seçim: <b>2.5 qol üst</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> Kubokda səviyyə fərqi ən aydın görünən oyunlardandır. Qaziantep evdə ilk dəqiqələrdən təzyiq quracaq, Balıkesirspor müdafiədə sıx oturub oyunu uzatmağa çalışacaq. İlk qol gəlsə, qonaqlar açılmalı olacaq və arxada böyük boşluqlar yaranacaq.</p>
-<p><b>Forma:</b> Qaziantep daha yüksək liqada oynayır, oyun tempi və heyət keyfiyyəti rəqibdən qat-qat üstündür. Balıkesirspor üçün bu oyun özünü göstərmək şansıdır, amma səfərdə belə təzyiqə 90 dəqiqə dözmək çətindir.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Komandalar fərqli səviyyələrdə oynadığı üçün ciddi rəqabət tarixçəsi yoxdur. Bu cür kubok oyunlarında böyük komanda adətən fərqi erkən yaradır və oyunu rahat bitirir.</p>
-<p><b>Zədəlilər:</b> Bu oyun üçün rəsmi zədə siyahısı yayımlanmayıb, heyətlər oyundan əvvəl dəqiqləşəcək. Qaziantep rotasiya etsə belə, meydandakı heyət rəqibdən təcrübəli olacaq.</p>
-<p><b>Statistika:</b> Səviyyə fərqi böyükdür, Qaziantepin 3 qolu təkbaşına vurması tam realdır. Qonağın bir qolu da seçimi rahatlaşdırar.</p>
-<p><b>Açar amil:</b> İlk qolun vaxtı. Erkən qol gəlsə, oyun tam açılacaq və qol sayı sürətlə artacaq.</p>
-<p><b>Niyə bu seçim:</b> Qalib tərəf aydındır, əsas sual qol sayıdır. Ehtiyat oyunçular üçün bu oyun özünü göstərmək şansıdır, motivasiya yüksək olur.</p>
-<p><b>Risk:</b> Hesab 2-0 olandan sonra Qaziantep tempi salıb oyunu sakit bitirə bilər, üçüncü qol gecikə bilər.</p>
-<p class="alt"><b>Alternativ:</b> Qaziantep 2.5 qol üst &nbsp;•&nbsp; <b>Hesab təxmini:</b> 3-0</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-
-<details class="card main-game" data-cat="turkiye" data-time="16" data-conf="72"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/tr.png" alt="">Türkiyə Kuboku</span><span class="time">16:00</span></div>
-<div class="teams"><span class="num">2</span>Keçiörengücü – Kocaelispor</div>
-<div class="pick">Seçim: <b>2.5 qol üst</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> Kocaelispor favoritdir, amma Keçiörengücü evdə qorxaq oynamayan, qol tapa bilən komandadır. Kubokda bərabərlik heç kimə sərf etmir, geridə qalan tərəf riskə gedəcək və oyun açılacaq.</p>
-<p><b>Forma:</b> İki komanda da hücumda aktivdir, amma müdafiədə səhvsiz deyillər. Bu, qollu oyun üçün yaxşı zəmindir. Ev sahibi azarkeş qarşısında təslim olmaq istəməyəcək.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Bu cütlüyün oyunları adətən mübarizəli keçir və qol şansları çox olur. Heç bir tərəf oyunu tam bağlaya bilmir.</p>
-<p><b>Zədəlilər:</b> Rəsmi zədə siyahısı yayımlanmayıb, heyətlər oyundan əvvəl bilinəcək. Ona görə seçim heyət xəbərinə yox, oyunun xarakterinə əsaslanır.</p>
-<p><b>Statistika:</b> Qol gözləntisi yüksəkdir, iki tərəfin də qol tapmaq imkanı realdır.</p>
-<p><b>Açar amil:</b> İlk qol. Hesabı açan tərəf oyunu bağlaya bilməsə, cavab qolu və üçüncü qol üçün şərait yaranacaq.</p>
-<p><b>Niyə bu seçim:</b> Qalib tərəfi tutmaq risklidir, çünki ev sahibi sürpriz edə bilər. Amma qol sayı baxımından oyun açıq görünür.</p>
-<p><b>Risk:</b> Kocaelispor oyunu nəzarətdə saxlayıb tempi aşağı salsa və hesabı 1-0 qorusa, qol sayı azala bilər.</p>
-<p class="alt"><b>Alternativ:</b> Hər iki qol &nbsp;•&nbsp; <b>Hesab təxmini:</b> 1-2</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-
-<details class="card main-game" data-cat="turkiye" data-time="18" data-conf="76"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/tr.png" alt="">Türkiyə Kuboku</span><span class="time">18:00</span></div>
-<div class="teams"><span class="num">3</span>Göztepe – Çorum</div>
-<div class="pick">Seçim: <b>2.5 qol üst</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> Göztepe evdə güclü təzyiq quran komandadır və favoritdir. Çorum müdafiədə oturub əks-hücumla qol axtaracaq. Ev sahibi hesabı açsa, qonaqlar açılmalı olacaq və ikinci, üçüncü qol üçün yer yaranacaq.</p>
-<p><b>Forma:</b> Göztepe ev oyunlarında inamlıdır, azarkeş dəstəyi böyükdür. Çorum aşağı liqadan gəlsə də, hücumda təhlükəli ola bilir və kubokda itirəcək heç nəyi yoxdur.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Komandalar arasında səviyyə fərqi var, ciddi rəqabət tarixçəsi yoxdur. Bu cür oyunlarda ev sahibi adətən oyunu rəqib yarımmeydançasında keçirir.</p>
-<p><b>Zədəlilər:</b> Rəsmi zədə siyahısı yayımlanmayıb. Göztepe rotasiya etsə belə, heyət keyfiyyəti rəqibdən üstündür.</p>
-<p><b>Statistika:</b> Göztepenin evdə 2 qol vurması gözləniləndir, üçüncü qol ya ev sahibindən, ya da əks-hücumdan gələ bilər.</p>
-<p><b>Açar amil:</b> İlk qolun vaxtı. Erkən qol oyunu tam açacaq və qol sayını artıracaq.</p>
-<p><b>Niyə bu seçim:</b> Qalib tərəf aydındır, qol sayı seçimi həm ev sahibinin gücünü, həm də qonağın əks-hücum şansını əhatə edir.</p>
-<p><b>Risk:</b> Göztepe 2-0-dan sonra oyunu sakitləşdirsə, üçüncü qol gecikə və ya gəlməyə bilər.</p>
-<p class="alt"><b>Alternativ:</b> Göztepe qalib gəlir &nbsp;•&nbsp; <b>Hesab təxmini:</b> 3-1</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-
-<details class="card main-game" data-cat="uae" data-time="19" data-conf="70"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/ae.png" alt="">BƏƏ Pro Liqası</span><span class="time">19:35</span></div>
-<div class="teams"><span class="num">4</span>Sharjah – Al Ain</div>
-<div class="pick">Seçim: <b>Hər iki komanda qol vurar</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> BƏƏ liqasının böyük oyunlarındandır. Al Ain açıq və hücumameyilli oynayır, tempo artırmağı sevir. Sharjah evdə daha nizamlıdır, amma əks-hücumlarda çox təhlükəlidir və boşluq tapan kimi cəzalandırır.</p>
-<p><b>Forma:</b> İki komandanın da hücum xətti güclüdür və qol vurmaqda çətinlik çəkmirlər. Müdafiələr isə hücum qədər etibarlı deyil, xüsusilə oyun sürətlənəndə.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Bu cütlüyün oyunları adətən qollu keçir, çünki heç bir tərəf müdafiədə oturub gözləməyi sevmir. Bir qol oyunu açır və cavab şansı yaranır.</p>
-<p><b>Zədəlilər:</b> Rəsmi zədə siyahısı yayımlanmayıb, heyətlər oyundan əvvəl dəqiqləşəcək.</p>
-<p><b>Statistika:</b> BƏƏ liqasında qol ortalaması yüksəkdir, iki tərəfin də qol şansı realdır.</p>
-<p><b>Açar amil:</b> Oyunun tempi. Al Ain tempi artırsa, Sharjah əks-hücumda boşluq tapacaq və hər iki qapıya qol yaxınlaşacaq.</p>
-<p><b>Niyə bu seçim:</b> Qalib tərəfi tutmaq çətindir, çünki güclər yaxındır. Amma hər iki qol üçün sadəcə oyunun açılması kifayətdir.</p>
-<p><b>Risk:</b> Sharjah oyunu bağlayıb tempi aşağı salsa və ilk hissə qolsuz keçsə, seçim çətinləşər.</p>
-<p class="alt"><b>Alternativ:</b> 2.5 qol üst &nbsp;•&nbsp; <b>Hesab təxmini:</b> 1-2</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-
-<details class="card main-game" data-cat="morocco" data-time="22" data-conf="62"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/ma.png" alt="">Mərakeş Botola • Derbi</span><span class="time">22:00</span></div>
-<div class="teams"><span class="num">5</span>Raja Casablanca – Wydad AC</div>
-<div class="pick">Seçim: <b>Heç-heçə</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> Kasablanka derbisidir, Mərakeş futbolunun ən böyük oyunudur. Belə oyunlarda qorxu faktoru böyükdür: heç kim uduzmaq istəmir, komandalar riskə az gedir və əvvəlcə səhv etməməyə çalışır.</p>
-<p><b>Forma:</b> Wydad son oyunlarda daha sabitdir, Raja isə ev azarkeşi qarşısında uduzmaq istəmir və derbidə forma çox vaxt ikinci plana keçir.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Derbi tarixçəsində bərabərliklər və kiçik hesablı oyunlar çoxdur. Güclər bir-birinə yaxın olanda bir qol oyunu həll edir, amma cavab qolu da tez-tez gəlir.</p>
-<p><b>Zədəlilər:</b> Rəsmi zədə siyahısı yayımlanmayıb, heyətlər oyundan əvvəl bilinəcək.</p>
-<p><b>Statistika:</b> Derbilərdə qol şansları az olur, 0-0 və 1-1 ən real hesablardandır.</p>
-<p><b>Açar amil:</b> İlk qol. Hesabı açan tərəf oyunu bağlamağa çalışacaq, digər tərəf isə bütün gücü ilə bərabərlik axtaracaq.</p>
-<p><b>Niyə bu seçim:</b> Qalib tərəfi tutmaq derbidə çox risklidir. Güclərin yaxınlığı və ehtiyatlı oyun tərzi bərabərliyi önə çıxarır.</p>
-<p><b>Risk:</b> Erkən qol və ya qırmızı vərəqə oyunun bütün planını poza bilər, derbi emosiyası yüksəkdir. Bu, günün riskli proqnozlarındandır.</p>
-<p class="alt"><b>Alternativ:</b> 2.5 qol alt &nbsp;•&nbsp; <b>Hesab təxmini:</b> 1-1</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-<div class="adbox">📢 REKLAM YERİ<br><small>300x250</small></div>
-
-<details class="card" data-cat="turkiye" data-time="20" data-conf="78"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/tr.png" alt="">Türkiyə Kuboku</span><span class="time">20:00</span></div>
-<div class="teams"><span class="num">6</span>Trabzonspor – Sebat Gençlikspor</div>
-<div class="pick">Seçim: <b>Hər iki komanda qol vurar</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> Trabzonspor evdə açıq favoritdir və kubokda rotasiya edə bilər. Sebat Gençlikspor üçün bu oyun mövsümün ən böyük matçıdır, motivasiya maksimumdur və itirəcək heç nəyi yoxdur.</p>
-<p><b>Forma:</b> Ev sahibi səviyyəcə qat-qat üstündür. Qonaqlar isə belə oyunlarda cəsarətli oynayır, bir qol vurmaq onlar üçün tarixi hadisə olar.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Ciddi tarixçə yoxdur, komandalar fərqli səviyyələrdədir. Kubok oyunlarında sürpriz qol tez-tez olur, xüsusilə favorit arxayın olanda.</p>
-<p><b>Zədəlilər:</b> Rəsmi zədə siyahısı yayımlanmayıb. Trabzonsporun rotasiyası müdafiədə boşluq yarada bilər.</p>
-<p><b>Statistika:</b> Ev sahibinin qolu demək olar qaçılmazdır, əsas sual qonağın qoludur.</p>
-<p><b>Açar amil:</b> Trabzonsporun heyəti və oyuna yanaşması. Arxayınlıq və rotasiya qonağa qol şansı verəcək.</p>
-<p><b>Niyə bu seçim:</b> Hər iki qol seçimi həm favoritın gücünü, həm də kubok sürprizi ehtimalını tutur.</p>
-<p><b>Risk:</b> Trabzonspor erkən 2 qol vurub oyunu tam nəzarətə alsa, qonağa şans qalmaya bilər.</p>
-<p class="alt"><b>Alternativ:</b> 2.5 qol üst &nbsp;•&nbsp; <b>Hesab təxmini:</b> 3-1</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-
-<details class="card" data-cat="turkiye" data-time="21" data-conf="68"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/tr.png" alt="">Türkiyə Kuboku</span><span class="time">21:30</span></div>
-<div class="teams"><span class="num">7</span>Beşiktaş – Eskişehirspor</div>
-<div class="pick">Seçim: <b>Hər iki komanda qol vurar</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> Beşiktaş evdə favoritdir və oyunu rəqib yarımmeydançasında keçirəcək. Eskişehirspor aşağı liqadan gəlsə də, kubokda döyüşkən komandadır və əks-hücumla qol axtaracaq.</p>
-<p><b>Forma:</b> Beşiktaş hücumda güclüdür, amma müdafiədə mövsüm boyu boşluqlar verir və qapını quru saxlamaqda çətinlik çəkir. Bu, qonaq üçün ümid yaradır.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Tarixi cütlükdür, amma indi səviyyə fərqi böyükdür. Kubokda aşağı liqa komandası bir qol vuranda oyun gözlənilmədən çətinləşir.</p>
-<p><b>Zədəlilər:</b> Rəsmi zədə siyahısı yayımlanmayıb. Beşiktaşın rotasiyası müdafiə xəttini zəiflədə bilər.</p>
-<p><b>Statistika:</b> Beşiktaşın qolu demək olar qaçılmazdır, seçim qonağın qolundan asılıdır.</p>
-<p><b>Açar amil:</b> Beşiktaşın heyəti. Rotasiya çox olsa və komanda arxayın oynasa, qonaq qol tapacaq.</p>
-<p><b>Niyə bu seçim:</b> Beşiktaşın müdafiə problemləri bu seçimi dəstəkləyir.</p>
-<p><b>Risk:</b> Beşiktaş tam əsas heyətlə çıxıb oyunu ciddi aparsa, qonağa şans qalmaya bilər.</p>
-<p class="alt"><b>Alternativ:</b> 2.5 qol üst &nbsp;•&nbsp; <b>Hesab təxmini:</b> 3-1</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-
-<details class="card" data-cat="iran" data-time="17" data-conf="74"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/ir.png" alt="">İran Pro Liqası</span><span class="time">17:00</span></div>
-<div class="teams"><span class="num">8</span>Paykan – Foolad</div>
-<div class="pick">Seçim: <b>2.5 qol alt</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> İran liqası adətən ehtiyatlı və azqollu keçir, komandalar riskli hücumlardan qaçır. Foolad favoritdir, amma səfərdə böyük hesab gözlənilmir. Paykan müdafiədə sıx oturacaq.</p>
-<p><b>Forma:</b> Foolad daha keyfiyyətli heyətə malikdir, Paykan isə evdə xal qazanmaq üçün oyunu bağlamağa çalışacaq.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Bu cütlükdə oyunlar adətən kiçik hesabla bitir, bir qol oyunun taleyini həll edir.</p>
-<p><b>Zədəlilər:</b> Rəsmi zədə siyahısı yayımlanmayıb, heyətlər oyundan əvvəl dəqiqləşəcək.</p>
-<p><b>Statistika:</b> Liqada qol ortalaması aşağıdır, 0-1 və 1-1 real hesablardır.</p>
-<p><b>Açar amil:</b> İlk qol. Hesabı açan tərəf oyunu bağlamağa çalışacaq və temp daha da düşəcək.</p>
-<p><b>Niyə bu seçim:</b> Qalib tərəfi tutmaqdan çox, oyunun xarakterinə oynamaq daha etibarlıdır. Azqollu oyun gözlənilir.</p>
-<p><b>Risk:</b> Erkən qol oyunun planını poza və ikinci, üçüncü qol üçün şərait yarada bilər.</p>
-<p class="alt"><b>Alternativ:</b> Foolad qalib gəlir &nbsp;•&nbsp; <b>Hesab təxmini:</b> 0-1</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-
-<details class="card" data-cat="tunisia" data-time="17" data-conf="80"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/tn.png" alt="">Tunis Liqası 1</span><span class="time">17:00</span></div>
-<div class="teams"><span class="num">9</span>Olimpik de Beya – CS Sfaksien</div>
-<div class="pick">Seçim: <b>2.5 qol alt</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> Tunis liqasında oyunlar çox vaxt bağlı və fiziki keçir. Hər iki komanda əvvəlcə səhv etməməyə çalışacaq, qol şansları az olacaq.</p>
-<p><b>Forma:</b> Sfaksien səviyyəcə üstündür, amma səfərdə oyunu açmaq istəməyəcək. Ev sahibi müdafiədə dözüb xal axtaracaq.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Bu cütlükdə kiçik hesablı oyunlar çoxdur, bir qol adətən kifayət edir.</p>
-<p><b>Zədəlilər:</b> Rəsmi zədə siyahısı yayımlanmayıb.</p>
-<p><b>Statistika:</b> Az qol gözləntisi çox güclüdür, liqanın xarakteri bunu dəstəkləyir.</p>
-<p><b>Açar amil:</b> İlk qol. Hesabı açan tərəf oyunu bağlamağa çalışacaq.</p>
-<p><b>Niyə bu seçim:</b> Günün ən etibarlı azqollu oyunlarındandır.</p>
-<p><b>Risk:</b> Penalti, qırmızı kart və ya erkən qol oyunu dəyişə bilər.</p>
-<p class="alt"><b>Alternativ:</b> Hər iki qol yox &nbsp;•&nbsp; <b>Hesab təxmini:</b> 0-1</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-
-<details class="card" data-cat="egypt" data-time="22" data-conf="71"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/eg.png" alt="">Misir Premyer Liqası</span><span class="time">22:00</span></div>
-<div class="teams"><span class="num">10</span>Ceramica Cleopatra – Al Ahly</div>
-<div class="pick">Seçim: <b>2.5 qol alt</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> Al Ahly lider kimi gəlir, Ceramica yuxarı yerlər uğrunda mübarizə aparır və evdə asan təslim olmur. Misir liqasında böyük oyunlar adətən ehtiyatlı keçir.</p>
-<p><b>Forma:</b> Al Ahly səviyyəcə üstündür, amma səfərdə oyunu nəzarətdə saxlayıb tələsmədən oynayır. Ceramica müdafiədə nizamlıdır.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Bu cütlükdə oyunlar adətən kiçik hesabla bitir, Al Ahly bir qolla qalib gəlməyi bacarır.</p>
-<p><b>Zədəlilər:</b> Rəsmi zədə siyahısı yayımlanmayıb, heyətlər oyundan əvvəl bilinəcək.</p>
-<p><b>Statistika:</b> 0-1 və 1-1 ən real hesablardır.</p>
-<p><b>Açar amil:</b> İlk qol. Al Ahly hesabı açsa, oyunu sakitləşdirib nəticəni qoruyacaq.</p>
-<p><b>Niyə bu seçim:</b> Qalib tərəf aydındır, azqollu oyun seçimi oyunun xarakterinə uyğundur.</p>
-<p><b>Risk:</b> Erkən qol oyunu tam aça bilər, Ceramica bərabərlik üçün açılmalı olar.</p>
-<p class="alt"><b>Alternativ:</b> Al Ahly qalib gəlir &nbsp;•&nbsp; <b>Hesab təxmini:</b> 0-1</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-<div class="adbox">📢 REKLAM YERİ<br><small>300x250</small></div>
-
-<details class="card" data-cat="iran" data-time="18" data-conf="69"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/ir.png" alt="">İran Pro Liqası</span><span class="time">18:00</span></div>
-<div class="teams"><span class="num">11</span>Esteghlal Tehran – Gol Gohar</div>
-<div class="pick">Seçim: <b>Esteghlal qalib gəlir</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> Esteghlal evdə azarkeş dəstəyi ilə oyuna nəzarət edəcək və təzyiqi tədricən artıracaq. Gol Gohar səfərdə müdafiəyə çəkilib əks-hücum gözləyəcək.</p>
-<p><b>Forma:</b> Ev sahibi heyət keyfiyyətinə görə üstündür və evdə xal itirmək istəmir. Qonaqlar səfərdə nəticə qazanmaqda çətinlik çəkir.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Esteghlal evdə bu rəqibə qarşı adətən üstün tərəf olur, oyunlar kiçik hesabla bitir.</p>
-<p><b>Zədəlilər:</b> Rəsmi zədə siyahısı yayımlanmayıb.</p>
-<p><b>Statistika:</b> İran liqasında bir qol çox vaxt oyunu həll edir.</p>
-<p><b>Açar amil:</b> İlk qol. Esteghlal hesabı açsa, oyunu nəzarətdə saxlayacaq.</p>
-<p><b>Niyə bu seçim:</b> Ev üstünlüyü, azarkeş və heyət keyfiyyəti eyni tərəfdədir.</p>
-<p><b>Risk:</b> Hesab gec açıla bilər və bərabərlik riski artar. Qonaqlar standart vəziyyətdən qol tapa bilər.</p>
-<p class="alt"><b>Alternativ:</b> 2.5 qol alt &nbsp;•&nbsp; <b>Hesab təxmini:</b> 1-0</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-
-<details class="card" data-cat="iran" data-time="14" data-conf="66"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/ir.png" alt="">İran Pro Liqası</span><span class="time">14:30</span></div>
-<div class="teams"><span class="num">12</span>Kheybar Khorramabad – Fajr Sepasi</div>
-<div class="pick">Seçim: <b>2.5 qol alt</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> Aşağı sıraların oyunudur, iki komanda da əvvəlcə uduzmamağa çalışacaq. Qol şansları az, orta sahə mübarizəsi çox olacaq.</p>
-<p><b>Forma:</b> Komandalar arasında böyük güc fərqi yoxdur, heç biri oyunu açmaq istəmir.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Bu cütlükdə oyunlar adətən azqollu və mübarizəli keçir.</p>
-<p><b>Zədəlilər:</b> Rəsmi zədə siyahısı yayımlanmayıb.</p>
-<p><b>Statistika:</b> İran liqasında qol ortalaması aşağıdır, 1-0 və 1-1 ən çox rast gəlinən hesablardandır.</p>
-<p><b>Açar amil:</b> İlk qol. Hesabı açan tərəf oyunu bağlamağa çalışacaq.</p>
-<p><b>Niyə bu seçim:</b> Qalib tərəfi tutmaq çətindir, amma oyunun xarakteri aydındır: ehtiyatlı və azqollu.</p>
-<p><b>Risk:</b> Erkən qol ssenarini dəyişib oyunu aça bilər.</p>
-<p class="alt"><b>Alternativ:</b> Heç-heçə &nbsp;•&nbsp; <b>Hesab təxmini:</b> 1-1</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-
-<details class="card" data-cat="tunisia" data-time="17" data-conf="73"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/tn.png" alt="">Tunis Liqası 1</span><span class="time">17:00</span></div>
-<div class="teams"><span class="num">13</span>US Monastir – AS Soliman</div>
-<div class="pick">Seçim: <b>US Monastir qalib gəlir</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> Monastir evdə favoritdir və oyunu rəqib yarımmeydançasında keçirəcək. Soliman müdafiədə oturub oyunu uzatmağa çalışacaq.</p>
-<p><b>Forma:</b> Ev sahibi səviyyəcə üstündür və evdə xal itirmək istəmir. Qonaqlar səfərdə zəif nəticələr göstərir.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Monastir bu rəqibə qarşı adətən üstün tərəf olur, xüsusilə evdə.</p>
-<p><b>Zədəlilər:</b> Rəsmi zədə siyahısı yayımlanmayıb.</p>
-<p><b>Statistika:</b> Tunis liqasında hesablar kiçik olur, 1-0 və 2-0 real hesablardır.</p>
-<p><b>Açar amil:</b> İlk qol. Monastir hesabı açsa, oyun tam nəzarətə keçəcək.</p>
-<p><b>Niyə bu seçim:</b> Səviyyə, forma və ev üstünlüyü eyni tərəfdədir.</p>
-<p><b>Risk:</b> Hesab gec açılsa, gərginlik artar və bərabərlik riski yaranar.</p>
-<p class="alt"><b>Alternativ:</b> 2.5 qol alt &nbsp;•&nbsp; <b>Hesab təxmini:</b> 2-0</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-
-<details class="card" data-cat="tunisia" data-time="17" data-conf="67"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/tn.png" alt="">Tunis Liqası 1</span><span class="time">17:00</span></div>
-<div class="teams"><span class="num">14</span>Etoile Sahel – ES Metlaoui</div>
-<div class="pick">Seçim: <b>Etoile Sahel qalib gəlir</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> Etoile Sahel evdə təzyiq quracaq, azarkeş dəstəyi böyükdür. Metlaoui müdafiədə dözüb əks-hücum və standart vəziyyət gözləyəcək.</p>
-<p><b>Forma:</b> Ev sahibi heyət keyfiyyətinə görə üstündür. Qonaqlar səfərdə xal qazanmaqda çətinlik çəkir.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Etoile Sahel evdə bu rəqibə qarşı adətən üstün tərəf olur.</p>
-<p><b>Zədəlilər:</b> Rəsmi zədə siyahısı yayımlanmayıb.</p>
-<p><b>Statistika:</b> Tunis liqasında bir qol çox vaxt oyunu həll edir.</p>
-<p><b>Açar amil:</b> İlk qol. Ev sahibi hesabı açsa, oyunu nəzarətdə saxlayacaq.</p>
-<p><b>Niyə bu seçim:</b> Heyət keyfiyyəti və ev üstünlüyü ev sahibindədir.</p>
-<p><b>Risk:</b> Tunis liqasında sürprizlər tez-tez olur, hesab gec açıla bilər.</p>
-<p class="alt"><b>Alternativ:</b> Etoile Sahel 0 handikap &nbsp;•&nbsp; <b>Hesab təxmini:</b> 1-0</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-
-<details class="card" data-cat="uae" data-time="16" data-conf="70"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/ae.png" alt="">BƏƏ Pro Liqası</span><span class="time">16:50</span></div>
-<div class="teams"><span class="num">15</span>Al Dhafra – Al Jazira</div>
-<div class="pick">Seçim: <b>Al Jazira qalib gəlir</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> Al Jazira səfərdə də favoritdir, hücum xətti rəqib müdafiəsi üçün çox təhlükəlidir. Al Dhafra evdə müdafiəyə çəkilib əks-hücum axtaracaq.</p>
-<p><b>Forma:</b> Qonaqlar səviyyəcə üstündür və qol vurmaqda çətinlik çəkmir. Ev sahibi aşağı sıralardadır.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Al Jazira bu cütlükdə adətən üstün tərəf olur, oyunlar qollu keçir.</p>
-<p><b>Zədəlilər:</b> Rəsmi zədə siyahısı yayımlanmayıb.</p>
-<p><b>Statistika:</b> BƏƏ liqasında qol ortalaması yüksəkdir, 1-2 hesabı realdır.</p>
-<p><b>Açar amil:</b> İlk qol. Al Jazira hesabı açsa, ev sahibi açılmalı olacaq və ikinci qol üçün yer yaranacaq.</p>
-<p><b>Niyə bu seçim:</b> Səviyyə fərqi aydındır və qonaqlar səfərdə də favoritdir.</p>
-<p><b>Risk:</b> BƏƏ liqasında oyunlar açıq keçir, ev sahibi qol tapıb oyunu çətinləşdirə bilər.</p>
-<p class="alt"><b>Alternativ:</b> 2.5 qol üst &nbsp;•&nbsp; <b>Hesab təxmini:</b> 1-2</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-<div class="adbox">📢 REKLAM YERİ<br><small>300x250</small></div>
-
-<details class="card" data-cat="iran" data-time="16" data-conf="65"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/ir.png" alt="">İran Pro Liqası</span><span class="time">16:30</span></div>
-<div class="teams"><span class="num">16</span>Mes Rafsanjan – Esteghlal Khuzestan</div>
-<div class="pick">Seçim: <b>2.5 qol alt</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> İki komanda da ehtiyatlı oynayır və riskli hücumlardan qaçır. Qol şansları az, mübarizə çox olacaq.</p>
-<p><b>Forma:</b> Komandalar arasında böyük fərq yoxdur, heç biri oyunu açmaq istəmir.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Bu cütlükdə kiçik hesablı oyunlar çoxdur.</p>
-<p><b>Zədəlilər:</b> Rəsmi zədə siyahısı yayımlanmayıb.</p>
-<p><b>Statistika:</b> İran liqasının xarakteri azqollu oyuna işarə edir.</p>
-<p><b>Açar amil:</b> İlk qol. Hesabı açan tərəf oyunu bağlamağa çalışacaq.</p>
-<p><b>Niyə bu seçim:</b> Qalib tərəfi tutmaq çətindir, oyunun xarakteri isə aydındır.</p>
-<p><b>Risk:</b> Erkən qol hər şeyi dəyişər.</p>
-<p class="alt"><b>Alternativ:</b> Heç-heçə &nbsp;•&nbsp; <b>Hesab təxmini:</b> 1-1</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-
-<details class="card" data-cat="iran" data-time="17" data-conf="64"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/ir.png" alt="">İran Pro Liqası</span><span class="time">17:30</span></div>
-<div class="teams"><span class="num">17</span>Chadormalu – Aluminium Arak</div>
-<div class="pick">Seçim: <b>2.5 qol alt</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> Güclər yaxındır, heç kim riskə getmək istəmir. Oyun orta sahə mübarizəsi şəklində keçəcək, temp aşağı olacaq.</p>
-<p><b>Forma:</b> İki komanda da qol vurmaqda çətinlik çəkir, müdafiəyə daha çox fikir verir.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Bu cütlükdə oyunlar adətən azqollu keçir.</p>
-<p><b>Zədəlilər:</b> Rəsmi zədə siyahısı yayımlanmayıb.</p>
-<p><b>Statistika:</b> Liqada qol ortalaması aşağıdır, 1-0 və 1-1 real hesablardır.</p>
-<p><b>Açar amil:</b> Standart vəziyyətlər. Belə bağlı oyunlarda qol çox vaxt künc və ya cərimə zərbəsindən gəlir.</p>
-<p><b>Niyə bu seçim:</b> Bir qol oyunu həll edə bilər, qol sayı seçimi qalib seçimindən etibarlıdır.</p>
-<p><b>Risk:</b> Erkən qol oyunu açıb qol sayını artıra bilər.</p>
-<p class="alt"><b>Alternativ:</b> Hər iki qol yox &nbsp;•&nbsp; <b>Hesab təxmini:</b> 1-0</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-
-<details class="card" data-cat="tunisia" data-time="17" data-conf="63"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/tn.png" alt="">Tunis Liqası 1</span><span class="time">17:00</span></div>
-<div class="teams"><span class="num">18</span>ES Zarzis – CA Bizertin</div>
-<div class="pick">Seçim: <b>2.5 qol alt</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> Fiziki və ehtiyatlı oyun gözlənilir. Hər iki komanda əvvəlcə məğlub olmamağa çalışacaq, qol şansları az olacaq.</p>
-<p><b>Forma:</b> Komandalar arasında böyük fərq yoxdur, heç biri oyunu açmaq istəmir.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Tunis liqasında bu cür oyunlar adətən 1-0 və ya 1-1 bitir.</p>
-<p><b>Zədəlilər:</b> Rəsmi zədə siyahısı yayımlanmayıb.</p>
-<p><b>Statistika:</b> Az qol gözləntisi güclüdür.</p>
-<p><b>Açar amil:</b> İlk qol. Hesabı açan tərəf oyunu bağlamağa çalışacaq.</p>
-<p><b>Niyə bu seçim:</b> Qalib tərəfi tutmaq çətindir, oyunun xarakteri isə aydındır.</p>
-<p><b>Risk:</b> Penalti və ya erkən qol oyunu dəyişə bilər.</p>
-<p class="alt"><b>Alternativ:</b> Heç-heçə &nbsp;•&nbsp; <b>Hesab təxmini:</b> 1-1</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-
-<details class="card" data-cat="tunisia" data-time="17" data-conf="68"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/tn.png" alt="">Tunis Liqası 1</span><span class="time">17:00</span></div>
-<div class="teams"><span class="num">19</span>JS Omrane – AS Gabes</div>
-<div class="pick">Seçim: <b>JS Omrane qalib gəlir</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> Ev sahibi təzyiq quracaq və oyunu rəqib yarımmeydançasında keçirəcək. Gabes səfərdə müdafiəyə çəkilib xal axtaracaq.</p>
-<p><b>Forma:</b> Ev üstünlüyü və forma ev sahibinin tərəfindədir. Qonaqlar səfərdə çətinlik çəkir.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Ev sahibi bu rəqibə qarşı evdə adətən üstün tərəf olur.</p>
-<p><b>Zədəlilər:</b> Rəsmi zədə siyahısı yayımlanmayıb.</p>
-<p><b>Statistika:</b> Tunis liqasında hesablar kiçik olur.</p>
-<p><b>Açar amil:</b> İlk qol. Ev sahibi hesabı açsa, oyunu nəzarətdə saxlayacaq.</p>
-<p><b>Niyə bu seçim:</b> Ev üstünlüyü və forma fərqi ev sahibindədir.</p>
-<p><b>Risk:</b> Hesab gec açılsa, bərabərlik riski artır.</p>
-<p class="alt"><b>Alternativ:</b> JS Omrane 0 handikap &nbsp;•&nbsp; <b>Hesab təxmini:</b> 2-0</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-
-<details class="card" data-cat="egypt" data-time="19" data-conf="69"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/eg.png" alt="">Misir Premyer Liqası</span><span class="time">19:00</span></div>
-<div class="teams"><span class="num">20</span>Al Masry – Pharco</div>
-<div class="pick">Seçim: <b>Al Masry qalib gəlir</b></div>
-<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Oyunun mənzərəsi:</b> Al Masry evdə oyuna nəzarət edəcək və təzyiqi tədricən artıracaq. Pharco səfərdə müdafiəyə çəkiləcək və əks-hücum gözləyəcək.</p>
-<p><b>Forma:</b> Ev sahibi cədvəldə daha yuxarıdadır və evdə xal itirmək istəmir. Qonaqlar səfərdə az qol vurur.</p>
-<p><b>Qarşılıqlı oyunlar:</b> Al Masry bu rəqibə qarşı adətən üstün tərəf olur, xüsusilə evdə.</p>
-<p><b>Zədəlilər:</b> Rəsmi zədə siyahısı yayımlanmayıb, heyətlər oyundan əvvəl dəqiqləşəcək.</p>
-<p><b>Statistika:</b> Misir liqasında bir qol çox vaxt oyunu həll edir, 1-0 və 2-0 real hesablardır.</p>
-<p><b>Açar amil:</b> İlk qol. Al Masry hesabı açsa, oyunu nəzarətdə saxlayacaq.</p>
-<p><b>Niyə bu seçim:</b> Cədvəl vəziyyəti, heyət və ev üstünlüyü Al Masry-nin tərəfindədir.</p>
-<p><b>Risk:</b> Hesab gec açıla bilər və gərginlik artar, bərabərlik riski yaranar.</p>
-<p class="alt"><b>Alternativ:</b> 2.5 qol alt &nbsp;•&nbsp; <b>Hesab təxmini:</b> 1-0</p>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>
-</div></details>
-
-</div>
+<div id="games"></div>
 <div class="empty" id="empty">Axtarışa uyğun oyun tapılmadı.</div>
 
 <h2 class="mt">📰 İdman xəbərləri</h2>
 <div class="news-main">
 <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&q=80&auto=format&fit=crop" alt="Futbol stadionu" onerror="this.style.display='none'">
-<div class="nbody">
-<span class="ntag">Türkiyə Kuboku</span>
-<h3>Galatasaray 7-0 qalib gəldi</h3>
-<p>Galatasaray kubokda Muş Sporu 7-0 hesabı ilə keçdi və növbəti mərhələyə yüksəldi. Oyun demək olar bir qapıya keçdi, fərq ilk hissədən böyük idi. Gənc oyunçular da özünü göstərdi və azarkeşlər oyundan razı qaldı. Növbəti rəqib sabah püşkatmada bilinəcək.</p>
-</div>
-</div>
-<div class="news-item">
-<div class="nphoto"><img src="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=400&q=80&auto=format&fit=crop" alt="Qızıl kubok" onerror="this.src='https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=400&q=80&auto=format&fit=crop'"></div>
-<div>
-<span class="ntag gold">Səudiyyə Liqası</span>
-<h3>Al-Nassr Super Kuboku qazandı</h3>
-<p>Al-Nassr finalda Al-Ahlini 3-1 hesabı ilə uddu və kuboku qaldırdı. Ronaldo yenə qol vurdu və oyunun əsas fiqurlarından oldu. Al-Ahli bir ara hesabı bərabərləşdirsə də, son dəqiqələrdə üstünlük yenə Al-Nassrda idi. Bu qələbə komandaya mövsümün davamı üçün böyük inam verəcək.</p>
-</div>
-</div>
-<div class="news-item">
-<div class="nphoto"><img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=400&q=80&auto=format&fit=crop" alt="Stadion tribunu" onerror="this.src='https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=400&q=80&auto=format&fit=crop'"></div>
-<div>
-<span class="ntag green">Seçim nəticəsi</span>
-<h3>Dünənki seçimlər tutdu</h3>
-<p>Dünənki əsas seçimlərimiz tam tutdu. Aris, PAOK, Alanyaspor və Zamalek hamısı qalib gəldi. Ümumilikdə 20 proqnozdan 12-si tutdu, 8-i tutmadı. Bütün nəticələr şəffaflıq üçün aşağıda arxivdə saxlanılır.</p>
-</div>
-</div>
-<div class="news-item">
-<div class="nphoto"><img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=400&q=80&auto=format&fit=crop" alt="Azarkeşlər stadionda" onerror="this.src='https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=400&q=80&auto=format&fit=crop'"></div>
-<div>
-<span class="ntag red">Mərakeş Liqası</span>
-<h3>Kasablanka derbisi bu axşamdır</h3>
-<p>Bu gün saat 22:00-da Raja ilə Wydad üz-üzə gələcək. Bu oyun Mərakeş futbolunun ən böyük derbisidir və stadionda böyük ab-hava gözlənilir. Güclər bir-birinə yaxındır, heç kim uduzmaq istəmir. Bizim proqnozumuz heç-heçədir, ətraflı analizi yuxarıda 5-ci kartda oxuya bilərsiniz.</p>
-</div>
-</div>
+<div class="nbody"><span class="ntag">Səudiyyə Liqası</span>
+<h3>Al Hilal liderdir, derbi 1 yanvardadır</h3>
+<p>Al Hilal Al Riyadhı 4-0 udub xalını 43-ə çatdırdı və Al Nassrdan 3 xal öndədir. İki komanda 1 yanvarda Ər-Riyad derbisində üz-üzə gələcək. Al Nassr qalib gəlsə, xallar bərabərləşəcək, Al Hilal udsa fərq 6-ya çıxacaq.</p></div></div>
+
+<div class="news-item"><div class="nphoto"><img src="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=400&q=80&auto=format&fit=crop" alt="Qızıl kubok"></div>
+<div><span class="ntag gold">Super Kubok</span><h3>Al-Nassr Super Kuboku qazandı</h3>
+<p>Al-Nassr finalda Al-Ahlini 3-1 hesabı ilə uddu və kuboku qaldırdı. Ronaldo yenə qol vurdu. Komandanın növbəti oyunu 27 dekabrda Asiya Çempionlar Liqasında Al Wasla qarşıdır.</p></div></div>
+
+<div class="news-item"><div class="nphoto"><img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=400&q=80&auto=format&fit=crop" alt="Futbol topu meydanda"></div>
+<div><span class="ntag green">Türkiyə Kuboku</span><h3>Galatasaray 7-0 qalib gəldi</h3>
+<p>Galatasaray kubokda Muş Sporu 7-0 hesabı ilə keçdi və növbəti mərhələyə yüksəldi. Oyun demək olar bir qapıya keçdi, gənc oyunçular da özünü göstərdi.</p></div></div>
+
+<div class="news-item"><div class="nphoto"><img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=400&q=80&auto=format&fit=crop" alt="Azarkeşlər stadionda"></div>
+<div><span class="ntag red">Mərakeş Liqası</span><h3>Kasablanka derbisi bu axşamdır</h3>
+<p>Raja ilə Wydad arasındakı derbi Mərakeş futbolunun ən böyük oyunudur. Güclər yaxındır, heç kim uduzmaq istəmir. Bizim proqnozumuz heç-heçə idi.</p></div></div>
+
+<div class="news-item"><div class="nphoto"><img src="https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?w=400&q=80&auto=format&fit=crop" alt="Futbol qapısı və top"></div>
+<div><span class="ntag">İngiltərə</span><h3>Sabah Boxing Day oyunları başlayır</h3>
+<p>25 dekabrda Avropada demək olar oyun yoxdur, amma 26 dekabrdan İngiltərədə Boxing Day turu başlayır. Sabahın proqnozları bu axşam saat 23:00-da saytda olacaq.</p></div></div>
 
 <h2 class="mt">📊 Nəticələr</h2>
 <div class="info">
 <p><b>23 Dekabr 2026:</b> 20 proqnozdan <b>12-si tutdu ✅</b>, 8-i tutmadı ❌</p>
-<p style="margin-top:10px">🎟️ <b>Günün seçimləri tutdu:</b> Aris, PAOK, Alanyaspor və Zamalek qalib gəldi.</p>
+<p style="margin-top:10px">24 dekabrın nəticələri oyunlar bitəndən sonra, sabah səhər əlavə olunacaq.</p>
 <p style="margin-top:10px">Şəffaflıq üçün uduzan proqnozlar da silinmir, hamısı aşağıda arxivdədir.</p>
 </div>
 <h2 class="mt">🗂️ Keçmiş proqnozlar</h2>
-<div class="info">
-<p>Keçmiş günlərin proqnozları və nəticələri burada olacaq. Uduzan proqnozlar da silinmir.</p>
-<div id="archive">
-<details style="margin-top:12px">
+<div class="info"><p>Keçmiş günlərin proqnozları və nəticələri burada olacaq. Uduzan proqnozlar da silinmir.</p>
+<div id="archive"><details style="margin-top:12px">
 <summary style="cursor:pointer;font-weight:bold;color:#1456a0">📅 23 Dekabr 2026 • 12/20 tutdu ✅</summary>
 <div style="margin-top:10px;line-height:2">
-✅ Al-Ahli 1-3 Al-Nassr • Hər iki qol<br>
-✅ Olympiacos 1-1 AEK • 2.5 qol alt<br>
-✅ Galatasaray 7-0 Muş Spor • Galatasaray -2.5<br>
-✅ PAOK 4-0 Larissa • PAOK qalib<br>
-✅ Zamalek 1-0 El Geish • Zamalek qalib<br>
-❌ Sivasspor 0-2 Samsunspor • Hər iki qol<br>
-✅ Alanyaspor 3-2 1461 Trabzon • Alanyaspor qalib<br>
-✅ Fatih Karagümrük 2-4 Çaykur Rizespor • 2.5 qol üst<br>
-✅ Aris 2-0 Niki Volou • Aris qalib<br>
-❌ OFI Crete 0-3 Asteras Tripolis • 2.5 qol alt<br>
-✅ Al Masry 5-2 El Gouna • Al Masry qalib<br>
-❌ Smouha 0-0 Pyramids • Pyramids qalib<br>
-❌ RS Berkane 1-1 Widad Temara • Berkane qalib<br>
-✅ FAR Rabat 2-0 Amal Tiznit • FAR Rabat -1.5<br>
-✅ Ajman 2-2 Al Wasl • 2.5 qol üst<br>
-❌ Arbroath 0-1 Inverness • Hər iki qol<br>
-❌ Ayr United 1-0 Greenock Morton • 2.5 qol üst<br>
-✅ Portimonense 1-0 Lourosa • Portimonense qalib<br>
-❌ Partizani 3-2 AF Elbasani • 2.5 qol alt<br>
-❌ Mingəçevir 0-0 MOİK Bakı • Mingəçevir qalib
-</div>
-</details>
-</div>
-</div>
+✅ Al-Ahli 1-3 Al-Nassr • Hər iki qol<br>✅ Olympiacos 1-1 AEK • 2.5 qol alt<br>✅ Galatasaray 7-0 Muş Spor • Galatasaray -2.5<br>✅ PAOK 4-0 Larissa • PAOK qalib<br>✅ Zamalek 1-0 El Geish • Zamalek qalib<br>❌ Sivasspor 0-2 Samsunspor • Hər iki qol<br>✅ Alanyaspor 3-2 1461 Trabzon • Alanyaspor qalib<br>✅ Fatih Karagümrük 2-4 Çaykur Rizespor • 2.5 qol üst<br>✅ Aris 2-0 Niki Volou • Aris qalib<br>❌ OFI Crete 0-3 Asteras Tripolis • 2.5 qol alt<br>✅ Al Masry 5-2 El Gouna • Al Masry qalib<br>❌ Smouha 0-0 Pyramids • Pyramids qalib<br>❌ RS Berkane 1-1 Widad Temara • Berkane qalib<br>✅ FAR Rabat 2-0 Amal Tiznit • FAR Rabat -1.5<br>✅ Ajman 2-2 Al Wasl • 2.5 qol üst<br>❌ Arbroath 0-1 Inverness • Hər iki qol<br>❌ Ayr United 1-0 Greenock Morton • 2.5 qol üst<br>✅ Portimonense 1-0 Lourosa • Portimonense qalib<br>❌ Partizani 3-2 AF Elbasani • 2.5 qol alt<br>❌ Mingəçevir 0-0 MOİK Bakı • Mingəçevir qalib
+</div></details></div></div>
 
 <h2 class="mt">ℹ️ BOLQOL nədir?</h2>
 <div class="info">
 <p>BOLQOL hər gün 20 oyunu seçib hər birinə oyunun mənzərəsi, forma, qarşılıqlı oyunlar, zədəlilər, statistika, açar amil, risk və əminlik faizi ilə ətraflı analiz verir.</p>
-<p style="margin-top:10px">Yeni proqnozlar hər gün saat <b>12:00</b>-da yayımlanır.</p>
+<p style="margin-top:10px">Yeni proqnozlar hər axşam saat <b>23:00</b>-da yayımlanır.</p>
 </div>
 </main>
 <div class="adside"><div class="adbox">📢 REKLAM YERİ<br><small>200x600</small></div></div>
 </div>
-
-<footer>
-<b>⚽ BOLQOL</b><br>
-<div id="counter">👁️ Baxış sayı yüklənir...</div>
-<a href="terms.html">📜 Şərtlər və qaydalar</a><br>
-Proqnozlar analizdir, qazanc zəmanəti deyil.<br>
-Məsuliyyətli oynayın • 18+
-</footer>
-
+<footer><b>⚽ BOLQOL</b><br><div id="counter">👁️ Baxış sayı yüklənir...</div>
+<a href="terms.html">📜 Şərtlər və qaydalar</a><br>Proqnozlar analizdir, qazanc zəmanəti deyil.<br>Məsuliyyətli oynayın • 18+</footer>
 <div id="stickyAd">📢 REKLAM YERİ 320x50<button onclick="document.getElementById('stickyAd').remove()">✕</button></div>
 
 <script>
-let currentCat='all', currentTime='all', onlyRisk=false, onlyFav=false;
-let favs=[];
+const countries=[["all","⭐ Hamısı",""],["azerbaijan","Azərbaycan","az"],["turkiye","Türkiyə","tr"],["england","İngiltərə","gb-eng"],["spain","İspaniya","es"],["italy","İtaliya","it"],["germany","Almaniya","de"],["france","Fransa","fr"],["netherlands","Hollandiya","nl"],["portugal","Portuqaliya","pt"],["belgium","Belçika","be"],["scotland","Şotlandiya","gb-sct"],["austria","Avstriya","at"],["switzerland","İsveçrə","ch"],["denmark","Danimarka","dk"],["norway","Norveç","no"],["sweden","İsveç","se"],["poland","Polşa","pl"],["czechia","Çexiya","cz"],["croatia","Xorvatiya","hr"],["serbia","Serbiya","rs"],["ukraine","Ukrayna","ua"],["greece","Yunanıstan","gr"],["albania","Albaniya","al"],["romania","Rumıniya","ro"],["hungary","Macarıstan","hu"],["russia","Rusiya","ru"],["georgia","Gürcüstan","ge"],["kazakhstan","Qazaxıstan","kz"],["saudi","Səudiyyə Ərəbistanı","sa"],["uae","BƏƏ","ae"],["egypt","Misir","eg"],["morocco","Mərakeş","ma"],["algeria","Əlcəzair","dz"],["tunisia","Tunis","tn"],["iran","İran","ir"],["iraq","İraq","iq"],["israel","İsrail","il"],["jordan","İordaniya","jo"],["bahrain","Bəhreyn","bh"],["ghana","Qana","gh"],["usa","ABŞ","us"],["mexico","Meksika","mx"],["brazil","Braziliya","br"],["argentina","Argentina","ar"],["japan","Yaponiya","jp"],["korea","Cənubi Koreya","kr"],["australia","Avstraliya","au"]];
+document.getElementById('countries').innerHTML=countries.map((c,i)=>'<button class="'+(i==0?'active':'')+'" onclick="filterGames(\''+c[0]+'\',this)">'+(c[2]?'<img class="flag" src="https://flagcdn.com/w40/'+c[2]+'.png" alt="">':'')+c[1]+'</button>').join('');
+
+const G=[
+["iran","ir","İran Pro Liqası","16:45",16,74,"Persepolis – Chadormalu","Persepolis qalib gəlir","Persepolis evdə favoritdir və oyunu rəqib yarımmeydançasında keçirəcək. Chadormalu müdafiədə sıx oturub əks-hücum gözləyəcək, amma 90 dəqiqə bu təzyiqə dözmək çətindir.","Heyət keyfiyyəti və ev üstünlüyü ev sahibindədir. İran liqasında hesablar kiçik olur, bir qol çox vaxt oyunu həll edir.","İlk qol. Persepolis hesabı açsa, oyun tam nəzarətə keçəcək.","Hesab gec açıla bilər və bərabərlik riski artar.","2.5 qol alt","1-0"],
+["algeria","dz","Əlcəzair Liqası • Derbi","21:00",21,63,"USM Alger – MC Alger","Heç-heçə","Əlcəzair derbisidir, iki komanda da eyni şəhərdəndir və heç kim uduzmaq istəmir. Belə oyunlarda əvvəlcə səhv etməmək düşünülür, qol şansları az olur.","Güclər bir-birinə yaxındır, derbidə forma ikinci plana keçir. Kiçik hesablı oyun və bərabərlik realdır.","İlk qol. Hesabı açan tərəf oyunu bağlamağa çalışacaq, digəri bərabərlik axtaracaq.","Erkən qol və ya qırmızı kart oyunun planını poza bilər. Günün riskli seçimlərindəndir.","2.5 qol alt","1-1"],
+["uae","ae","BƏƏ Pro Liqası","19:35",19,70,"Shabab Al Ahli – Al Wahda","Hər iki komanda qol vurar","BƏƏ liqasının böyük oyunlarındandır. İki komanda da hücumda güclüdür və açıq oynamağı sevir, müdafiələr isə hücum qədər etibarlı deyil.","BƏƏ liqasında qol ortalaması yüksəkdir, bu cütlüyün oyunları adətən qollu keçir.","Oyunun tempi. Oyun sürətlənsə, hər iki qapıya qol yaxınlaşacaq.","İlk hissə qolsuz keçsə və komandalar ehtiyatlı oynasa, seçim çətinləşər.","2.5 qol üst","2-1"],
+["uae","ae","BƏƏ Pro Liqası","16:50",16,72,"Al Jazira – Al Dhafra","Al Jazira qalib gəlir","Al Jazira evdə favoritdir, hücum xətti rəqib müdafiəsi üçün təhlükəlidir. Al Dhafra müdafiəyə çəkilib əks-hücum axtaracaq.","Səviyyə fərqi aydındır, Al Jazira qol vurmaqda çətinlik çəkmir.","İlk qol. Ev sahibi hesabı açsa, qonaqlar açılmalı olacaq.","BƏƏ liqasında oyunlar açıq keçir, qonaq qol tapıb oyunu çətinləşdirə bilər.","2.5 qol üst","2-1"],
+["azerbaijan","az","Azərbaycan I Liqası","14:00",14,64,"Zaqatala – Şahdağ Qusar","Hər iki komanda qol vurar","Azərbaycanın I Liqasında oyunlar mübarizəli keçir və müdafiələr səhvsiz deyil. Ev sahibi azarkeş qarşısında hücum edəcək, qonaqlar da qol şansı tapacaq.","İki tərəfin də qol imkanı realdır, qapını quru saxlamaq çətindir.","İlk qol. Hesabı açan tərəf oyunu bağlaya bilməsə, cavab qolu gələcək.","Oyun bağlı keçsə və şanslar az olsa, qol sayı azala bilər.","2.5 qol üst","2-1"],
+["iran","ir","İran Pro Liqası","17:30",17,71,"Foolad – Gol Gohar","2.5 qol alt","İran liqası ehtiyatlı və azqollu keçir. Foolad favoritdir, amma böyük hesab gözlənilmir, Gol Gohar müdafiədə nizamlıdır.","Bu cütlükdə oyunlar adətən kiçik hesabla bitir, bir qol oyunu həll edir.","İlk qol. Hesabı açan tərəf oyunu bağlamağa çalışacaq.","Erkən qol oyunu açıb qol sayını artıra bilər.","Foolad qalib gəlir","1-0"],
+["iran","ir","İran Pro Liqası","15:30",15,68,"Nassaji Mazandaran – Sanat Naft","2.5 qol alt","İki komanda da riskli hücumlardan qaçır, oyun orta sahə mübarizəsi şəklində keçəcək. Qol şansları az olacaq.","İran liqasında qol ortalaması aşağıdır, 1-0 və 1-1 ən real hesablardır.","Standart vəziyyətlər. Bağlı oyunlarda qol çox vaxt künc və ya cərimə zərbəsindən gəlir.","Erkən qol ssenarini dəyişə bilər.","Nassaji qalib gəlir","1-0"],
+["tunisia","tn","Tunis Liqası 1","17:00",17,70,"Stade Tunisien – JS Omrane","Stade Tunisien qalib gəlir","Ev sahibi təzyiq quracaq və oyunu rəqib yarımmeydançasında keçirəcək. Qonaqlar səfərdə müdafiəyə çəkilib xal axtaracaq.","Səviyyə və ev üstünlüyü ev sahibindədir, Tunis liqasında hesablar kiçik olur.","İlk qol. Ev sahibi hesabı açsa, oyunu nəzarətdə saxlayacaq.","Hesab gec açılsa, bərabərlik riski artır.","2.5 qol alt","1-0"],
+["tunisia","tn","Tunis Liqası 1","17:00",17,73,"CA Bizertin – Sakiet Eddaïer","2.5 qol alt","Tunis liqasında oyunlar bağlı və fiziki keçir. Hər iki komanda əvvəlcə səhv etməməyə çalışacaq, qol şansları az olacaq.","Az qol gözləntisi güclüdür, bir qol adətən kifayət edir.","İlk qol. Hesabı açan tərəf oyunu bağlamağa çalışacaq.","Penalti və ya erkən qol oyunu dəyişə bilər.","CA Bizertin qalib gəlir","1-0"],
+["iraq","iq","İraq Liqası","15:00",15,66,"Al Shorta – Al Quwa Al Jawiya","2.5 qol alt","İraqın iki böyük komandası üz-üzə gəlir, oyun ehtiyatlı və fiziki keçəcək. Heç kim uduzmaq istəmir, qol şansları az olacaq.","Derbi xarakterli oyundur, kiçik hesab və bərabərlik realdır.","İlk qol. Hesabı açan tərəf oyunu bağlamağa çalışacaq.","Erkən qol oyunu tam aça bilər.","Heç-heçə","1-1"],
+["iraq","iq","İraq Liqası","17:30",17,68,"Al Zawraa – Al Karma","Al Zawraa qalib gəlir","Al Zawraa evdə favoritdir və təzyiqi tədricən artıracaq. Qonaqlar müdafiədə dözüb əks-hücum gözləyəcək.","Heyət keyfiyyəti və ev üstünlüyü ev sahibindədir.","İlk qol. Ev sahibi hesabı açsa, oyun nəzarətə keçəcək.","Hesab gec açıla bilər, bərabərlik riski var.","2.5 qol alt","1-0"],
+["iraq","iq","İraq Liqası","19:00",19,63,"Al Minaa – Al Jolan","Hər iki komanda qol vurar","İki komanda da qol tapa bilir, amma müdafiədə boşluqlar verir. Oyun açıq keçsə, hər iki qapıya qol yaxınlaşacaq.","Qol gözləntisi orta-yüksəkdir, qapını quru saxlamaq çətindir.","İlk qol. Hesabı açan tərəf oyunu bağlaya bilməsə, cavab qolu gələcək.","Oyun bağlı keçsə, qol sayı azala bilər.","2.5 qol üst","2-1"],
+["jordan","jo","İordaniya Liqası","18:00",18,65,"Al Ramtha – Al Wihdat","Al Wihdat qalib gəlir","Al Wihdat səfərdə də favoritdir, heyət keyfiyyəti rəqibdən üstündür. Ev sahibi müdafiədə oturub əks-hücum axtaracaq.","Qonaqlar səviyyəcə üstündür, amma səfər oyunu asan olmayacaq.","İlk qol. Qonaqlar hesabı açsa, ev sahibi açılmalı olacaq.","Ev sahibi azarkeş dəstəyi ilə sürpriz edə bilər.","2.5 qol alt","0-1"],
+["bahrain","bh","Bəhreyn Liqası","19:00",19,67,"Manama – Al Najma","2.5 qol alt","Bəhreyn liqasında oyunlar ehtiyatlı keçir, qol şansları az olur. Hər iki komanda əvvəlcə müdafiəni düşünəcək.","Kiçik hesablı oyun gözlənilir, bir qol oyunu həll edə bilər.","İlk qol. Hesabı açan tərəf oyunu bağlamağa çalışacaq.","Erkən qol oyunu aça bilər.","Heç-heçə","1-1"],
+["bahrain","bh","Bəhreyn Liqası","19:00",19,66,"Al Ittifaq Maqaba – A'Ali","2.5 qol alt","Güclər yaxındır, heç kim riskə getmək istəmir. Oyun orta sahə mübarizəsi şəklində keçəcək, temp aşağı olacaq.","Az qol gözləntisi güclüdür, 1-0 və 1-1 real hesablardır.","Standart vəziyyətlər qolun əsas mənbəyi ola bilər.","Penalti və ya erkən qol hər şeyi dəyişər.","Al Ittifaq qalib gəlir","1-0"],
+["israel","il","İsrail Kuboku","16:00",16,72,"Maccabi Netanya – Hapoel Kfar Saba","Maccabi Netanya qalib gəlir","Kubok oyunudur, Netanya səviyyəcə üstündür və evdə favoritdir. Qonaqlar müdafiədə oturub oyunu uzatmağa çalışacaq.","Səviyyə fərqi aydındır, ev sahibi oyunu rəqib yarımmeydançasında keçirəcək.","İlk qol. Netanya hesabı açsa, qonaqlar açılmalı olacaq.","Kubokda sürpriz həmişə mümkündür, hesab gec açıla bilər.","2.5 qol üst","2-0"],
+["israel","il","İsrail Kuboku","16:00",16,64,"Hapoel Jerusalem – Hapoel Haifa","Hər iki komanda qol vurar","Kubokda bərabərlik heç kimə sərf etmir, geridə qalan tərəf riskə gedəcək. İki komanda da qol tapa bilir.","Qol şansları olacaq, müdafiələr səhvsiz deyil.","İlk qol. Hesabı açan tərəf oyunu bağlaya bilməsə, cavab qolu gələcək.","Oyun ehtiyatlı keçsə, qol sayı azala bilər.","2.5 qol üst","1-1"],
+["israel","il","İsrail Kuboku","16:00",16,66,"Kafr Qasim – Maccabi Petah Tikva","Maccabi Petah Tikva qalib gəlir","Qonaqlar səviyyəcə üstündür və kubokda favoritdir. Ev sahibi döyüşkən oynayacaq, amma keyfiyyət fərqi özünü göstərəcək.","Heyət keyfiyyəti qonaqlardadır, ev sahibi əks-hücumla qol axtaracaq.","İlk qol. Qonaqlar hesabı açsa, oyun nəzarətə keçəcək.","Kubok sürprizi mümkündür, ev sahibi qol tapıb oyunu çətinləşdirə bilər.","Hər iki qol","1-2"],
+["morocco","ma","Mərakeş Botola","00:00",0,67,"Kawkab Marrakech – FUS Rabat","2.5 qol alt","Mərakeş liqasında oyunlar ehtiyatlı keçir, qol şansları az olur. Hər iki komanda əvvəlcə səhv etməməyə çalışacaq.","Kiçik hesablı oyun gözlənilir, bərabərlik də realdır.","İlk qol. Hesabı açan tərəf oyunu bağlamağa çalışacaq.","Erkən qol oyunu aça bilər.","Heç-heçə","1-1"],
+["ghana","gh","Qana Liqası","19:00",19,62,"Port City – Swedru All Blacks","Hər iki komanda qol vurar","Qana liqasında oyunlar açıq və fiziki keçir, müdafiələr boşluq verir. İki tərəfin də qol şansı realdır.","Qol gözləntisi orta-yüksəkdir, qapını quru saxlamaq çətindir.","İlk qol. Oyun açılsa, cavab qolu üçün şərait yaranacaq.","Şanslar boşa getsə, qol sayı azala bilər. Günün riskli seçimlərindəndir.","2.5 qol üst","2-1"]
+];
+const note='<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>';
+document.getElementById('games').innerHTML=G.map((g,i)=>{
+const ad=(i==4||i==9||i==14)?'<div class="adbox">📢 REKLAM YERİ<br><small>300x250</small></div>':'';
+return '<details class="card'+(i<5?' main-game':'')+'" data-cat="'+g[0]+'" data-time="'+g[4]+'" data-conf="'+g[5]+'"><summary>'
++'<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/'+g[1]+'.png" alt="">'+g[2]+'</span><span class="time">'+g[3]+'</span></div>'
++'<div class="teams"><span class="num">'+(i+1)+'</span>'+g[6]+'</div>'
++'<div class="pick">Seçim: <b>'+g[7]+'</b></div><div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>'
++'<div class="body"><p><b>Oyunun mənzərəsi:</b> '+g[8]+'</p>'
++'<p><b>Forma və statistika:</b> '+g[9]+'</p>'
++'<p><b>Zədəlilər:</b> Bu oyun üçün rəsmi zədə siyahısı yayımlanmayıb, heyətlər oyundan əvvəl dəqiqləşəcək.</p>'
++'<p><b>Açar amil:</b> '+g[10]+'</p>'
++'<p><b>Risk:</b> '+g[11]+'</p>'
++'<p class="alt"><b>Alternativ:</b> '+g[12]+' &nbsp;•&nbsp; <b>Hesab təxmini:</b> '+g[13]+'</p>'+note+'</div></details>'+ad;
+}).join('');
+
+let currentCat='all',currentTime='all',onlyRisk=false,onlyFav=false,favs=[];
 try{favs=JSON.parse(localStorage.getItem('bolqolFavs')||'[]');}catch(e){favs=[];}
 if(localStorage.getItem('bolqolDark')==='1')document.body.classList.add('dark');
 if(window.innerWidth<=760){document.querySelectorAll('.side').forEach(d=>d.removeAttribute('open'));}
 const cards=[...document.querySelectorAll('#games .card')];
 const today=new Date();
+if(today.getHours()>=23)today.setDate(today.getDate()+1);
 const dateStr=String(today.getDate()).padStart(2,'0')+'.'+String(today.getMonth()+1).padStart(2,'0');
 const aylar=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
 document.querySelector('.date').textContent='📅 '+today.getDate()+' '+aylar[today.getMonth()]+' '+today.getFullYear();
@@ -753,18 +304,15 @@ card.dataset.idx=i;
 const t=card.querySelector('.time');if(t)t.textContent=dateStr+' • '+t.textContent;
 const conf=parseInt(card.dataset.conf||'65');
 const risk=conf>=75?'<span class="risk-low">Aşağı risk</span>':conf>=65?'<span class="risk-mid">Orta risk</span>':'<span class="risk-high">Yüksək risk</span>';
-const div=document.createElement('div');
-div.className='conf';
+const div=document.createElement('div');div.className='conf';
 div.innerHTML='Əminlik: '+conf+'% &nbsp;•&nbsp; '+risk+'<div class="confbar"><div style="width:'+conf+'%"></div></div>';
 card.querySelector('.pick').after(div);
 const btn=document.createElement('button');
-btn.className='favbtn'+(favs.includes(i)?' on':'');
-btn.textContent=favs.includes(i)?'❤️':'🤍';
+btn.className='favbtn'+(favs.includes(i)?' on':'');btn.textContent=favs.includes(i)?'❤️':'🤍';
 btn.onclick=function(e){e.preventDefault();e.stopPropagation();
 if(favs.includes(i)){favs=favs.filter(x=>x!==i);btn.textContent='🤍';btn.classList.remove('on');}
 else{favs.push(i);btn.textContent='❤️';btn.classList.add('on');}
-try{localStorage.setItem('bolqolFavs',JSON.stringify(favs));}catch(err){}
-applyFilters();};
+try{localStorage.setItem('bolqolFavs',JSON.stringify(favs));}catch(err){}applyFilters();};
 card.querySelector('summary').appendChild(btn);
 });
 const top3=[...cards].sort((a,b)=>b.dataset.conf-a.dataset.conf).slice(0,3);
@@ -780,31 +328,26 @@ function setTime(t,btn){currentTime=t;document.querySelectorAll('.timebtns butto
 function toggleRisk(btn){onlyRisk=!onlyRisk;btn.classList.toggle('active',onlyRisk);applyFilters();}
 function toggleFav(btn){onlyFav=!onlyFav;btn.classList.toggle('active',onlyFav);applyFilters();}
 function applyFilters(){
-const q=document.getElementById('search').value.toLowerCase().trim();
-let visible=0;
+const q=document.getElementById('search').value.toLowerCase().trim();let visible=0;
 cards.forEach(card=>{
-const hour=parseInt(card.dataset.time||'0');
-let timeOk=true;
-if(currentTime==='day')timeOk=hour<18;
+const hour=parseInt(card.dataset.time||'0');let timeOk=true;
+if(currentTime==='day')timeOk=hour<18&&hour>0;
 if(currentTime==='evening')timeOk=hour>=18;
-if(currentTime==='night')timeOk=hour>=22;
+if(currentTime==='night')timeOk=hour>=22||hour===0;
 const show=(currentCat==='all'||card.dataset.cat===currentCat)&&timeOk&&(!onlyRisk||parseInt(card.dataset.conf)>=75)&&(!onlyFav||favs.includes(parseInt(card.dataset.idx)))&&card.textContent.toLowerCase().includes(q);
-card.style.display=show?'':'none';
-if(show)visible++;
+card.style.display=show?'':'none';if(show)visible++;
 });
 document.getElementById('empty').style.display=visible?'none':'block';
 }
 function sortCards(){
-const mode=document.getElementById('sort').value;
-const box=document.getElementById('games');
+const mode=document.getElementById('sort').value;const box=document.getElementById('games');
 let sorted=[...cards];
 if(mode==='conf')sorted.sort((a,b)=>b.dataset.conf-a.dataset.conf);
 if(mode==='time')sorted.sort((a,b)=>a.dataset.time-b.dataset.time);
 if(mode==='default')sorted.sort((a,b)=>a.dataset.idx-b.dataset.idx);
 sorted.forEach(c=>box.appendChild(c));
 }
-fetch('https://bolqol.goatcounter.com/counter/TOTAL.json')
-.then(r=>r.json())
+fetch('https://bolqol.goatcounter.com/counter/TOTAL.json').then(r=>r.json())
 .then(d=>{document.getElementById('counter').textContent='👁️ Ümumi baxış: '+d.count;})
 .catch(()=>{document.getElementById('counter').textContent='';});
 </script>
