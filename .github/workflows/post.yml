@@ -1,5 +1,8 @@
 name: Telegram post
-"on": workflow_dispatch
+"on":
+  workflow_dispatch:
+  schedule:
+    - cron: "0 13 * * *"
 jobs:
   send:
     runs-on: ubuntu-latest
