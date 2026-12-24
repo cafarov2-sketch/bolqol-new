@@ -689,12 +689,6 @@ if(mode==='time')sorted.sort((a,b)=>a.dataset.time-b.dataset.time);
 if(mode==='default')sorted.sort((a,b)=>a.dataset.idx-b.dataset.idx);
 sorted.forEach(c=>box.appendChild(c));
 }
-function calcCoupon(){
-const a=parseFloat(document.getElementById('amount').value);
-const box=document.getElementById('calcResult');
-if(!a||a<=0){box.textContent='Məbləği yaz, mümkün qazancı hesablayım.';return;}
-box.innerHTML=a+' AZN qoysan, kupon tutsa <b>'+(a*3.82).toFixed(2)+' AZN</b> alarsan. Xalis qazanc: <b>'+(a*3.82-a).toFixed(2)+' AZN</b>.';
-}
 fetch('https://bolqol.goatcounter.com/counter/TOTAL.json')
 .then(r=>r.json())
 .then(d=>{document.getElementById('counter').textContent='👁️ Ümumi baxış: '+d.count;})
