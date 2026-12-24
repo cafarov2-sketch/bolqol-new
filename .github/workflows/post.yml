@@ -1,0 +1,10 @@
+name: Telegram post
+"on": workflow_dispatch
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+        run: curl -s -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" -d chat_id=@bolqol -d text="BolQol yoxlama postu. Sistem isleyir!"
