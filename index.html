@@ -112,9 +112,7 @@ h2.mt{margin-top:30px}
 .note{margin-top:14px;background:rgba(255,255,255,.65);border:1px dashed #9ec8f5;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#475569}
 .empty{display:none;background:#fff;border:1px solid #dbeafe;border-radius:20px;padding:26px;text-align:center;color:#64748b}
 .news-main{background:linear-gradient(160deg,#ffffff,#eef6ff 55%,#e2efff);border:1px solid #cfe6ff;border-radius:22px;overflow:hidden;box-shadow:0 12px 32px rgba(20,70,140,.16);margin-bottom:14px}
-.nbanner{height:190px;background:radial-gradient(circle at 50% 120%,#38bdf8,#1673e6 45%,#0a2a5e 100%);display:flex;align-items:center;justify-content:center;gap:18px;font-size:84px;position:relative;overflow:hidden}
-.nbanner::after{content:"";position:absolute;left:50%;bottom:-90px;width:340px;height:180px;border:3px solid rgba(255,255,255,.55);border-radius:50%;transform:translateX(-50%)}
-.nbanner .small{font-size:52px;opacity:.95}
+.news-main img{width:100%;height:230px;object-fit:cover;display:block;background:#dbeafe}
 .news-main .nbody{padding:20px}
 .news-main h3{font-size:28px;line-height:1.2;color:#0a2a5e;margin:10px 0 8px}
 .news-main p{color:#31567f;line-height:1.7;font-size:15px}
@@ -139,7 +137,7 @@ header{padding:8px 12px;gap:6px}.logo{padding-bottom:7px}.logorow{gap:6px}
 .date{font-size:11px;padding:6px 8px;border-radius:9px}.darkbtn{width:32px;height:32px;font-size:14px;border-radius:9px}
 .hero h1{font-size:28px}.teams{font-size:18px}.layout{flex-direction:column}
 main{order:1;width:100%}aside{order:2;width:100%;position:static}
-.nbanner{height:165px;font-size:70px}.nbanner .small{font-size:42px}.news-main h3{font-size:25px}
+.news-main img{height:200px}.news-main h3{font-size:25px}
 .nicon{width:82px;height:82px;font-size:43px}body::before{font-size:380px;right:-150px}
 #stickyAd{display:block;position:fixed;left:0;right:0;bottom:0;background:#fff7ed;border-top:2px dashed #fdba74;text-align:center;padding:14px 44px 14px 12px;font-weight:bold;color:#9a3412;z-index:50}
 #stickyAd button{position:absolute;right:8px;top:8px;border:none;background:#fed7aa;border-radius:50%;width:28px;height:28px;cursor:pointer}
@@ -205,24 +203,24 @@ body.dark .top3 .item{background:#0f2a3d}body.dark .conf{color:#cbd5e1}body.dark
 
 <h2 class="mt">📰 İdman xəbərləri</h2>
 <div class="news-main">
-<div class="nbanner"><span class="small">🏟️</span><span>⚽</span><span class="small">🏆</span></div>
+<img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&q=80&auto=format&fit=crop" alt="Futbol meydançası və top" onerror="this.src='https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&q=80&auto=format&fit=crop'">
 <div class="nbody"><span class="ntag">Səudiyyə Liqası</span>
 <h3>Al Hilal liderdir, derbi 1 yanvardadır</h3>
 <p>Al Hilal Al Riyadhı 4-0 udub xalını 43-ə çatdırdı və Al Nassrdan 3 xal öndədir. İki komanda 1 yanvarda Ər-Riyad derbisində üz-üzə gələcək. Al Nassr qalib gəlsə, xallar bərabərləşəcək, Al Hilal udsa fərq 6-ya çıxacaq.</p></div></div>
 
-<div class="news-item"><div class="nicon ni-gold">🥅</div>
+<div class="news-item"><div class="nicon ni-gold">🥇</div>
 <div><span class="ntag gold">Super Kubok</span><h3>Al-Nassr Super Kuboku qazandı</h3>
 <p>Al-Nassr finalda Al-Ahlini 3-1 hesabı ilə uddu və kuboku qaldırdı. Ronaldo yenə qol vurdu. Komandanın növbəti oyunu 27 dekabrda Asiya Çempionlar Liqasında Al Wasla qarşıdır.</p></div></div>
 
-<div class="news-item"><div class="nicon ni-green">👟</div>
+<div class="news-item"><div class="nicon ni-green">🎽</div>
 <div><span class="ntag green">Türkiyə Kuboku</span><h3>Galatasaray 7-0 qalib gəldi</h3>
 <p>Galatasaray kubokda Muş Sporu 7-0 hesabı ilə keçdi və növbəti mərhələyə yüksəldi. Oyun demək olar bir qapıya keçdi, gənc oyunçular da özünü göstərdi.</p></div></div>
 
-<div class="news-item"><div class="nicon ni-red">🧤</div>
+<div class="news-item"><div class="nicon ni-red">📣</div>
 <div><span class="ntag red">Mərakeş Liqası</span><h3>Kasablanka derbisi bu axşamdır</h3>
 <p>Raja ilə Wydad arasındakı derbi Mərakeş futbolunun ən böyük oyunudur. Güclər yaxındır, heç kim uduzmaq istəmir. Bizim proqnozumuz heç-heçə idi.</p></div></div>
 
-<div class="news-item"><div class="nicon ni-blue">🏆</div>
+<div class="news-item"><div class="nicon ni-blue">🥁</div>
 <div><span class="ntag">İngiltərə</span><h3>Sabah Boxing Day oyunları başlayır</h3>
 <p>25 dekabrda Avropada demək olar oyun yoxdur, amma 26 dekabrdan İngiltərədə Boxing Day turu başlayır. Sabahın proqnozları bu axşam saat 23:00-da saytda olacaq.</p></div></div>
 
