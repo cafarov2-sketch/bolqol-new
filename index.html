@@ -111,19 +111,30 @@ h2.mt{margin-top:30px}
 .body .alt{background:rgba(255,255,255,.75);border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px}
 .note{margin-top:14px;background:rgba(255,255,255,.65);border:1px dashed #9ec8f5;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#475569}
 .empty{display:none;background:#fff;border:1px solid #dbeafe;border-radius:20px;padding:26px;text-align:center;color:#64748b}
-.news-main{background:linear-gradient(160deg,#ffffff,#eef6ff 55%,#e2efff);border:1px solid #cfe6ff;border-radius:22px;overflow:hidden;box-shadow:0 12px 32px rgba(20,70,140,.16);margin-bottom:14px}
-.news-main img{width:100%;height:230px;object-fit:cover;display:block;background:#dbeafe}
-.news-main .nbody{padding:20px;position:relative;overflow:hidden}
-.news-main h3{font-size:28px;line-height:1.2;color:#0a2a5e;margin:10px 0 8px}
-.news-main p{color:#31567f;line-height:1.7;font-size:15px}
-.ntag{display:inline-block;font-size:11px;font-weight:900;color:#1456a0;background:#dbeafe;padding:5px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
-.ntag.gold{color:#b45309;background:#fef3c7}.ntag.green{color:#15803d;background:#dcfce7}.ntag.red{color:#c2410c;background:#ffedd5}
-.news-item{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(160deg,#ffffff,#eef6ff 55%,#e2efff);border:1px solid #cfe6ff;border-radius:22px;padding:18px;box-shadow:0 12px 32px rgba(20,70,140,.14);margin:14px 0}
-.nphoto{width:96px;height:96px;border-radius:22px;flex-shrink:0;overflow:hidden;position:relative;border:2px solid rgba(255,255,255,.95);box-shadow:0 16px 32px rgba(10,42,94,.28)}
-.nphoto img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.25) contrast(1.08) brightness(1.05)}
-.nphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.38),rgba(255,255,255,0) 42%,rgba(10,42,94,.18))}
-.news-item h3{font-size:18px;color:#0a2a5e;margin:8px 0 5px}
-.news-item p{color:#31567f;line-height:1.65;font-size:14px}
+/* PREMIUM XEBER */
+.newshead{display:flex;align-items:center;gap:12px;margin:30px 0 16px}
+.newshead .nhline{flex:1;height:2px;background:linear-gradient(90deg,#f5d67b,transparent)}
+.newshead h2{margin:0;border:none;padding:0;letter-spacing:.5px}
+.newshead .nhbadge{background:linear-gradient(135deg,#0a2a5e,#1673e6);color:#fde68a;font-size:10px;font-weight:900;letter-spacing:2px;padding:6px 12px;border-radius:999px;border:1px solid #f5d67b}
+.news-main{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 22px 48px rgba(10,42,94,.35);margin-bottom:16px;border:2px solid #f5d67b;background:#0a2a5e}
+.news-main img{width:100%;height:320px;object-fit:cover;display:block;filter:saturate(1.3) contrast(1.1)}
+.news-main .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,42,94,.05) 30%,rgba(6,24,54,.88) 78%,rgba(4,16,38,.97))}
+.news-main .nbody{position:absolute;left:0;right:0;bottom:0;padding:22px}
+.news-main h3{font-size:30px;line-height:1.15;color:#fff;margin:10px 0 8px;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.news-main p{color:#dbeafe;line-height:1.65;font-size:14.5px}
+.ntag{display:inline-block;font-size:10px;font-weight:900;color:#0a2a5e;background:linear-gradient(90deg,#fde68a,#f5d67b);padding:6px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:1.2px;box-shadow:0 4px 14px rgba(245,214,123,.45)}
+.ntag.blue{color:#fff;background:linear-gradient(90deg,#1673e6,#38bdf8)}
+.ntag.green{color:#fff;background:linear-gradient(90deg,#16a34a,#4ade80)}
+.ntag.red{color:#fff;background:linear-gradient(90deg,#dc2626,#fb923c)}
+.news-item{position:relative;display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#0a2a5e 0%,#0d3a7a 55%,#1456a0 100%);border:1px solid rgba(245,214,123,.55);border-radius:24px;padding:16px;box-shadow:0 18px 40px rgba(10,42,94,.30);margin:14px 0;overflow:hidden}
+.news-item::before{content:"";position:absolute;top:0;bottom:0;left:0;width:5px;background:linear-gradient(180deg,#fde68a,#f59e0b,#fde68a)}
+.news-item::after{content:"";position:absolute;top:-60%;left:-30%;width:45%;height:220%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);transform:rotate(18deg);pointer-events:none}
+.nphoto{width:104px;height:104px;border-radius:20px;flex-shrink:0;overflow:hidden;position:relative;border:2px solid #f5d67b;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.nphoto img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.35) contrast(1.12) brightness(1.06)}
+.nphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 45%,rgba(10,42,94,.25))}
+.nnum{position:absolute;top:12px;right:16px;font-size:34px;font-weight:900;color:rgba(253,230,138,.28);line-height:1}
+.news-item h3{font-size:18px;color:#fff;margin:8px 0 5px;padding-right:44px}
+.news-item p{color:#cfe6ff;line-height:1.6;font-size:13.5px}
 footer{background:#0a2a5e;color:#bfdbfe;text-align:center;padding:28px 18px 90px;font-size:13px;line-height:1.7;border-radius:22px 22px 0 0}
 footer b{color:#fff;font-size:18px}footer a{color:#7dd3fc;font-weight:bold}
 #counter{color:#fde68a;font-weight:bold;font-size:15px;margin:8px 0}
@@ -135,17 +146,17 @@ header{padding:8px 12px;gap:6px}.logo{padding-bottom:7px}.logorow{gap:6px}
 .date{font-size:11px;padding:6px 8px;border-radius:9px}.darkbtn{width:32px;height:32px;font-size:14px;border-radius:9px}
 .hero h1{font-size:28px}.teams{font-size:18px}.layout{flex-direction:column}
 main{order:1;width:100%}aside{order:2;width:100%;position:static}
-.news-main img{height:190px}.news-main h3{font-size:25px}
-.nphoto{width:82px;height:82px;border-radius:19px}body::before{font-size:380px;right:-150px}
+.news-main img{height:300px}.news-main h3{font-size:24px}.news-main .nbody{padding:18px}
+.nphoto{width:86px;height:86px;border-radius:17px}body::before{font-size:380px;right:-150px}
 #stickyAd{display:block;position:fixed;left:0;right:0;bottom:0;background:#fff7ed;border-top:2px dashed #fdba74;text-align:center;padding:14px 44px 14px 12px;font-weight:bold;color:#9a3412;z-index:50}
 #stickyAd button{position:absolute;right:8px;top:8px;border:none;background:#fed7aa;border-radius:50%;width:28px;height:28px;cursor:pointer}
 }
 body.dark{background:linear-gradient(180deg,#0f2233,#0b1622);color:#e2e8f0}
 body.dark header{background:rgba(15,34,51,.96)}body.dark .logotext,body.dark .hero,body.dark .hero h1{color:#fff}
 body.dark .ticker{background:#0f2233;color:#cbd5e1;border-color:#1e3a4c}
-body.dark .card,body.dark .side,body.dark .toolbar,body.dark .top3,body.dark .info,body.dark .empty,body.dark .news-main,body.dark .news-item,body.dark .banko{background:#122334;border-color:#1e3a4c;color:#e2e8f0}
-body.dark .teams,body.dark h2,body.dark .top3 h3,body.dark .news-main h3,body.dark .news-item h3{color:#e0f2fe}
-body.dark .body,body.dark .news-main p,body.dark .news-item p{color:#cbd5e1}
+body.dark .card,body.dark .side,body.dark .toolbar,body.dark .top3,body.dark .info,body.dark .empty,body.dark .banko{background:#122334;border-color:#1e3a4c;color:#e2e8f0}
+body.dark .teams,body.dark h2,body.dark .top3 h3{color:#e0f2fe}
+body.dark .body{color:#cbd5e1}
 body.dark .body .alt,body.dark .note,body.dark .pick,body.dark .krow{background:#0f2a3d;border-color:#1e4a66;color:#cbd5e1}
 body.dark .side button{color:#e2e8f0}body.dark .side summary{background:#0f2a3d;color:#7dd3fc}
 body.dark .toolbar input,body.dark .toolbar select{background:#0b1622;color:#fff;border-color:#1e4a66}
@@ -199,28 +210,29 @@ body.dark .top3 .item{background:#0f2a3d}body.dark .conf{color:#cbd5e1}body.dark
 <div id="games"></div>
 <div class="empty" id="empty">Axtarışa uyğun oyun tapılmadı.</div>
 
-<h2 class="mt">📰 İdman xəbərləri</h2>
+<div class="newshead"><h2>İDMAN XƏBƏRLƏRİ</h2><span class="nhbadge">PREMIUM</span><div class="nhline"></div></div>
 <div class="news-main">
-<img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&q=80&auto=format&fit=crop" alt="Futbol stadionu" onerror="this.style.display='none'">
+<img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&q=80&auto=format&fit=crop" alt="Futbol stadionu">
+<div class="shade"></div>
 <div class="nbody"><span class="ntag">Səudiyyə Liqası</span>
 <h3>Al Hilal liderdir, derbi 1 yanvardadır</h3>
-<p>Al Hilal Al Riyadhı 4-0 udub xalını 43-ə çatdırdı və Al Nassrdan 3 xal öndədir. İki komanda 1 yanvarda Ər-Riyad derbisində üz-üzə gələcək. Al Nassr qalib gəlsə, xallar bərabərləşəcək, Al Hilal udsa fərq 6-ya çıxacaq.</p></div></div>
+<p>Al Hilal Al Riyadhı 4-0 udub xalını 43-ə çatdırdı və Al Nassrdan 3 xal öndədir. İki komanda 1 yanvarda Ər-Riyad derbisində üz-üzə gələcək.</p></div></div>
 
-<div class="news-item"><div class="nphoto"><img src="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=400&q=80&auto=format&fit=crop" alt="Qızıl kubok"></div>
-<div><span class="ntag gold">Super Kubok</span><h3>Al-Nassr Super Kuboku qazandı</h3>
-<p>Al-Nassr finalda Al-Ahlini 3-1 hesabı ilə uddu və kuboku qaldırdı. Ronaldo yenə qol vurdu. Komandanın növbəti oyunu 27 dekabrda Asiya Çempionlar Liqasında Al Wasla qarşıdır.</p></div></div>
+<div class="news-item"><span class="nnum">02</span><div class="nphoto"><img src="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=400&q=80&auto=format&fit=crop" alt="Qızıl kubok"></div>
+<div><span class="ntag">Super Kubok</span><h3>Al-Nassr Super Kuboku qazandı</h3>
+<p>Al-Nassr finalda Al-Ahlini 3-1 uddu, Ronaldo yenə qol vurdu. Növbəti oyun 27 dekabrda Al Wasla qarşıdır.</p></div></div>
 
-<div class="news-item"><div class="nphoto"><img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=400&q=80&auto=format&fit=crop" alt="Futbol topu meydanda"></div>
+<div class="news-item"><span class="nnum">03</span><div class="nphoto"><img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=400&q=80&auto=format&fit=crop" alt="Futbol topu meydanda"></div>
 <div><span class="ntag green">Türkiyə Kuboku</span><h3>Galatasaray 7-0 qalib gəldi</h3>
-<p>Galatasaray kubokda Muş Sporu 7-0 hesabı ilə keçdi və növbəti mərhələyə yüksəldi. Oyun demək olar bir qapıya keçdi, gənc oyunçular da özünü göstərdi.</p></div></div>
+<p>Galatasaray kubokda Muş Sporu 7-0 keçdi və növbəti mərhələyə yüksəldi. Oyun demək olar bir qapıya keçdi.</p></div></div>
 
-<div class="news-item"><div class="nphoto"><img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=400&q=80&auto=format&fit=crop" alt="Azarkeşlər stadionda"></div>
+<div class="news-item"><span class="nnum">04</span><div class="nphoto"><img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=400&q=80&auto=format&fit=crop" alt="Azarkeşlər stadionda"></div>
 <div><span class="ntag red">Mərakeş Liqası</span><h3>Kasablanka derbisi bu axşamdır</h3>
-<p>Raja ilə Wydad arasındakı derbi Mərakeş futbolunun ən böyük oyunudur. Güclər yaxındır, heç kim uduzmaq istəmir. Bizim proqnozumuz heç-heçə idi.</p></div></div>
+<p>Raja ilə Wydad derbisi Mərakeş futbolunun ən böyük oyunudur. Güclər yaxındır, proqnozumuz heç-heçə idi.</p></div></div>
 
-<div class="news-item"><div class="nphoto"><img src="https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?w=400&q=80&auto=format&fit=crop" alt="Futbol qapısı və top"></div>
-<div><span class="ntag">İngiltərə</span><h3>Sabah Boxing Day oyunları başlayır</h3>
-<p>25 dekabrda Avropada demək olar oyun yoxdur, amma 26 dekabrdan İngiltərədə Boxing Day turu başlayır. Sabahın proqnozları bu axşam saat 23:00-da saytda olacaq.</p></div></div>
+<div class="news-item"><span class="nnum">05</span><div class="nphoto"><img src="https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?w=400&q=80&auto=format&fit=crop" alt="Futbol qapısı və top"></div>
+<div><span class="ntag blue">İngiltərə</span><h3>Sabah Boxing Day başlayır</h3>
+<p>26 dekabrdan İngiltərədə Boxing Day turu başlayır. Sabahın proqnozları bu axşam saat 23:00-da saytda olacaq.</p></div></div>
 
 <h2 class="mt">📊 Nəticələr</h2>
 <div class="info">
@@ -251,7 +263,6 @@ body.dark .top3 .item{background:#0f2a3d}body.dark .conf{color:#cbd5e1}body.dark
 <script>
 const countries=[["all","⭐ Hamısı",""],["azerbaijan","Azərbaycan","az"],["turkiye","Türkiyə","tr"],["england","İngiltərə","gb-eng"],["spain","İspaniya","es"],["italy","İtaliya","it"],["germany","Almaniya","de"],["france","Fransa","fr"],["netherlands","Hollandiya","nl"],["portugal","Portuqaliya","pt"],["belgium","Belçika","be"],["scotland","Şotlandiya","gb-sct"],["austria","Avstriya","at"],["switzerland","İsveçrə","ch"],["denmark","Danimarka","dk"],["norway","Norveç","no"],["sweden","İsveç","se"],["poland","Polşa","pl"],["czechia","Çexiya","cz"],["croatia","Xorvatiya","hr"],["serbia","Serbiya","rs"],["ukraine","Ukrayna","ua"],["greece","Yunanıstan","gr"],["albania","Albaniya","al"],["romania","Rumıniya","ro"],["hungary","Macarıstan","hu"],["russia","Rusiya","ru"],["georgia","Gürcüstan","ge"],["kazakhstan","Qazaxıstan","kz"],["saudi","Səudiyyə Ərəbistanı","sa"],["uae","BƏƏ","ae"],["egypt","Misir","eg"],["morocco","Mərakeş","ma"],["algeria","Əlcəzair","dz"],["tunisia","Tunis","tn"],["iran","İran","ir"],["iraq","İraq","iq"],["israel","İsrail","il"],["jordan","İordaniya","jo"],["bahrain","Bəhreyn","bh"],["ghana","Qana","gh"],["usa","ABŞ","us"],["mexico","Meksika","mx"],["brazil","Braziliya","br"],["argentina","Argentina","ar"],["japan","Yaponiya","jp"],["korea","Cənubi Koreya","kr"],["australia","Avstraliya","au"]];
 document.getElementById('countries').innerHTML=countries.map((c,i)=>'<button class="'+(i==0?'active':'')+'" onclick="filterGames(\''+c[0]+'\',this)">'+(c[2]?'<img class="flag" src="https://flagcdn.com/w40/'+c[2]+'.png" alt="">':'')+c[1]+'</button>').join('');
-
 const G=[
 ["iran","ir","İran Pro Liqası","16:45",16,74,"Persepolis – Chadormalu","Persepolis qalib gəlir","Persepolis evdə favoritdir və oyunu rəqib yarımmeydançasında keçirəcək. Chadormalu müdafiədə sıx oturub əks-hücum gözləyəcək, amma 90 dəqiqə bu təzyiqə dözmək çətindir.","Heyət keyfiyyəti və ev üstünlüyü ev sahibindədir. İran liqasında hesablar kiçik olur, bir qol çox vaxt oyunu həll edir.","İlk qol. Persepolis hesabı açsa, oyun tam nəzarətə keçəcək.","Hesab gec açıla bilər və bərabərlik riski artar.","2.5 qol alt","1-0"],
 ["algeria","dz","Əlcəzair Liqası • Derbi","21:00",21,63,"USM Alger – MC Alger","Heç-heçə","Əlcəzair derbisidir, iki komanda da eyni şəhərdəndir və heç kim uduzmaq istəmir. Belə oyunlarda əvvəlcə səhv etməmək düşünülür, qol şansları az olur.","Güclər bir-birinə yaxındır, derbidə forma ikinci plana keçir. Kiçik hesablı oyun və bərabərlik realdır.","İlk qol. Hesabı açan tərəf oyunu bağlamağa çalışacaq, digəri bərabərlik axtaracaq.","Erkən qol və ya qırmızı kart oyunun planını poza bilər. Günün riskli seçimlərindəndir.","2.5 qol alt","1-1"],
@@ -288,7 +299,6 @@ return '<details class="card'+(i<5?' main-game':'')+'" data-cat="'+g[0]+'" data-
 +'<p><b>Risk:</b> '+g[11]+'</p>'
 +'<p class="alt"><b>Alternativ:</b> '+g[12]+' &nbsp;•&nbsp; <b>Hesab təxmini:</b> '+g[13]+'</p>'+note+'</div></details>'+ad;
 }).join('');
-
 let currentCat='all',currentTime='all',onlyRisk=false,onlyFav=false,favs=[];
 try{favs=JSON.parse(localStorage.getItem('bolqolFavs')||'[]');}catch(e){favs=[];}
 if(localStorage.getItem('bolqolDark')==='1')document.body.classList.add('dark');
