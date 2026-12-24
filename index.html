@@ -636,6 +636,7 @@ if(window.innerWidth<=760){document.querySelectorAll('.side').forEach(d=>d.remov
 const cards=[...document.querySelectorAll('#games .card')];
 cards.forEach((card,i)=>{
 card.dataset.idx=i;
+const t=card.querySelector('.time');if(t)t.textContent='23.12 • '+t.textContent;
 const conf=parseInt(card.dataset.conf||'65');
 const risk=conf>=75?'<span class="risk-low">Aşağı risk</span>':conf>=65?'<span class="risk-mid">Orta risk</span>':'<span class="risk-high">Yüksək risk</span>';
 const div=document.createElement('div');
