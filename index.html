@@ -20,16 +20,9 @@ body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#d
 body::before{content:"⚽";position:fixed;right:-130px;top:200px;font-size:540px;opacity:.08;pointer-events:none;z-index:0;transform:rotate(-18deg);filter:grayscale(.2)}
 body::after{content:"⚽";position:fixed;left:-170px;bottom:-90px;font-size:430px;opacity:.06;pointer-events:none;z-index:0;transform:rotate(24deg)}
 header,section,div,main,aside,footer{position:relative;z-index:1}
-header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:10;box-shadow:0 6px 22px rgba(20,70,140,.13);border-radius:0 0 22px 22px}
-.logo{display:flex;flex-direction:column;cursor:pointer;flex-shrink:0;line-height:1}
-.logorow{display:flex;align-items:center;gap:9px}
-.logoballwrap{position:relative;flex-shrink:0}
-.logoball{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;background:radial-gradient(circle at 32% 26%,#ffffff,#dbeafe 55%,#93c5fd);box-shadow:0 5px 14px rgba(22,115,230,.35),inset 0 2px 5px #fff,inset 0 -6px 10px rgba(30,90,180,.35);border:2px solid #fff}
-.ballaccent{position:absolute;left:2px;bottom:-5px;width:44px;height:10px}
-.logotext{font-size:30px;font-weight:900;font-style:italic;letter-spacing:.5px;line-height:1;color:#0a2a5e;position:relative}
-.logotext .qol{background:linear-gradient(90deg,#1673e6,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.logotext sup{font-size:10px;font-style:normal;color:#0a2a5e}
-.logoswoosh{display:block;width:214px;height:16px;margin-top:-8px;margin-left:4px}
+header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);padding:8px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:10;box-shadow:0 6px 22px rgba(20,70,140,.13);border-radius:0 0 22px 22px}
+.logo{cursor:pointer;flex-shrink:0;line-height:0}
+.logoimg{height:58px;width:auto;max-width:240px;object-fit:contain;display:block}
 .headright{display:flex;gap:8px;align-items:center;flex-shrink:0}
 .date{font-size:13px;color:#0a2a5e;background:#fff;border:1.5px solid #9ec8f5;padding:8px 13px;border-radius:12px;font-weight:bold;box-shadow:0 3px 10px rgba(22,115,230,.12);white-space:nowrap}
 .darkbtn{background:#eef6ff;border:1.5px solid #c9def7;color:#0a2a5e;font-size:16px;width:38px;height:38px;border-radius:12px;cursor:pointer;flex-shrink:0}
@@ -139,12 +132,8 @@ footer a{color:#7dd3fc;font-weight:bold}
 #counter{color:#fde68a;font-weight:bold;font-size:15px;margin:8px 0}
 #stickyAd{display:none}
 @media(max-width:760px){
-header{padding:8px 12px;gap:6px}
-.logorow{gap:6px}
-.logotext{font-size:21px;letter-spacing:0}
-.logoball{width:34px;height:34px;font-size:25px}
-.ballaccent{width:33px;bottom:-4px}
-.logoswoosh{width:156px;height:13px;margin-top:-6px;margin-left:3px}
+header{padding:6px 12px;gap:6px}
+.logoimg{height:46px;max-width:185px}
 .headright{gap:6px}
 .date{font-size:11px;padding:6px 8px;border-radius:9px}
 .darkbtn{width:32px;height:32px;font-size:14px;border-radius:9px}
@@ -162,7 +151,6 @@ body::before{font-size:380px;right:-150px}
 }
 body.dark{background:linear-gradient(180deg,#0f2233,#0b1622);color:#e2e8f0}
 body.dark header{background:rgba(15,34,51,.96)}
-body.dark .logotext{color:#fff}
 body.dark .hero{color:#fff}
 body.dark .hero h1{color:#fff}
 body.dark .ticker{background:#0f2233;color:#cbd5e1;border-color:#1e3a4c}
@@ -180,7 +168,7 @@ body.dark .krow .game{color:#e2e8f0}
 </style>
 </head>
 <body>
-<header><div class="logo" onclick="location.reload()"><span class="logorow"><span class="logoballwrap"><span class="logoball">⚽</span><svg class="ballaccent" viewBox="0 0 60 12" xmlns="http://www.w3.org/2000/svg"><path d="M2 9 C 18 2, 42 1, 58 5 C 44 10, 18 12, 2 9 Z" fill="#22c55e"/><path d="M6 10 C 24 5, 44 4, 56 6 C 42 11, 20 12, 6 10 Z" fill="#1673e6" opacity=".85"/></svg></span><span class="logotext">BOL<span class="qol">QOL</span><sup>®</sup></span></span><svg class="logoswoosh" viewBox="0 0 240 20" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a2a5e"/><stop offset=".55" stop-color="#0a3d91"/><stop offset="1" stop-color="#1673e6"/></linearGradient></defs><path d="M2 5 C 60 15, 155 16, 218 6 C 230 4, 238 2, 240 0 C 237 7, 222 13, 182 17 C 120 22, 38 16, 6 9 C 2 8, 0 6, 2 5 Z" fill="url(#sw)"/></svg></div><div class="headright"><div class="date">📅 24 Dekabr 2026</div><button class="darkbtn" onclick="toggleDark()" title="Qaranlıq rejim">🌙</button></div></header>
+<header><div class="logo" onclick="location.reload()"><img class="logoimg" src="bolqol%20logo.jpg" alt="BOLQOL"></div><div class="headright"><div class="date">📅 24 Dekabr 2026</div><button class="darkbtn" onclick="toggleDark()" title="Qaranlıq rejim">🌙</button></div></header>
 <section class="hero">
 <div class="live"><span class="dot"></span> GÜNÜN 20 OYUNU HAZIRDIR</div>
 <h1>QOLUNUZ <span class="gold">BOL OLSUN</span></h1>
