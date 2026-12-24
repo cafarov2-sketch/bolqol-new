@@ -22,7 +22,7 @@ body::after{content:"⚽";position:fixed;left:-170px;bottom:-90px;font-size:430p
 header,section,div,main,aside,footer{position:relative;z-index:1}
 header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);padding:8px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:10;box-shadow:0 6px 22px rgba(20,70,140,.13);border-radius:0 0 22px 22px}
 .logo{cursor:pointer;flex-shrink:0;line-height:0}
-.logoimg{height:58px;width:auto;max-width:240px;object-fit:contain;display:block}
+.logoimg{height:72px;width:auto;max-width:320px;object-fit:contain;display:block}
 .headright{display:flex;gap:8px;align-items:center;flex-shrink:0}
 .date{font-size:13px;color:#0a2a5e;background:#fff;border:1.5px solid #9ec8f5;padding:8px 13px;border-radius:12px;font-weight:bold;box-shadow:0 3px 10px rgba(22,115,230,.12);white-space:nowrap}
 .darkbtn{background:#eef6ff;border:1.5px solid #c9def7;color:#0a2a5e;font-size:16px;width:38px;height:38px;border-radius:12px;cursor:pointer;flex-shrink:0}
@@ -37,8 +37,8 @@ header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:bl
 .ticker span{margin:0 20px}.ticker i{font-style:normal;color:#1673e6}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .layout{max-width:1500px;margin:0 auto;display:flex;gap:20px;padding:22px 16px 42px;align-items:flex-start;justify-content:center}
-aside{width:250px;flex-shrink:0;position:sticky;top:86px}
-.adside{width:200px;flex-shrink:0;position:sticky;top:86px}
+aside{width:250px;flex-shrink:0;position:sticky;top:100px}
+.adside{width:200px;flex-shrink:0;position:sticky;top:100px}
 .adbox{background:#fff7ed;border:2px dashed #fdba74;border-radius:16px;padding:28px 12px;text-align:center;color:#9a3412;font-weight:bold;margin:14px 0;line-height:1.6}
 .adbox small{font-weight:normal}
 .adside .adbox{height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0}
@@ -132,9 +132,10 @@ footer a{color:#7dd3fc;font-weight:bold}
 #counter{color:#fde68a;font-weight:bold;font-size:15px;margin:8px 0}
 #stickyAd{display:none}
 @media(max-width:760px){
-header{padding:6px 12px;gap:6px}
-.logoimg{height:46px;max-width:185px}
-.headright{gap:6px}
+header{padding:8px 12px;gap:4px;flex-wrap:wrap}
+.logo{flex:1 1 100%}
+.logoimg{height:78px;max-width:335px}
+.headright{gap:6px;margin-left:auto}
 .date{font-size:11px;padding:6px 8px;border-radius:9px}
 .darkbtn{width:32px;height:32px;font-size:14px;border-radius:9px}
 .hero h1{font-size:28px}.teams{font-size:18px}
