@@ -7,8 +7,7 @@
 <meta name="description" content="Hər gün 20 futbol oyununa ətraflı analiz: forma, qarşılıqlı oyunlar, zədəlilər və statistika.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bolqol.az/">
-<meta name="theme-color" content="#02182b">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BOLQOL">
 <meta property="og:title" content="BOLQOL | Günün Futbol Proqnozları və Analizlər">
@@ -17,35 +16,21 @@
 <meta name="twitter:card" content="summary">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,Helvetica,sans-serif;background:#f4f9fd;color:#0c2d4d;min-height:100vh}
-header{position:sticky;top:0;background:#02182b;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;z-index:10;box-shadow:0 2px 14px rgba(2,24,43,.5)}
-.logo{font-size:25px;font-weight:900;letter-spacing:1px;color:#ffffff;line-height:1.35;white-space:nowrap;flex-shrink:0}.logo span{color:#4ade80}
+body{font-family:Arial,Helvetica,sans-serif;background:#eef2f7;color:#0c2d4d;min-height:100vh}
+header{position:sticky;top:0;background:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;z-index:10;box-shadow:0 2px 12px rgba(15,45,80,.10)}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px;color:#0b2a4a;line-height:1.35;white-space:nowrap;flex-shrink:0}.logo span{color:#16a34a}
 .headright{display:flex;gap:8px;align-items:center}
-.date{font-size:13px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:999px;font-weight:bold}
-.darkbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:16px;width:36px;height:36px;border-radius:50%;cursor:pointer}
-.hero{position:relative;overflow:hidden;background-image:radial-gradient(rgba(255,255,255,.12) 1.6px,transparent 1.6px),linear-gradient(120deg,#02182b,#04304d 55%,#064e73);background-size:22px 22px,cover;text-align:center;padding:14px 0 0;color:#fff}
-.hero .inner{padding:0 16px}
-.hero .live{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.5);color:#fff;font-weight:bold;font-size:12px;padding:6px 14px;border-radius:999px;letter-spacing:.6px}
-.hero .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulse 1.4s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
-.hero h1{font-size:34px;line-height:1.1;margin:12px 0 8px;font-weight:900;letter-spacing:-.5px;color:#ffffff}
-.hero h1 .gold{color:#fbbf24}
-.hero p{color:#ffffff;font-size:15px;max-width:540px;margin:0 auto 16px;line-height:1.5}
-.stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
-.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);border-radius:12px;padding:8px 14px;min-width:92px}
-.stat b{display:inline;font-size:17px;color:#ffffff;margin-right:5px}
-.stat small{color:#ffffff;font-size:12px;font-weight:bold}
-.sharebtn{margin-top:14px;background:#22c55e;color:#fff;border:none;font-size:15px;font-weight:bold;padding:11px 22px;border-radius:999px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3)}
-.countdown{margin-top:12px;color:#fde68a;font-weight:bold;font-size:14px}
-.pitch{position:relative;width:100%;height:46px;margin-top:18px;background:linear-gradient(180deg,#1d7a43,#14532d);overflow:hidden}
-.pitch::before{content:"";position:absolute;left:50%;top:-60px;width:124px;height:124px;border:3px solid rgba(255,255,255,.75);border-radius:50%;transform:translateX(-50%)}
-.pitch::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.75)}
-.pitch .ball{position:absolute;left:50%;top:3px;transform:translateX(-50%);font-size:24px;z-index:2}
-.ticker{background:#02182b;color:#ffffff;overflow:hidden;white-space:nowrap;padding:9px 0;font-size:13px}
+.date{font-size:13px;color:#0b2a4a;background:#e8f1fc;border:1px solid #c9def7;padding:6px 12px;border-radius:999px;font-weight:bold}
+.darkbtn{background:#e8f1fc;border:1px solid #c9def7;color:#0b2a4a;font-size:16px;width:36px;height:36px;border-radius:50%;cursor:pointer}
+.hero{background:linear-gradient(180deg,#fff,#eaf3fd);text-align:center;padding:18px 16px 16px;color:#0b2a4a}
+.hero .live{display:inline-flex;align-items:center;gap:8px;background:#e8f1fc;color:#1456a0;font-weight:bold;font-size:12px;padding:6px 14px;border-radius:999px;letter-spacing:.6px}
+.hero .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.hero h1{font-size:32px;line-height:1.15;margin:10px 0 4px;font-weight:900;letter-spacing:-.5px}
+.hero h1 .gold{color:#1673e6}
+.ticker{background:#fff;color:#334155;overflow:hidden;white-space:nowrap;padding:9px 0;font-size:13px;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
 .ticker .track{display:inline-block;animation:scroll 34s linear infinite}
-.ticker span{margin:0 20px}
-.ticker i{font-style:normal;color:#7dd3fc}
-.ticker b{color:#4ade80}
+.ticker span{margin:0 20px}.ticker i{font-style:normal;color:#1673e6}.ticker b{color:#16a34a}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .layout{max-width:1500px;margin:0 auto;display:flex;gap:20px;padding:22px 16px 42px;align-items:flex-start;justify-content:center}
 aside{width:250px;flex-shrink:0;position:sticky;top:72px}
@@ -54,69 +39,69 @@ aside{width:250px;flex-shrink:0;position:sticky;top:72px}
 .adbox small{font-weight:normal}
 .adside .adbox{height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0}
 @media(max-width:1400px){.adside{display:none}}
-.side{background:#fff;border:1px solid #e0f2fe;border-radius:16px;box-shadow:0 6px 20px rgba(14,116,233,.10);margin-bottom:16px;overflow:hidden}
-.side summary{cursor:pointer;list-style:none;padding:15px 16px;font-size:15px;font-weight:bold;text-transform:uppercase;letter-spacing:.6px;color:#0369a1;display:flex;justify-content:space-between;align-items:center;background:#f0f9ff}
+.side{background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 4px 16px rgba(15,45,80,.07);margin-bottom:16px;overflow:hidden}
+.side summary{cursor:pointer;list-style:none;padding:15px 16px;font-size:15px;font-weight:bold;text-transform:uppercase;letter-spacing:.6px;color:#0b2a4a;display:flex;justify-content:space-between;align-items:center;background:#f8fafc}
 .side summary::-webkit-details-marker{display:none}
-.side summary .arrow{transition:transform .2s;color:#38bdf8}
+.side summary .arrow{transition:transform .2s;color:#1673e6}
 .side[open] summary .arrow{transform:rotate(180deg)}
 .side .row{padding:8px 10px 12px}
 .side button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:none;font-size:15px;padding:8px 10px;border-radius:10px;cursor:pointer;color:#0c2d4d}
-.side button:hover{background:#f0f9ff}
+.side button:hover{background:#eff6ff}
 .side button.active{background:#dcfce7;color:#15803d;font-weight:bold}
 .flag{width:24px;height:17px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex-shrink:0}
 .flag-sm{width:20px;height:14px;object-fit:cover;border-radius:2px;vertical-align:-2px;margin-right:6px}
-.badge{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;letter-spacing:.4px;color:#fff;flex-shrink:0;border:2px solid #f5d67b;box-shadow:0 0 0 2px rgba(0,0,0,.18),inset 0 2px 5px rgba(255,255,255,.55),inset 0 -4px 7px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.28);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.badge{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#fff;flex-shrink:0;border:2px solid #f5d67b;box-shadow:0 2px 8px rgba(0,0,0,.25);text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .b-ucl{background:radial-gradient(circle at 32% 26%,#3b82f6,#0a1e5e 72%);font-size:17px}
 .b-uel{background:radial-gradient(circle at 32% 26%,#fdba74,#9a3412 72%)}
 .b-uecl{background:radial-gradient(circle at 32% 26%,#4ade80,#14532d 72%);font-size:8px}
-.b-wc{background:radial-gradient(circle at 32% 26%,#fde68a,#92400e 72%);color:#fff7d6}
+.b-wc{background:radial-gradient(circle at 32% 26%,#fde68a,#92400e 72%)}
 .b-cwc{background:radial-gradient(circle at 32% 26%,#e7e5e4,#44403c 72%)}
 .b-euro{background:radial-gradient(circle at 32% 26%,#7dd3fc,#1e3a8a 72%)}
 .b-nations{background:radial-gradient(circle at 32% 26%,#c4b5fd,#4c1d95 72%)}
 .b-copa{background:radial-gradient(circle at 32% 26%,#fca5a5,#7f1d1d 72%)}
 .b-afcon{background:radial-gradient(circle at 32% 26%,#86efac,#713f12 78%);font-size:8px}
 main{flex:1;min-width:0;max-width:760px}
-h2{font-size:24px;margin:4px 0 14px;color:#075985}
+h2{font-size:23px;margin:4px 0 14px;color:#0b2a4a;border-left:5px solid #1673e6;padding-left:10px}
 h2.mt{margin-top:28px}
-.banko{background:linear-gradient(135deg,#374151,#1f2937);color:#fff;border-radius:18px;padding:22px;box-shadow:0 10px 26px rgba(8,47,73,.35);margin-bottom:16px;border:2px solid #f5d67b}
+.banko{background:linear-gradient(135deg,#374151,#1f2937);color:#fff;border-radius:18px;padding:22px;box-shadow:0 10px 26px rgba(15,23,42,.30);margin-bottom:16px;border:2px solid #f5d67b}
 .banko .label{color:#fbbf24;font-weight:900;letter-spacing:1px;font-size:13px}
 .banko h3{font-size:25px;margin:8px 0;color:#fbbf24}
-.banko p{line-height:1.6;color:#ffffff}
-.banko .big{font-size:20px;font-weight:900;color:#ffffff;margin-top:10px}
-.top3{background:#fff;border:1px solid #e0f2fe;border-radius:16px;padding:16px;box-shadow:0 6px 20px rgba(14,116,233,.10);margin-bottom:16px}
-.top3 h3{color:#075985;margin-bottom:10px}
-.top3 .item{display:flex;justify-content:space-between;gap:10px;padding:10px;border-radius:10px;background:#f0f9ff;margin:8px 0;cursor:pointer;font-size:14px}
+.banko p{line-height:1.6;color:#fff}
+.banko .big{font-size:20px;font-weight:900;color:#fff;margin-top:10px}
+.top3{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(15,45,80,.07);margin-bottom:16px}
+.top3 h3{color:#0b2a4a;margin-bottom:10px}
+.top3 .item{display:flex;justify-content:space-between;gap:10px;padding:10px;border-radius:10px;background:#eff6ff;margin:8px 0;cursor:pointer;font-size:14px}
 .top3 .item b{color:#15803d;white-space:nowrap}
-.toolbar{background:#fff;border:1px solid #e0f2fe;border-radius:16px;padding:14px;box-shadow:0 6px 20px rgba(14,116,233,.10);margin-bottom:16px}
-.toolbar input{width:100%;font-size:16px;padding:12px 14px;border:2px solid #bae6fd;border-radius:12px;outline:none}
-.toolbar select{width:100%;font-size:15px;padding:11px 12px;border:2px solid #bae6fd;border-radius:12px;margin-top:10px;background:#fff;color:#0c2d4d}
+.toolbar{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:14px;box-shadow:0 4px 16px rgba(15,45,80,.07);margin-bottom:16px}
+.toolbar input{width:100%;font-size:16px;padding:12px 14px;border:2px solid #bfdbfe;border-radius:12px;outline:none}
+.toolbar select{width:100%;font-size:15px;padding:11px 12px;border:2px solid #bfdbfe;border-radius:12px;margin-top:10px;background:#fff;color:#0c2d4d}
 .timebtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.timebtns button{background:#f0f9ff;border:1px solid #bae6fd;color:#0369a1;font-weight:bold;font-size:14px;padding:8px 14px;border-radius:999px;cursor:pointer}
-.timebtns button.active{background:#0284c7;color:#fff;border-color:#0284c7}
-.card{background:#fff;border:1px solid #e0f2fe;border-left:6px solid #0284c7;border-radius:16px;margin:14px 0;box-shadow:0 6px 20px rgba(14,116,233,.10);overflow:hidden}
-.card.main-game{border-left-color:#f59e0b}
+.timebtns button{background:#f1f5f9;border:1px solid #e2e8f0;color:#334155;font-weight:bold;font-size:14px;padding:8px 14px;border-radius:999px;cursor:pointer}
+.timebtns button.active{background:#1673e6;color:#fff;border-color:#1673e6}
+.card{background:#fff;border:1px solid #e2e8f0;border-top:4px solid #1673e6;border-radius:18px;margin:14px 0;box-shadow:0 4px 16px rgba(15,45,80,.07);overflow:hidden}
+.card.main-game{border-top-color:#f59e0b}
 .card summary{cursor:pointer;padding:18px;list-style:none;position:relative}
 .card summary::-webkit-details-marker{display:none}
 .favbtn{position:absolute;top:14px;right:14px;background:#f1f5f9;border:none;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer}
 .favbtn.on{background:#fee2e2}
-.top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px;padding-right:44px}
-.league{font-size:12px;font-weight:bold;color:#0284c7;text-transform:uppercase;letter-spacing:.5px}
-.time{background:#e0f2fe;color:#0369a1;font-weight:bold;padding:4px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
-.teams{font-size:20px;font-weight:800;margin-bottom:10px;color:#082f49}
-.num{display:inline-block;background:#082f49;color:#fbbf24;font-size:13px;font-weight:900;border-radius:8px;padding:3px 8px;margin-right:8px;vertical-align:2px}
-.pick{display:flex;justify-content:space-between;gap:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px 12px;font-size:15px}
-.pick b{color:#15803d}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px;padding-right:44px}
+.league{font-size:12px;font-weight:bold;color:#1456a0;background:#e8f1fc;padding:4px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.time{background:#f1f5f9;color:#475569;font-weight:bold;padding:4px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
+.teams{font-size:20px;font-weight:800;margin-bottom:12px;color:#0b2a4a;text-align:center}
+.num{display:inline-block;background:#0b2a4a;color:#fbbf24;font-size:13px;font-weight:900;border-radius:8px;padding:3px 8px;margin-right:8px;vertical-align:2px}
+.pick{display:flex;justify-content:space-between;gap:10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;font-size:15px}
+.pick b{color:#1456a0}
 .odds{font-weight:900;color:#b45309;white-space:nowrap}
 .conf{margin-top:10px;font-size:13px;font-weight:bold;color:#334155}
 .confbar{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:6px}
 .confbar div{height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e);border-radius:999px}
 .risk-low{color:#15803d}.risk-mid{color:#d97706}.risk-high{color:#dc2626}
-.open{font-size:13px;color:#64748b;margin-top:10px}
+.open{font-size:13px;color:#64748b;margin-top:10px;text-align:center}
 .body{padding:0 18px 18px;line-height:1.75;font-size:15px;color:#1e3a4c}
 .body p{margin:12px 0}
-.body .alt{background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:10px 12px}
-.empty{display:none;background:#fff;border:1px solid #e0f2fe;border-radius:16px;padding:26px;text-align:center;color:#64748b;box-shadow:0 6px 20px rgba(14,116,233,.10)}
-.coupon{background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1px solid #fed7aa;color:#431407;border-radius:16px;padding:22px;box-shadow:0 8px 22px rgba(234,88,12,.16)}
+.body .alt{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px}
+.empty{display:none;background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:26px;text-align:center;color:#64748b}
+.coupon{background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1px solid #fed7aa;color:#431407;border-radius:18px;padding:22px;box-shadow:0 8px 22px rgba(234,88,12,.16)}
 .coupon h3{font-size:22px;margin-bottom:14px;color:#9a3412}
 .coupon li{margin:8px 0 8px 18px;line-height:1.5}
 .total{margin-top:16px;background:#fff;border:1px solid #fed7aa;border-radius:10px;padding:12px;text-align:center;font-size:18px}
@@ -126,21 +111,13 @@ h2.mt{margin-top:28px}
 .calc input{width:100%;font-size:17px;padding:11px 12px;border:2px solid #fed7aa;border-radius:10px;margin-top:8px;outline:none}
 .calc .result{margin-top:10px;font-size:16px;line-height:1.6}
 .calc .result b{color:#15803d}
-.info{background:#fff;border:1px solid #e0f2fe;border-radius:16px;padding:20px;line-height:1.65;box-shadow:0 6px 20px rgba(14,116,233,.10)}
-footer{background:#02182b;color:#bae6fd;text-align:center;padding:28px 18px 90px;font-size:13px;line-height:1.7}
+.info{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px;line-height:1.65;box-shadow:0 4px 16px rgba(15,45,80,.07)}
+footer{background:#0b2a4a;color:#bfdbfe;text-align:center;padding:28px 18px 90px;font-size:13px;line-height:1.7}
 footer b{color:#fff;font-size:18px}
 #counter{color:#fde68a;font-weight:bold;font-size:15px;margin:8px 0}
-.modal{display:none;position:fixed;inset:0;background:rgba(2,24,43,.65);z-index:100;align-items:flex-end;justify-content:center}
-.modal.show{display:flex}
-.modal .sheet{background:#fff;width:100%;max-width:460px;border-radius:20px 20px 0 0;padding:22px;text-align:center}
-.modal h3{color:#075985;margin-bottom:16px}
-.sharegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sharegrid button{border:none;border-radius:14px;padding:16px 8px;font-size:16px;font-weight:bold;color:#fff;cursor:pointer}
-.sw{background:#25d366}.st{background:#229ed9}.si{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}.sc{background:#475569}
-.modal .close{margin-top:14px;background:#f1f5f9;border:none;width:100%;padding:13px;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer;color:#334155}
 #stickyAd{display:none}
 @media(max-width:760px){
-.hero h1{font-size:28px}.teams{font-size:18px}
+.hero h1{font-size:27px}.teams{font-size:18px}
 .layout{flex-direction:column}
 main{order:1;width:100%}
 aside{order:2;width:100%;position:static}
@@ -149,6 +126,11 @@ aside{order:2;width:100%;position:static}
 #stickyAd button{position:absolute;right:8px;top:8px;border:none;background:#fed7aa;border-radius:50%;width:28px;height:28px;cursor:pointer}
 }
 body.dark{background:#0b1622;color:#e2e8f0}
+body.dark header{background:#0f2233}
+body.dark .logo{color:#fff}
+body.dark .hero{background:linear-gradient(180deg,#0f2233,#0b1622);color:#fff}
+body.dark .hero h1{color:#fff}
+body.dark .ticker{background:#0f2233;color:#cbd5e1;border-color:#1e3a4c}
 body.dark .card,body.dark .side,body.dark .toolbar,body.dark .top3,body.dark .info,body.dark .empty{background:#122334;border-color:#1e3a4c;color:#e2e8f0}
 body.dark .teams,body.dark h2,body.dark .top3 h3{color:#e0f2fe}
 body.dark .body{color:#cbd5e1}
@@ -162,19 +144,14 @@ body.dark .conf{color:#cbd5e1}
 </head>
 <body>
 <header><div class="logo">⚽ BOL<span>QOL</span></div><div class="headright"><div class="date">23 Dekabr 2026</div><button class="darkbtn" onclick="toggleDark()" title="Qaranlıq rejim">🌙</button></div></header>
-
-<section class="hero"><div class="inner">
+<section class="hero">
 <div class="live"><span class="dot"></span> GÜNÜN 20 OYUNU HAZIRDIR</div>
-<h1>Bu gün kim <span class="gold">qol vuracaq?</span> ⚽</h1>
-
-</div>
-<div class="pitch"><span class="ball">⚽</span></div>
+<h1>Bu gün kim <span class="gold">qol vuracaq?</span></h1>
 </section>
 <div class="ticker"><div class="track">
 <span>20:00 Al-Ahli – Al-Nassr: <i>Hər iki qol</i> <b>1.65</b></span><span>21:00 PAOK – Larissa: <i>PAOK qalib</i> <b>1.45</b></span><span>21:30 Galatasaray – Muş Spor: <i>Galatasaray -2.5</i> <b>1.70</b></span><span>22:00 Olympiacos – AEK: <i>2.5 qol alt</i> <b>1.65</b></span><span>22:00 Zamalek – El Geish: <i>Zamalek qalib</i> <b>1.55</b></span>
 <span>20:00 Al-Ahli – Al-Nassr: <i>Hər iki qol</i> <b>1.65</b></span><span>21:00 PAOK – Larissa: <i>PAOK qalib</i> <b>1.45</b></span><span>21:30 Galatasaray – Muş Spor: <i>Galatasaray -2.5</i> <b>1.70</b></span><span>22:00 Olympiacos – AEK: <i>2.5 qol alt</i> <b>1.65</b></span><span>22:00 Zamalek – El Geish: <i>Zamalek qalib</i> <b>1.55</b></span>
 </div></div>
-
 <div class="layout">
 <div class="adside"><div class="adbox">📢 REKLAM YERİ<br><small>200x600</small></div></div>
 <aside>
@@ -238,7 +215,6 @@ body.dark .conf{color:#cbd5e1}
 </div>
 </details>
 </aside>
-
 <main>
 <div class="banko">
 <div class="label">🏦 GÜNÜN BANKOSU</div>
@@ -247,9 +223,7 @@ body.dark .conf{color:#cbd5e1}
 <div class="big">Seçim: Aris qalib gəlir • 1.25 • Əminlik 84%</div>
 </div>
 <div class="adbox">📢 REKLAM YERİ<br><small>300x250</small></div>
-
 <div class="top3"><h3>🥇 Top 3 etibarlı proqnoz</h3><div id="top3"></div></div>
-
 <div class="toolbar">
 <input id="search" type="text" placeholder="🔍 Komanda axtar... məsələn Galatasaray" oninput="applyFilters()">
 <select id="sort" onchange="sortCards()">
@@ -267,11 +241,9 @@ body.dark .conf{color:#cbd5e1}
 <button id="favBtn" onclick="toggleFav(this)">❤️ Sevimlilər</button>
 </div>
 </div>
-
 <h2>⭐ Günün əsas oyunları</h2>
 <div id="games">
-
-<details class="card main-game" data-cat="saudi" data-time="20" data-conf="72"><summary>
+  <details class="card main-game" data-cat="saudi" data-time="20" data-conf="72"><summary>
 <div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/sa.png" alt="">Səudiyyə Super Kuboku • Final</span><span class="time">20:00</span></div>
 <div class="teams"><span class="num">1</span>Al-Ahli – Al-Nassr</div>
 <div class="pick"><span>Seçim: <b>Hər iki komanda qol vurar</b></span><span class="odds">1.65</span></div>
@@ -442,7 +414,6 @@ body.dark .conf{color:#cbd5e1}
 <p class="alt"><b>Alternativ:</b> Hər iki qol yox &nbsp;•&nbsp; <b>Hesab təxmini:</b> 1-0</p>
 </div></details>
 <div class="adbox">📢 REKLAM YERİ<br><small>300x250</small></div>
-
 <details class="card" data-cat="egypt" data-time="19" data-conf="68"><summary>
 <div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/eg.png" alt="">Misir Premyer Liqası</span><span class="time">19:00</span></div>
 <div class="teams"><span class="num">11</span>Al Masry – El Gouna</div>
@@ -656,19 +627,6 @@ Məsuliyyətli oynayın • 18+
 
 <div id="stickyAd">📢 REKLAM YERİ 320x50<button onclick="document.getElementById('stickyAd').remove()">✕</button></div>
 
-<div class="modal" id="shareModal" onclick="if(event.target===this)closeShare()">
-<div class="sheet">
-<h3>📲 Saytı paylaş</h3>
-<div class="sharegrid">
-<button class="sw" onclick="shareTo('whatsapp')">💬 WhatsApp</button>
-<button class="st" onclick="shareTo('telegram')">✈️ Telegram</button>
-<button class="si" onclick="shareTo('instagram')">📸 Instagram</button>
-<button class="sc" onclick="shareTo('copy')">🔗 Linki kopyala</button>
-</div>
-<button class="close" onclick="closeShare()">Bağla</button>
-</div>
-</div>
-
 <script>
 let currentCat='all', currentTime='all', onlyRisk=false, onlyFav=false;
 let favs=[];
@@ -737,30 +695,6 @@ const box=document.getElementById('calcResult');
 if(!a||a<=0){box.textContent='Məbləği yaz, mümkün qazancı hesablayım.';return;}
 box.innerHTML=a+' AZN qoysan, kupon tutsa <b>'+(a*3.82).toFixed(2)+' AZN</b> alarsan. Xalis qazanc: <b>'+(a*3.82-a).toFixed(2)+' AZN</b>.';
 }
-function openShare(){document.getElementById('shareModal').classList.add('show');}
-function closeShare(){document.getElementById('shareModal').classList.remove('show');}
-function shareTo(where){
-const url=window.location.href;
-const text='⚽ BOLQOL: Günün 20 proqnozu, ətraflı analizlə';
-if(where==='whatsapp')window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank');
-if(where==='telegram')window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text),'_blank');
-if(where==='instagram'){copyLink(url);alert('Link kopyalandı. Instagram-da hekayəyə və ya bio-ya yapışdır.');window.open('https://www.instagram.com/','_blank');}
-if(where==='copy'){copyLink(url);alert('Link kopyalandı!');}
-closeShare();
-}
-function copyLink(url){
-if(navigator.clipboard){navigator.clipboard.writeText(url);}
-else{const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}
-}
-function updateCountdown(){
-const now=new Date();const next=new Date(now);
-next.setHours(12,0,0,0);
-if(now>=next)next.setDate(next.getDate()+1);
-const diff=next-now;
-const h=Math.floor(diff/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
-document.getElementById('countdown').textContent='⏳ Növbəti proqnozlara: '+h+' saat '+m+' dəqiqə '+s+' saniyə';
-}
-updateCountdown();setInterval(updateCountdown,1000);
 fetch('https://bolqol.goatcounter.com/counter/TOTAL.json')
 .then(r=>r.json())
 .then(d=>{document.getElementById('counter').textContent='👁️ Ümumi baxış: '+d.count;})
