@@ -114,6 +114,7 @@ h2.mt{margin-top:30px}
 .share svg{width:20px;height:20px;fill:#fff;flex-shrink:0}
 .share .tg{background:linear-gradient(180deg,#37AEE2,#1E96C8);box-shadow:0 6px 16px rgba(34,158,217,.4)}
 .share .wa{background:linear-gradient(180deg,#2ee06f,#1da851);box-shadow:0 6px 16px rgba(37,211,102,.4)}
+  .share .ch{background:linear-gradient(180deg,#128c7e,#075e54)}
 .note{margin-top:14px;background:rgba(255,255,255,.65);border:1px dashed #9ec8f5;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#475569}
 .empty{display:none;background:#fff;border:1px solid #dbeafe;border-radius:20px;padding:26px;text-align:center;color:#64748b}
 .news-main{background:linear-gradient(160deg,#ffffff,#eef6ff 55%,#e2efff);border:1px solid #cfe6ff;border-radius:22px;overflow:hidden;box-shadow:0 12px 32px rgba(20,70,140,.16);margin-bottom:14px}
@@ -411,7 +412,7 @@ const goalText=g[11]<g[10]?"Qol gözləntisi yüksəkdir, oyun açıq keçsə h�
 const scene=DETAIL[g[5]]||(p.favOdds<=1.85?p.fav+" bu oyunda favoritdir və oyunu nəzarətdə saxlamağa çalışacaq. "+p.dog+" müdafiədə sıx oturub əks-hücum və standart vəziyyətlərdən qol axtaracaq.":"Güclər bir-birinə yaxındır, heç kim oyunun əvvəlində riskə getmək istəmir. "+g[5]+" ev üstünlüyündən istifadə etməyə, "+g[6]+" isə əks-hücumda boşluq tapmağa çalışacaq.");
 const ad=(i%10===9)?'<div class="adbox">📢 REKLAM YERİ<br><small>300x250</small></div>':'';
 const shareText=encodeURIComponent('⚽ '+g[5]+' – '+g[6]+'\nSeçim: '+p.pick+'\nBOLQOL: https://bolqol.az');
-const share='<div class="share"><a class="tg" target="_blank" href="https://t.me/share/url?url=https%3A%2F%2Fbolqol.az&text='+shareText+'">'+tgIcon+'Telegramda paylaş</a><a class="wa" target="_blank" href="https://wa.me/?text='+shareText+'">'+waIcon+'WhatsApp-da paylaş</a></div>';
+const share='<div class="share"><a class="tg" target="_blank" href="https://t.me/share/url?url=https%3A%2F%2Fbolqol.az&text='+shareText+'">'+tgIcon+'Telegramda paylaş</a><a class="wa" target="_blank" href="https://wa.me/?text='+shareText+'">'+waIcon+'WhatsApp-da paylaş</a><a class="ch" target="_blank" href="https://whatsapp.com/channel/0029VbEaQBA0QeajmBqeIT01">📣 Kanal</a></div>';
 return '<details class="card'+(i<7?' main-game':'')+'" data-cat="'+g[0]+'" data-time="'+g[4]+'" data-conf="'+p.conf+'"><summary>'
 +'<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/'+g[1]+'.png" alt="">'+g[2]+'</span><span class="time">'+gameDate+' • '+g[3]+'</span></div>'
 +'<div class="teams"><span class="num">'+(i+1)+'</span>'+g[5]+' – '+g[6]+'</div>'
