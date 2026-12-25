@@ -81,11 +81,8 @@ h2.mt{margin-top:30px}
 .banko .label{color:#dc2626;font-family:"Segoe UI",Arial,sans-serif;font-weight:900;letter-spacing:.4px;font-size:22px;margin-bottom:14px}
 .krow{background:rgba(255,255,255,.75);border:1px solid #dbeafe;border-radius:12px;padding:12px 14px;margin:8px 0;font-size:15px}
 .krow .game{color:#000;font-weight:bold}.krow .pick2{color:#1673e6;font-weight:bold}
-.top3,.toolbar,.info{background:linear-gradient(160deg,#ffffff,#eef6ff 55%,#e2efff);border:1px solid #cfe6ff;border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(20,70,140,.10);margin-bottom:16px}
+.toolbar,.info{background:linear-gradient(160deg,#ffffff,#eef6ff 55%,#e2efff);border:1px solid #cfe6ff;border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(20,70,140,.10);margin-bottom:16px}
 .info{padding:20px;line-height:1.65}
-.top3 h3{color:#0a2a5e;margin-bottom:10px}
-.top3 .item{display:flex;justify-content:space-between;gap:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,.75);margin:8px 0;cursor:pointer;font-size:14px}
-.top3 .item b{color:#15803d;white-space:nowrap}
 .toolbar input{width:100%;font-size:16px;padding:12px 14px;border:2px solid #bfdbfe;border-radius:12px;outline:none}
 .toolbar select{width:100%;font-size:15px;padding:11px 12px;border:2px solid #bfdbfe;border-radius:12px;margin-top:10px;background:#fff;color:#12365e}
 .timebtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -158,13 +155,13 @@ main{order:1;width:100%}aside{order:2;width:100%;position:static}
 body.dark{background:linear-gradient(180deg,#0f2233,#0b1622);color:#e2e8f0}
 body.dark header{background:rgba(15,34,51,.96)}body.dark .logotext,body.dark .hero,body.dark .hero h1{color:#fff}
 body.dark .ticker{background:#0f2233;color:#cbd5e1;border-color:#1e3a4c}
-body.dark .card,body.dark .side,body.dark .toolbar,body.dark .top3,body.dark .info,body.dark .empty,body.dark .news-main,body.dark .news-item,body.dark .banko{background:#122334;border-color:#1e3a4c;color:#e2e8f0}
-body.dark .teams,body.dark h2,body.dark .top3 h3,body.dark .news-main h3,body.dark .news-item h3{color:#e0f2fe}
+body.dark .card,body.dark .side,body.dark .toolbar,body.dark .info,body.dark .empty,body.dark .news-main,body.dark .news-item,body.dark .banko{background:#122334;border-color:#1e3a4c;color:#e2e8f0}
+body.dark .teams,body.dark h2,body.dark .news-main h3,body.dark .news-item h3{color:#e0f2fe}
 body.dark .body,body.dark .news-main p,body.dark .news-item p{color:#cbd5e1}
 body.dark .body .alt,body.dark .note,body.dark .pick,body.dark .krow{background:#0f2a3d;border-color:#1e4a66;color:#cbd5e1}
 body.dark .side button{color:#e2e8f0}body.dark .side summary{background:#0f2a3d;color:#7dd3fc}
 body.dark .toolbar input,body.dark .toolbar select{background:#0b1622;color:#fff;border-color:#1e4a66}
-body.dark .top3 .item{background:#0f2a3d}body.dark .conf{color:#cbd5e1}body.dark .krow .game{color:#e2e8f0}
+body.dark .conf{color:#cbd5e1}body.dark .krow .game{color:#e2e8f0}
 </style>
 <script>
 if(sessionStorage.getItem('bolqolTop')==='1'){sessionStorage.removeItem('bolqolTop');if('scrollRestoration' in history)history.scrollRestoration='manual';window.addEventListener('load',function(){window.scrollTo(0,0);});}
@@ -207,7 +204,6 @@ function goTop(){try{sessionStorage.setItem('bolqolTop','1');}catch(e){}window.s
 <div class="krow"><span class="game">Lester Siti – AFK Vimbledon</span><br><span class="pick2">Seçim: Lester Siti qalib gəlir</span></div>
 <div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div></div>
 <div class="adbox">📢 REKLAM YERİ<br><small>300x250</small></div>
-<div class="top3"><h3>🥇 Top 3 etibarlı proqnoz</h3><div id="top3"></div></div>
 <div class="toolbar">
 <input id="search" type="text" placeholder="🔍 Komanda axtar... məsələn Liverpul" oninput="applyFilters()">
 <select id="sort" onchange="sortCards()"><option value="default">Sıralama: əsas oyunlar əvvəl</option><option value="conf">Əminliyə görə (yüksəkdən)</option><option value="time">Vaxta görə (tez başlayan)</option></select>
@@ -441,13 +437,6 @@ else{favs.push(i);btn.textContent='❤️';btn.classList.add('on');}
 try{localStorage.setItem('bolqolFavs',JSON.stringify(favs));}catch(err){}applyFilters();};
 card.querySelector('summary').appendChild(btn);
 });
-const top3=[...cards].sort((a,b)=>b.dataset.conf-a.dataset.conf).slice(0,3);
-document.getElementById('top3').innerHTML=top3.map((c,i)=>{
-const teams=c.querySelector('.teams').textContent.replace(/^\d+/,'').trim();
-const pick=c.querySelector('.pick b').textContent;
-return '<div class="item" onclick="goCard('+c.dataset.idx+')"><span>'+(i+1)+'. '+teams+'<br>'+pick+'</span><b>'+c.dataset.conf+'%</b></div>';
-}).join('');
-function goCard(i){showHome();const card=cards[i];card.style.display='';card.open=true;card.scrollIntoView({behavior:'smooth',block:'center'});}
 function showPage(id,btn){
 document.getElementById('home').style.display='none';
 document.querySelectorAll('.page').forEach(p=>p.style.display='none');
