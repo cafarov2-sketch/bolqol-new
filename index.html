@@ -134,7 +134,8 @@ footer{background:#0a2a5e;color:#bfdbfe;text-align:center;padding:28px 18px 90px
 footer b{color:#fff;font-size:18px}footer a{color:#7dd3fc;font-weight:bold}
 #counter{color:#fde68a;font-weight:bold;font-size:15px;margin:8px 0}
 #stickyAd{display:none}
-.tgbtn{position:fixed;right:16px;bottom:76px;width:56px;height:56px;border-radius:50%;background:#229ED9;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 10px 26px rgba(34,158,217,.45);z-index:60;border:3px solid #fff}
+.tgbtn{position:fixed;right:16px;bottom:76px;width:56px;height:56px;border-radius:50%;background:linear-gradient(180deg,#37AEE2,#1E96C8);display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 10px 26px rgba(34,158,217,.45);z-index:60;border:3px solid #fff}
+.tgbtn svg{width:30px;height:30px;fill:#fff;margin-left:-3px}
 .contact a{color:#1673e6;font-weight:bold;text-decoration:none}
 body.dark .contact a{color:#7dd3fc}
 @media(max-width:760px){
@@ -266,8 +267,8 @@ function goTop(){try{sessionStorage.setItem('bolqolTop','1');}catch(e){}window.s
 <div class="adside"><div class="adbox">📢 REKLAM YERİ<br><small>200x600</small></div></div>
 </div>
 <footer><b>⚽ BOLQOL</b><br><div id="counter">👁️ Baxış sayı yüklənir...</div>
-<a href="terms.html">📜 Şərtlər və qaydalar</a> • <a href="https://t.me/bolqol" target="_blank">✈️ Telegram</a> • <a href="mailto:cafarov2@gmail.com">✉️ Email</a><br>Proqnozlar analizdir, qazanc zəmanəti deyil.<br>Məsuliyyətli oynayın • 18+</footer>
-<a class="tgbtn" href="https://t.me/bolqol" target="_blank" title="Telegram">✈️</a>
+<a href="terms.html">📜 Şərtlər və qaydalar</a> • <a href="https://t.me/bolqol" target="_blank">Telegram</a> • <a href="mailto:cafarov2@gmail.com">✉️ Email</a><br>Proqnozlar analizdir, qazanc zəmanəti deyil.<br>Məsuliyyətli oynayın • 18+</footer>
+<a class="tgbtn" href="https://t.me/bolqol" target="_blank" title="Telegram" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.9 4.4c.2-1-.6-1.8-1.6-1.4L2.7 9.6c-.9.4-.9 1.7.1 2l4.4 1.4 1.7 5.3c.3.8 1.3 1 1.9.4l2.4-2.3 4.5 3.3c.8.6 2 .2 2.2-.8l2-14.5zM8.4 12.3l9.5-6c.2-.1.4.2.2.3l-8 7.3-.3 3-1.4-4.6z"/></svg></a>
 <div id="stickyAd">📢 REKLAM YERİ 320x50<button onclick="document.getElementById('stickyAd').remove()">✕</button></div>
 
 <script>
