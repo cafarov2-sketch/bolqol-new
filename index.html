@@ -138,6 +138,8 @@ footer b{color:#fff;font-size:18px}footer a{color:#7dd3fc;font-weight:bold}
 .tgbtn svg{width:30px;height:30px;fill:#fff;margin-left:-3px}
 .contact a{color:#1673e6;font-weight:bold;text-decoration:none}
 body.dark .contact a{color:#7dd3fc}
+.page{display:none}
+.backbtn{background:#1673e6;color:#fff;border:none;font-size:15px;font-weight:bold;padding:11px 18px;border-radius:999px;cursor:pointer;margin-bottom:18px;box-shadow:0 6px 18px rgba(22,115,230,.35)}
 @media(max-width:760px){
 header{padding:8px 12px;gap:6px}.logo{padding-bottom:7px}.logorow{gap:6px}
 .logotext{font-size:21px;letter-spacing:0}.logoball{width:34px;height:34px;font-size:25px}
@@ -188,8 +190,13 @@ function goTop(){try{sessionStorage.setItem('bolqolTop','1');}catch(e){}window.s
 <button onclick="filterGames('copa',this)"><span class="badge b-copa">COPA</span>Kopa Amerika</button>
 <button onclick="filterGames('afcon',this)"><span class="badge b-afcon">AFCON</span>Afrika Kuboku</button>
 </div></details>
+<details class="side" open><summary>📄 Səhifələr <span class="arrow">▾</span></summary><div class="row">
+<button onclick="showPage('about',this)"><span class="badge b-euro">ℹ️</span>Haqqında</button>
+<button onclick="showPage('contact',this)"><span class="badge b-uecl">📩</span>Əlaqə</button>
+</div></details>
 </aside>
 <main>
+<div id="home">
 <div class="banko"><div class="label">🎟️ GÜNÜN SEÇİMLƏRİ</div>
 <div class="krow"><span class="game">Seltik – Moteruell</span><br><span class="pick2">Seçim: Seltik qalib gəlir</span></div>
 <div class="krow"><span class="game">Luton Taun – Bromli</span><br><span class="pick2">Seçim: Luton Taun qalib gəlir</span></div>
@@ -249,19 +256,26 @@ function goTop(){try{sessionStorage.setItem('bolqolTop','1');}catch(e){}window.s
 <div style="margin-top:10px;line-height:2">
 ✅ Al-Ahli 1-3 Al-Nassr • Hər iki qol<br>✅ Olympiacos 1-1 AEK • 2.5 qol alt<br>✅ Galatasaray 7-0 Muş Spor • Galatasaray -2.5<br>✅ PAOK 4-0 Larissa • PAOK qalib<br>✅ Zamalek 1-0 El Geish • Zamalek qalib<br>❌ Sivasspor 0-2 Samsunspor • Hər iki qol<br>✅ Alanyaspor 3-2 1461 Trabzon • Alanyaspor qalib<br>✅ Fatih Karagümrük 2-4 Çaykur Rizespor • 2.5 qol üst<br>✅ Aris 2-0 Niki Volou • Aris qalib<br>❌ OFI Crete 0-3 Asteras Tripolis • 2.5 qol alt<br>✅ Al Masry 5-2 El Gouna • Al Masry qalib<br>❌ Smouha 0-0 Pyramids • Pyramids qalib<br>❌ RS Berkane 1-1 Widad Temara • Berkane qalib<br>✅ FAR Rabat 2-0 Amal Tiznit • FAR Rabat -1.5<br>✅ Ajman 2-2 Al Wasl • 2.5 qol üst<br>❌ Arbroath 0-1 Inverness • Hər iki qol<br>❌ Ayr United 1-0 Greenock Morton • 2.5 qol üst<br>✅ Portimonense 1-0 Lourosa • Portimonense qalib<br>❌ Partizani 3-2 AF Elbasani • 2.5 qol alt<br>❌ Mingəçevir 0-0 MOİK Bakı • Mingəçevir qalib
 </div></details></div></div>
+</div>
 
-<h2 class="mt">ℹ️ Haqqında</h2>
+<div class="page" id="page-about">
+<button class="backbtn" onclick="showHome()">← Oyunlara qayıt</button>
+<h2>ℹ️ Haqqında</h2>
 <div class="info">
 <p>BOLQOL hər gün futbol oyunlarını seçib hər birinə oyunun mənzərəsi, forma, statistika, açar amil, risk və əminlik faizi ilə ətraflı analiz verir.</p>
 <p style="margin-top:10px">Məqsəd kor-koranə seçim yox, oyunu başa düşüb qərar verməkdir. Yeni proqnozlar hər axşam saat <b>23:00</b>-da yayımlanır, növbəti günün oyunları üçün.</p>
 <p style="margin-top:10px">Proqnozlar analizdir, qazanc zəmanəti deyil. Məsuliyyətli oynayın, 18+.</p>
 </div>
+</div>
 
-<h2 class="mt">📩 Əlaqə</h2>
+<div class="page" id="page-contact">
+<button class="backbtn" onclick="showHome()">← Oyunlara qayıt</button>
+<h2>📩 Əlaqə</h2>
 <div class="info contact">
 <p>✉️ Email: <a href="mailto:cafarov2@gmail.com">cafarov2@gmail.com</a></p>
-<p style="margin-top:10px">✈️ Telegram: <a href="https://t.me/bolqol" target="_blank">t.me/bolqol</a></p>
+<p style="margin-top:10px">Telegram: <a href="https://t.me/bolqol" target="_blank">t.me/bolqol</a></p>
 <p style="margin-top:10px">Reklam və əməkdaşlıq üçün emailə yazın.</p>
+</div>
 </div>
 </main>
 <div class="adside"><div class="adbox">📢 REKLAM YERİ<br><small>200x600</small></div></div>
@@ -423,9 +437,22 @@ const teams=c.querySelector('.teams').textContent.replace(/^\d+/,'').trim();
 const pick=c.querySelector('.pick b').textContent;
 return '<div class="item" onclick="goCard('+c.dataset.idx+')"><span>'+(i+1)+'. '+teams+'<br>'+pick+'</span><b>'+c.dataset.conf+'%</b></div>';
 }).join('');
-function goCard(i){const card=cards[i];card.style.display='';card.open=true;card.scrollIntoView({behavior:'smooth',block:'center'});}
+function goCard(i){showHome();const card=cards[i];card.style.display='';card.open=true;card.scrollIntoView({behavior:'smooth',block:'center'});}
+function showPage(id,btn){
+document.getElementById('home').style.display='none';
+document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+document.getElementById('page-'+id).style.display='block';
+document.querySelectorAll('.side button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+document.querySelector('main').scrollIntoView({behavior:'smooth'});
+}
+function showHome(){
+document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+document.getElementById('home').style.display='block';
+document.querySelector('main').scrollIntoView({behavior:'smooth'});
+}
 function toggleDark(){document.body.classList.toggle('dark');try{localStorage.setItem('bolqolDark',document.body.classList.contains('dark')?'1':'0');}catch(e){}}
-function filterGames(cat,btn){currentCat=cat;document.querySelectorAll('.side button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');applyFilters();document.querySelector('main').scrollIntoView({behavior:'smooth'});}
+function filterGames(cat,btn){showHome();currentCat=cat;document.querySelectorAll('.side button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');applyFilters();document.querySelector('main').scrollIntoView({behavior:'smooth'});}
 function setTime(t,btn){currentTime=t;document.querySelectorAll('.timebtns button').forEach(b=>{if(b.id!=='riskBtn'&&b.id!=='favBtn')b.classList.remove('active');});btn.classList.add('active');applyFilters();}
 function toggleRisk(btn){onlyRisk=!onlyRisk;btn.classList.toggle('active',onlyRisk);applyFilters();}
 function toggleFav(btn){onlyFav=!onlyFav;btn.classList.toggle('active',onlyFav);applyFilters();}
