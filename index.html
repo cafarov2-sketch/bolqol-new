@@ -4,302 +4,442 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BOLQOL | Günün Futbol Proqnozları və Analizlər</title>
-<meta name="description" content="Hər gün günün futbol oyunlarına ətraflı analiz, əsas seçim və günün kuponu.">
+<meta name="description" content="Hər gün futbol oyunlarına ətraflı analiz: forma, qarşılıqlı oyunlar, zədəlilər və statistika.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://bolqol.az/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BOLQOL">
+<meta property="og:title" content="BOLQOL | Günün Futbol Proqnozları və Analizlər">
+<meta property="og:description" content="Hər gün futbol oyunlarına ətraflı analiz: forma, qarşılıqlı oyunlar, zədəlilər və statistika.">
+<meta property="og:url" content="https://bolqol.az/">
+<meta name="twitter:card" content="summary">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,Helvetica,sans-serif;background:#f4f9fd;color:#0c2d4d;min-height:100vh}
-header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;z-index:10;box-shadow:0 2px 14px rgba(14,116,233,.14)}
-.logo{font-size:25px;font-weight:900;letter-spacing:1px;color:#0369a1}
-.logo span{color:#22c55e}
-.date{font-size:13px;color:#0369a1;background:#e0f2fe;padding:6px 12px;border-radius:999px;font-weight:bold}
-.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#0369a1,#0284c7 55%,#0ea5e9);background-image:radial-gradient(rgba(255,255,255,.22) 1.6px,transparent 1.6px),linear-gradient(120deg,#0369a1,#0284c7 55%,#0ea5e9);background-size:22px 22px,cover;text-align:center;padding:26px 16px 0;color:#fff}
-.hero .live{display:inline-flex;align-items:center;gap:8px;background:rgba(8,47,73,.55);color:#fff;font-weight:bold;font-size:12px;padding:6px 14px;border-radius:999px;letter-spacing:.6px}
-.hero .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulse 1.4s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
-.hero h1{font-size:34px;line-height:1.1;margin:12px 0 8px;font-weight:900;letter-spacing:-.5px}
-.hero h1 .green{color:#86efac}
-.hero p{color:#e0f2fe;font-size:15px;max-width:520px;margin:0 auto 16px;line-height:1.5}
-.stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
-.stat{background:rgba(255,255,255,.94);border-radius:12px;padding:8px 14px;min-width:92px;box-shadow:0 6px 16px rgba(8,47,73,.25)}
-.stat b{display:inline;font-size:17px;color:#0284c7;margin-right:5px}
-.stat small{color:#475569;font-size:12px}
-.pitch{position:relative;height:44px;margin-top:18px;background:linear-gradient(180deg,#4ade80,#22c55e);overflow:hidden}
-.pitch::before{content:"";position:absolute;left:50%;top:-58px;width:120px;height:120px;border:3px solid rgba(255,255,255,.85);border-radius:50%;transform:translateX(-50%)}
-.pitch::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.85)}
-.pitch .ball{position:absolute;left:50%;top:2px;transform:translateX(-50%);font-size:24px;z-index:2}
-.ticker{background:#082f49;color:#e0f2fe;overflow:hidden;white-space:nowrap;padding:9px 0;font-size:13px;font-weight:bold}
-.ticker .track{display:inline-block;animation:scroll 26s linear infinite}
-.ticker span{margin:0 20px}
-.ticker b{color:#4ade80}
+body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#dcecff 0%,#eaf4ff 260px,#f4f9ff 620px,#eef5fd 100%);color:#12365e;min-height:100vh;position:relative}
+body::before{content:"⚽";position:fixed;right:-130px;top:200px;font-size:540px;opacity:.08;pointer-events:none;z-index:0;transform:rotate(-18deg)}
+body::after{content:"⚽";position:fixed;left:-170px;bottom:-90px;font-size:430px;opacity:.06;pointer-events:none;z-index:0;transform:rotate(24deg)}
+header,section,div,main,aside,footer{position:relative;z-index:1}
+header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:10;box-shadow:0 6px 22px rgba(20,70,140,.13);border-radius:0 0 22px 22px}
+.logo{position:relative;cursor:pointer;flex-shrink:0;line-height:1;padding-bottom:9px}
+.logorow{display:flex;align-items:center;gap:9px}
+.logoballwrap{position:relative;flex-shrink:0}
+.logoball{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;background:radial-gradient(circle at 32% 26%,#ffffff,#dbeafe 55%,#93c5fd);box-shadow:0 5px 14px rgba(22,115,230,.35),inset 0 2px 5px #fff,inset 0 -6px 10px rgba(30,90,180,.35);border:2px solid #fff}
+.ballaccent{position:absolute;left:2px;bottom:-5px;width:44px;height:10px}
+.logotext{font-size:30px;font-weight:900;letter-spacing:.5px;line-height:1;color:#0a2a5e}
+.logotext .qol{background:linear-gradient(90deg,#1673e6,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logotext sup{font-size:10px;color:#0a2a5e}
+.logoswoosh{position:absolute;left:0;bottom:0;width:100%;height:10px;display:block}
+.headright{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.date{font-size:13px;color:#0a2a5e;background:#fff;border:1.5px solid #9ec8f5;padding:8px 13px;border-radius:12px;font-weight:bold;box-shadow:0 3px 10px rgba(22,115,230,.12);white-space:nowrap}
+.darkbtn{background:#eef6ff;border:1.5px solid #c9def7;color:#0a2a5e;font-size:16px;width:38px;height:38px;border-radius:12px;cursor:pointer;flex-shrink:0}
+.hero{text-align:center;padding:20px 16px 16px;color:#0a2a5e}
+.hero .live{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.85);color:#1456a0;font-weight:bold;font-size:12px;padding:7px 15px;border-radius:999px;letter-spacing:.6px;box-shadow:0 4px 14px rgba(22,115,230,.15);border:1px solid #c9def7}
+.hero .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.hero h1{font-size:34px;line-height:1.15;margin:12px 0 4px;font-weight:900;color:#0a2a5e}
+.hero h1 .gold{background:linear-gradient(90deg,#1673e6,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ticker{background:rgba(255,255,255,.92);color:#334155;overflow:hidden;white-space:nowrap;padding:9px 0;font-size:13px;border-top:1px solid #d7e9fb;border-bottom:1px solid #d7e9fb}
+.ticker .track{display:inline-block;animation:scroll 34s linear infinite}
+.ticker span{margin:0 20px}.ticker i{font-style:normal;color:#1673e6}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.layout{max-width:1080px;margin:0 auto;display:flex;gap:20px;padding:22px 16px 42px;align-items:flex-start}
-aside{width:245px;flex-shrink:0;position:sticky;top:72px}
-.side{background:#fff;border:1px solid #e0f2fe;border-radius:16px;box-shadow:0 6px 20px rgba(14,116,233,.10);margin-bottom:16px;overflow:hidden}
-.side summary{cursor:pointer;list-style:none;padding:15px 16px;font-size:15px;font-weight:bold;text-transform:uppercase;letter-spacing:.6px;color:#0369a1;display:flex;justify-content:space-between;align-items:center;background:#f0f9ff}
+.layout{max-width:1500px;margin:0 auto;display:flex;gap:20px;padding:22px 16px 42px;align-items:flex-start;justify-content:center}
+aside{width:250px;flex-shrink:0;position:sticky;top:86px}
+.adside{width:200px;flex-shrink:0;position:sticky;top:86px}
+.adbox{background:#fff7ed;border:2px dashed #fdba74;border-radius:16px;padding:28px 12px;text-align:center;color:#9a3412;font-weight:bold;margin:14px 0;line-height:1.6}
+.adbox small{font-weight:normal}
+.adside .adbox{height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0}
+@media(max-width:1400px){.adside{display:none}}
+.side{background:rgba(255,255,255,.97);border:1px solid #dbeafe;border-radius:20px;box-shadow:0 8px 24px rgba(20,70,140,.10);margin-bottom:16px;overflow:hidden}
+.side summary{cursor:pointer;list-style:none;padding:15px 16px;font-size:15px;font-weight:bold;text-transform:uppercase;letter-spacing:.6px;color:#0a2a5e;display:flex;justify-content:space-between;align-items:center;background:#f2f8ff}
 .side summary::-webkit-details-marker{display:none}
-.side summary .arrow{transition:transform .2s;color:#38bdf8}
+.side summary .arrow{transition:transform .2s;color:#1673e6}
 .side[open] summary .arrow{transform:rotate(180deg)}
 .side .row{padding:8px 10px 12px}
-.side button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;font-size:15px;padding:8px 10px;border-radius:9px;cursor:pointer;color:#0c2d4d}
-.side button:hover{background:#f0f9ff}
+.side button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:none;font-size:15px;padding:8px 10px;border-radius:10px;cursor:pointer;color:#12365e}
+.side button:hover{background:#eff6ff}
 .side button.active{background:#dcfce7;color:#15803d;font-weight:bold}
 .flag{width:24px;height:17px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex-shrink:0}
 .flag-sm{width:20px;height:14px;object-fit:cover;border-radius:2px;vertical-align:-2px;margin-right:6px}
-.badge{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:#fff;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,.22)}
-.b-ucl{background:radial-gradient(circle at 35% 30%,#2563eb,#0a1e5e)}
-.b-uel{background:radial-gradient(circle at 35% 30%,#fb923c,#c2410c)}
-.b-uecl{background:radial-gradient(circle at 35% 30%,#22c55e,#14532d)}
-.b-wc{background:radial-gradient(circle at 35% 30%,#facc15,#a16207)}
-.b-euro{background:radial-gradient(circle at 35% 30%,#38bdf8,#1d4ed8)}
-.b-nations{background:radial-gradient(circle at 35% 30%,#a78bfa,#5b21b6)}
-main{flex:1;min-width:0}
-h2{font-size:24px;margin:4px 0 14px;color:#075985}
-h2.mt{margin-top:28px}
-.card{background:#fff;border:1px solid #e0f2fe;border-left:6px solid #0284c7;border-radius:16px;margin:14px 0;box-shadow:0 6px 20px rgba(14,116,233,.10);overflow:hidden}
-.card summary{cursor:pointer;padding:18px;list-style:none}
+.badge{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#fff;flex-shrink:0;border:2px solid #f5d67b;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.b-ucl{background:radial-gradient(circle at 32% 26%,#3b82f6,#0a1e5e 72%);font-size:17px}
+.b-uel{background:radial-gradient(circle at 32% 26%,#fdba74,#9a3412 72%)}
+.b-uecl{background:radial-gradient(circle at 32% 26%,#4ade80,#14532d 72%);font-size:8px}
+.b-wc{background:radial-gradient(circle at 32% 26%,#fde68a,#92400e 72%)}
+.b-cwc{background:radial-gradient(circle at 32% 26%,#e7e5e4,#44403c 72%)}
+.b-euro{background:radial-gradient(circle at 32% 26%,#7dd3fc,#1e3a8a 72%)}
+.b-nations{background:radial-gradient(circle at 32% 26%,#c4b5fd,#4c1d95 72%)}
+.b-copa{background:radial-gradient(circle at 32% 26%,#fca5a5,#7f1d1d 72%)}
+.b-afcon{background:radial-gradient(circle at 32% 26%,#86efac,#713f12 78%);font-size:8px}
+main{flex:1;min-width:0;max-width:760px}
+h2{font-size:24px;margin:4px 0 14px;color:#0a2a5e;border-left:5px solid #1673e6;padding-left:10px}
+h2.mt{margin-top:30px}
+.banko{background:linear-gradient(160deg,#ffffff,#eef6ff 55%,#e2efff);color:#000;border-radius:20px;padding:22px;box-shadow:0 10px 28px rgba(20,70,140,.12);margin-bottom:16px;border:2px solid #f5d67b}
+.banko .label{color:#dc2626;font-family:"Segoe UI",Arial,sans-serif;font-weight:900;letter-spacing:.4px;font-size:22px;margin-bottom:14px}
+.krow{background:rgba(255,255,255,.75);border:1px solid #dbeafe;border-radius:12px;padding:12px 14px;margin:8px 0;font-size:15px}
+.krow .game{color:#000;font-weight:bold}.krow .pick2{color:#1673e6;font-weight:bold}
+.top3,.toolbar,.info{background:linear-gradient(160deg,#ffffff,#eef6ff 55%,#e2efff);border:1px solid #cfe6ff;border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(20,70,140,.10);margin-bottom:16px}
+.info{padding:20px;line-height:1.65}
+.top3 h3{color:#0a2a5e;margin-bottom:10px}
+.top3 .item{display:flex;justify-content:space-between;gap:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,.75);margin:8px 0;cursor:pointer;font-size:14px}
+.top3 .item b{color:#15803d;white-space:nowrap}
+.toolbar input{width:100%;font-size:16px;padding:12px 14px;border:2px solid #bfdbfe;border-radius:12px;outline:none}
+.toolbar select{width:100%;font-size:15px;padding:11px 12px;border:2px solid #bfdbfe;border-radius:12px;margin-top:10px;background:#fff;color:#12365e}
+.timebtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.timebtns button{background:#f1f5f9;border:1px solid #e2e8f0;color:#334155;font-weight:bold;font-size:14px;padding:8px 14px;border-radius:999px;cursor:pointer}
+.timebtns button.active{background:#1673e6;color:#fff;border-color:#1673e6}
+.card{background:linear-gradient(160deg,#ffffff,#eef6ff 55%,#e2efff);border:1px solid #cfe6ff;border-top:4px solid #1673e6;border-radius:20px;margin:14px 0;box-shadow:0 10px 28px rgba(20,70,140,.12);overflow:hidden}
+.card.main-game{border-top-color:#f59e0b}
+.card summary{cursor:pointer;padding:18px;list-style:none;position:relative}
 .card summary::-webkit-details-marker{display:none}
-.top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
-.league{font-size:12px;font-weight:bold;color:#0284c7;text-transform:uppercase;letter-spacing:.5px}
-.time{background:#e0f2fe;color:#0369a1;font-weight:bold;padding:4px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
-.teams{font-size:20px;font-weight:800;margin-bottom:10px;color:#082f49}
-.pick{display:flex;justify-content:space-between;gap:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px 12px;font-size:15px}
-.pick b{color:#15803d}
-.odds{font-weight:900;color:#b45309;white-space:nowrap}
-.open{font-size:13px;color:#64748b;margin-top:10px}
-.body{padding:0 18px 18px;line-height:1.65;font-size:15px;color:#1e3a4c}
-.body p{margin:10px 0}
-.empty{display:none;background:#fff;border:1px solid #e0f2fe;border-radius:16px;padding:26px;text-align:center;color:#64748b;box-shadow:0 6px 20px rgba(14,116,233,.10)}
-.coupon{background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1px solid #fed7aa;color:#431407;border-radius:16px;padding:22px;box-shadow:0 8px 22px rgba(234,88,12,.16)}
-.coupon h3{font-size:22px;margin-bottom:14px;color:#9a3412}
-.coupon li{margin:8px 0 8px 18px;line-height:1.5}
-.total{margin-top:16px;background:#fff;border:1px solid #fed7aa;border-radius:10px;padding:12px;text-align:center;font-size:18px}
-.total b{color:#ea580c;font-size:24px}
-.info{background:#fff;border:1px solid #e0f2fe;border-radius:16px;padding:20px;line-height:1.65;box-shadow:0 6px 20px rgba(14,116,233,.10)}
-footer{background:#082f49;color:#bae6fd;text-align:center;padding:28px 18px;font-size:13px;line-height:1.7}
-footer b{color:#fff;font-size:18px}
+.favbtn{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.85);border:none;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer}
+.favbtn.on{background:#fee2e2}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px;padding-right:44px}
+.league{font-size:11px;font-weight:bold;color:#1456a0;background:#dbeafe;padding:4px 9px;border-radius:999px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.time{background:rgba(255,255,255,.85);color:#475569;font-weight:bold;padding:4px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
+.teams{font-size:20px;font-weight:800;margin-bottom:12px;color:#0a2a5e;text-align:center}
+.num{display:inline-block;background:#0a2a5e;color:#fbbf24;font-size:13px;font-weight:900;border-radius:8px;padding:3px 8px;margin-right:8px;vertical-align:2px}
+.pick{background:rgba(255,255,255,.75);border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;font-size:15px;text-align:center}
+.pick b{color:#1456a0}
+.conf{margin-top:10px;font-size:13px;font-weight:bold;color:#334155}
+.confbar{height:8px;background:rgba(255,255,255,.9);border-radius:999px;overflow:hidden;margin-top:6px}
+.confbar div{height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e);border-radius:999px}
+.risk-low{color:#15803d}.risk-mid{color:#d97706}.risk-high{color:#dc2626}
+.open{font-size:13px;color:#64748b;margin-top:10px;text-align:center}
+.body{padding:0 18px 18px;line-height:1.75;font-size:15px;color:#1e3a4c}
+.body p{margin:12px 0}
+.body .alt{background:rgba(255,255,255,.75);border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px}
+.note{margin-top:14px;background:rgba(255,255,255,.65);border:1px dashed #9ec8f5;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#475569}
+.empty{display:none;background:#fff;border:1px solid #dbeafe;border-radius:20px;padding:26px;text-align:center;color:#64748b}
+.news-main{background:linear-gradient(160deg,#ffffff,#eef6ff 55%,#e2efff);border:1px solid #cfe6ff;border-radius:22px;overflow:hidden;box-shadow:0 12px 32px rgba(20,70,140,.16);margin-bottom:14px}
+.news-main img{width:100%;height:240px;object-fit:cover;display:block;background:#0a2a5e;filter:saturate(1.25) contrast(1.08)}
+.news-main .nbody{padding:20px}
+.news-main h3{font-size:28px;line-height:1.2;color:#0a2a5e;margin:10px 0 8px}
+.news-main p{color:#31567f;line-height:1.7;font-size:15px}
+.ntag{display:inline-block;font-size:11px;font-weight:900;color:#1456a0;background:#dbeafe;padding:5px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.ntag.gold{color:#b45309;background:#fef3c7}.ntag.green{color:#15803d;background:#dcfce7}.ntag.red{color:#c2410c;background:#ffedd5}
+.news-item{display:flex;gap:16px;align-items:center;background:linear-gradient(160deg,#ffffff,#eef6ff 55%,#e2efff);border:1px solid #cfe6ff;border-radius:22px;padding:18px;box-shadow:0 12px 32px rgba(20,70,140,.14);margin:14px 0}
+.nicon{width:96px;height:96px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:50px;border:3px solid #fff;box-shadow:0 14px 30px rgba(10,42,94,.28),inset 0 3px 8px rgba(255,255,255,.8);overflow:hidden}
+.ni-gold{background:radial-gradient(circle at 32% 26%,#fff7d6,#fde68a 55%,#f59e0b)}
+.ni-green{background:radial-gradient(circle at 50% 0%,#fef9c3,#4ade80 55%,#15803d)}
+.ni-red{background:linear-gradient(160deg,#ffffff,#eef6ff 55%,#dcecff)}
+.ni-blue{background:radial-gradient(circle at 32% 26%,#eff6ff,#93c5fd 55%,#1673e6)}
+.nicon svg{width:96px;height:96px;display:block}
+.flameball{position:relative;display:flex;align-items:center;justify-content:center}
+.flameball .fl{font-size:64px;line-height:1}
+.flameball .bl{position:absolute;font-size:36px;bottom:2px;right:-4px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}
+.news-item h3{font-size:18px;color:#0a2a5e;margin:8px 0 5px}
+.news-item p{color:#31567f;line-height:1.65;font-size:14px}
+footer{background:#0a2a5e;color:#bfdbfe;text-align:center;padding:28px 18px 90px;font-size:13px;line-height:1.7;border-radius:22px 22px 0 0}
+footer b{color:#fff;font-size:18px}footer a{color:#7dd3fc;font-weight:bold}
+#counter{color:#fde68a;font-weight:bold;font-size:15px;margin:8px 0}
+#stickyAd{display:none}
 @media(max-width:760px){
-.hero h1{font-size:28px}.teams{font-size:18px}
-.layout{flex-direction:column}
-aside{width:100%;position:static}
+header{padding:8px 12px;gap:6px}.logo{padding-bottom:7px}.logorow{gap:6px}
+.logotext{font-size:21px;letter-spacing:0}.logoball{width:34px;height:34px;font-size:25px}
+.ballaccent{width:33px;bottom:-4px}.logoswoosh{height:8px}.headright{gap:6px}
+.date{font-size:11px;padding:6px 8px;border-radius:9px}.darkbtn{width:32px;height:32px;font-size:14px;border-radius:9px}
+.hero h1{font-size:28px}.teams{font-size:18px}.layout{flex-direction:column}
+main{order:1;width:100%}aside{order:2;width:100%;position:static}
+.news-main img{height:210px}.news-main h3{font-size:25px}
+.nicon{width:82px;height:82px;font-size:43px}.nicon svg{width:82px;height:82px}body::before{font-size:380px;right:-150px}
+#stickyAd{display:block;position:fixed;left:0;right:0;bottom:0;background:#fff7ed;border-top:2px dashed #fdba74;text-align:center;padding:14px 44px 14px 12px;font-weight:bold;color:#9a3412;z-index:50}
+#stickyAd button{position:absolute;right:8px;top:8px;border:none;background:#fed7aa;border-radius:50%;width:28px;height:28px;cursor:pointer}
 }
+body.dark{background:linear-gradient(180deg,#0f2233,#0b1622);color:#e2e8f0}
+body.dark header{background:rgba(15,34,51,.96)}body.dark .logotext,body.dark .hero,body.dark .hero h1{color:#fff}
+body.dark .ticker{background:#0f2233;color:#cbd5e1;border-color:#1e3a4c}
+body.dark .card,body.dark .side,body.dark .toolbar,body.dark .top3,body.dark .info,body.dark .empty,body.dark .news-main,body.dark .news-item,body.dark .banko{background:#122334;border-color:#1e3a4c;color:#e2e8f0}
+body.dark .teams,body.dark h2,body.dark .top3 h3,body.dark .news-main h3,body.dark .news-item h3{color:#e0f2fe}
+body.dark .body,body.dark .news-main p,body.dark .news-item p{color:#cbd5e1}
+body.dark .body .alt,body.dark .note,body.dark .pick,body.dark .krow{background:#0f2a3d;border-color:#1e4a66;color:#cbd5e1}
+body.dark .side button{color:#e2e8f0}body.dark .side summary{background:#0f2a3d;color:#7dd3fc}
+body.dark .toolbar input,body.dark .toolbar select{background:#0b1622;color:#fff;border-color:#1e4a66}
+body.dark .top3 .item{background:#0f2a3d}body.dark .conf{color:#cbd5e1}body.dark .krow .game{color:#e2e8f0}
 </style>
+<script>
+if(sessionStorage.getItem('bolqolTop')==='1'){sessionStorage.removeItem('bolqolTop');if('scrollRestoration' in history)history.scrollRestoration='manual';window.addEventListener('load',function(){window.scrollTo(0,0);});}
+function goTop(){try{sessionStorage.setItem('bolqolTop','1');}catch(e){}window.scrollTo(0,0);location.reload();}
+</script>
 </head>
 <body>
-<header><div class="logo">⚽ BOL<span>QOL</span></div><div class="date">26 Dekabr 2026</div></header>
-
-<section class="hero">
-<div class="live"><span class="dot"></span> SABAHIN OYUNLARI HAZIRDIR</div>
-<h1>Sabah kim <span class="green">qol vuracaq?</span> ⚽</h1>
-<p>7 oyun, hər birinə səbəbi ilə analiz: forma, heyət, risk və hesab təxmini.</p>
-<div class="stats">
-<div class="stat"><b>7</b><small>oyun</small></div>
-<div class="stat"><b>23:00</b><small>hər gün</small></div>
-<div class="stat"><b>4.57</b><small>kupon</small></div>
-</div>
-<div class="pitch"><span class="ball">⚽</span></div>
-</section>
+<header><div class="logo" onclick="goTop()"><span class="logorow"><span class="logoballwrap"><span class="logoball">⚽</span><svg class="ballaccent" viewBox="0 0 60 12"><path d="M2 9 C 18 2, 42 1, 58 5 C 44 10, 18 12, 2 9 Z" fill="#22c55e"/><path d="M6 10 C 24 5, 44 4, 56 6 C 42 11, 20 12, 6 10 Z" fill="#1673e6" opacity=".85"/></svg></span><span class="logotext">BOL<span class="qol">QOL</span><sup>®</sup></span></span><svg class="logoswoosh" viewBox="0 0 240 16" preserveAspectRatio="none"><defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a2a5e"/><stop offset=".55" stop-color="#0a3d91"/><stop offset="1" stop-color="#1673e6"/></linearGradient></defs><path d="M3 10 C 55 2, 170 1, 237 4 C 175 13, 60 15, 3 10 Z" fill="url(#sw)"/></svg></div><div class="headright"><div class="date">📅 26 Dekabr 2026</div><button class="darkbtn" onclick="toggleDark()">🌙</button></div></header>
+<section class="hero"><div class="live"><span class="dot"></span> SABAHIN 81 OYUNU HAZIRDIR</div><h1>QOLUNUZ <span class="gold">BOL OLSUN</span></h1></section>
 <div class="ticker"><div class="track">
-<span>16:30 Aston Villa – Lids <b>2.16</b></span><span>19:00 Tottenhem – Bornmut <b>1.65</b></span><span>19:00 Fulhem – Brayton <b>1.86</b></span><span>19:00 Everton – Sanderlend <b>1.57</b></span><span>19:00 İpsviç – Brentford <b>1.65</b></span><span>21:30 Hall – Liverpul <b>1.49</b></span><span>00:00 Nyukasl – Mançester Siti <b>1.45</b></span>
-<span>16:30 Aston Villa – Lids <b>2.16</b></span><span>19:00 Tottenhem – Bornmut <b>1.65</b></span><span>19:00 Fulhem – Brayton <b>1.86</b></span><span>19:00 Everton – Sanderlend <b>1.57</b></span><span>19:00 İpsviç – Brentford <b>1.65</b></span><span>21:30 Hall – Liverpul <b>1.49</b></span><span>00:00 Nyukasl – Mançester Siti <b>1.45</b></span>
+<span>16:30 Aston Villa – Lids: <i>Aston Villa qalib</i></span><span>19:00 Seltik – Moteruell: <i>Seltik qalib</i></span><span>19:00 Luton Taun – Bromli: <i>Luton qalib</i></span><span>19:00 Lester Siti – AFK Vimbledon: <i>Lester qalib</i></span><span>21:30 Hall – Liverpul: <i>Liverpul qalib</i></span><span>00:00 Nyukasl – Mançester Siti: <i>2.5 qol üst</i></span>
+<span>16:30 Aston Villa – Lids: <i>Aston Villa qalib</i></span><span>19:00 Seltik – Moteruell: <i>Seltik qalib</i></span><span>19:00 Luton Taun – Bromli: <i>Luton qalib</i></span><span>19:00 Lester Siti – AFK Vimbledon: <i>Lester qalib</i></span><span>21:30 Hall – Liverpul: <i>Liverpul qalib</i></span><span>00:00 Nyukasl – Mançester Siti: <i>2.5 qol üst</i></span>
 </div></div>
-
 <div class="layout">
+<div class="adside"><div class="adbox">📢 REKLAM YERİ<br><small>200x600</small></div></div>
 <aside>
-<details class="side" open>
-<summary>🌍 Ölkələr <span class="arrow">▾</span></summary>
-<div class="row">
-<button class="active" onclick="filterGames('all',this)">⭐ Hamısı</button>
-<button onclick="filterGames('azerbaijan',this)"><img class="flag" src="https://flagcdn.com/w40/az.png" alt="">Azərbaycan</button>
-<button onclick="filterGames('turkiye',this)"><img class="flag" src="https://flagcdn.com/w40/tr.png" alt="">Türkiyə</button>
-<button onclick="filterGames('england',this)"><img class="flag" src="https://flagcdn.com/w40/gb-eng.png" alt="">İngiltərə</button>
-<button onclick="filterGames('spain',this)"><img class="flag" src="https://flagcdn.com/w40/es.png" alt="">İspaniya</button>
-<button onclick="filterGames('italy',this)"><img class="flag" src="https://flagcdn.com/w40/it.png" alt="">İtaliya</button>
-<button onclick="filterGames('germany',this)"><img class="flag" src="https://flagcdn.com/w40/de.png" alt="">Almaniya</button>
-<button onclick="filterGames('france',this)"><img class="flag" src="https://flagcdn.com/w40/fr.png" alt="">Fransa</button>
-<button onclick="filterGames('netherlands',this)"><img class="flag" src="https://flagcdn.com/w40/nl.png" alt="">Hollandiya</button>
-<button onclick="filterGames('portugal',this)"><img class="flag" src="https://flagcdn.com/w40/pt.png" alt="">Portuqaliya</button>
-<button onclick="filterGames('belgium',this)"><img class="flag" src="https://flagcdn.com/w40/be.png" alt="">Belçika</button>
-<button onclick="filterGames('scotland',this)"><img class="flag" src="https://flagcdn.com/w40/gb-sct.png" alt="">Şotlandiya</button>
-<button onclick="filterGames('austria',this)"><img class="flag" src="https://flagcdn.com/w40/at.png" alt="">Avstriya</button>
-<button onclick="filterGames('switzerland',this)"><img class="flag" src="https://flagcdn.com/w40/ch.png" alt="">İsveçrə</button>
-<button onclick="filterGames('denmark',this)"><img class="flag" src="https://flagcdn.com/w40/dk.png" alt="">Danimarka</button>
-<button onclick="filterGames('norway',this)"><img class="flag" src="https://flagcdn.com/w40/no.png" alt="">Norveç</button>
-<button onclick="filterGames('sweden',this)"><img class="flag" src="https://flagcdn.com/w40/se.png" alt="">İsveç</button>
-<button onclick="filterGames('poland',this)"><img class="flag" src="https://flagcdn.com/w40/pl.png" alt="">Polşa</button>
-<button onclick="filterGames('czechia',this)"><img class="flag" src="https://flagcdn.com/w40/cz.png" alt="">Çexiya</button>
-<button onclick="filterGames('croatia',this)"><img class="flag" src="https://flagcdn.com/w40/hr.png" alt="">Xorvatiya</button>
-<button onclick="filterGames('serbia',this)"><img class="flag" src="https://flagcdn.com/w40/rs.png" alt="">Serbiya</button>
-<button onclick="filterGames('ukraine',this)"><img class="flag" src="https://flagcdn.com/w40/ua.png" alt="">Ukrayna</button>
-<button onclick="filterGames('greece',this)"><img class="flag" src="https://flagcdn.com/w40/gr.png" alt="">Yunanıstan</button>
-<button onclick="filterGames('romania',this)"><img class="flag" src="https://flagcdn.com/w40/ro.png" alt="">Rumıniya</button>
-<button onclick="filterGames('hungary',this)"><img class="flag" src="https://flagcdn.com/w40/hu.png" alt="">Macarıstan</button>
-<button onclick="filterGames('russia',this)"><img class="flag" src="https://flagcdn.com/w40/ru.png" alt="">Rusiya</button>
-<button onclick="filterGames('georgia',this)"><img class="flag" src="https://flagcdn.com/w40/ge.png" alt="">Gürcüstan</button>
-<button onclick="filterGames('kazakhstan',this)"><img class="flag" src="https://flagcdn.com/w40/kz.png" alt="">Qazaxıstan</button>
-<button onclick="filterGames('saudi',this)"><img class="flag" src="https://flagcdn.com/w40/sa.png" alt="">Səudiyyə Ərəbistanı</button>
-<button onclick="filterGames('egypt',this)"><img class="flag" src="https://flagcdn.com/w40/eg.png" alt="">Misir</button>
-<button onclick="filterGames('morocco',this)"><img class="flag" src="https://flagcdn.com/w40/ma.png" alt="">Mərakeş</button>
-<button onclick="filterGames('usa',this)"><img class="flag" src="https://flagcdn.com/w40/us.png" alt="">ABŞ</button>
-<button onclick="filterGames('mexico',this)"><img class="flag" src="https://flagcdn.com/w40/mx.png" alt="">Meksika</button>
-<button onclick="filterGames('brazil',this)"><img class="flag" src="https://flagcdn.com/w40/br.png" alt="">Braziliya</button>
-<button onclick="filterGames('argentina',this)"><img class="flag" src="https://flagcdn.com/w40/ar.png" alt="">Argentina</button>
-<button onclick="filterGames('japan',this)"><img class="flag" src="https://flagcdn.com/w40/jp.png" alt="">Yaponiya</button>
-<button onclick="filterGames('korea',this)"><img class="flag" src="https://flagcdn.com/w40/kr.png" alt="">Cənubi Koreya</button>
-<button onclick="filterGames('australia',this)"><img class="flag" src="https://flagcdn.com/w40/au.png" alt="">Avstraliya</button>
-</div>
-</details>
-
-<details class="side" open>
-<summary>🏆 Beynəlxalq <span class="arrow">▾</span></summary>
-<div class="row">
+<details class="side" open><summary>🌍 Ölkələr <span class="arrow">▾</span></summary><div class="row" id="countries"></div></details>
+<details class="side" open><summary>🏆 Beynəlxalq <span class="arrow">▾</span></summary><div class="row">
 <button onclick="filterGames('ucl',this)"><span class="badge b-ucl">★</span>Çempionlar Liqası</button>
-<button onclick="filterGames('uel',this)"><span class="badge b-uel">🏆</span>Avropa Liqası</button>
-<button onclick="filterGames('uecl',this)"><span class="badge b-uecl">🏆</span>Konfrans Liqası</button>
-<button onclick="filterGames('worldcup',this)"><span class="badge b-wc">🌍</span>Dünya Kuboku</button>
-<button onclick="filterGames('clubwc',this)"><span class="badge b-wc">🏆</span>Klublararası Dünya Çemp.</button>
-<button onclick="filterGames('euro',this)"><span class="badge b-euro">🏆</span>Avropa Çempionatı</button>
-<button onclick="filterGames('nations',this)"><span class="badge b-nations">🏳️</span>Millətlər Liqası</button>
-<button onclick="filterGames('copa',this)"><span class="badge b-wc">🏆</span>Kopa Amerika</button>
-<button onclick="filterGames('afcon',this)"><span class="badge b-uecl">🌍</span>Afrika Kuboku</button>
-</div>
-</details>
+<button onclick="filterGames('uel',this)"><span class="badge b-uel">UEL</span>Avropa Liqası</button>
+<button onclick="filterGames('uecl',this)"><span class="badge b-uecl">UECL</span>Konfrans Liqası</button>
+<button onclick="filterGames('worldcup',this)"><span class="badge b-wc">WC</span>Dünya Kuboku</button>
+<button onclick="filterGames('clubwc',this)"><span class="badge b-cwc">CWC</span>Klublararası Dünya Çemp.</button>
+<button onclick="filterGames('euro',this)"><span class="badge b-euro">EURO</span>Avropa Çempionatı</button>
+<button onclick="filterGames('nations',this)"><span class="badge b-nations">NL</span>Millətlər Liqası</button>
+<button onclick="filterGames('copa',this)"><span class="badge b-copa">COPA</span>Kopa Amerika</button>
+<button onclick="filterGames('afcon',this)"><span class="badge b-afcon">AFCON</span>Afrika Kuboku</button>
+</div></details>
 </aside>
-
 <main>
-<h2>🔥 Sabahın oyunları</h2>
-<div id="games">
+<div class="banko"><div class="label">🎟️ GÜNÜN SEÇİMLƏRİ</div>
+<div class="krow"><span class="game">Seltik – Moteruell</span><br><span class="pick2">Seçim: Seltik qalib gəlir</span></div>
+<div class="krow"><span class="game">Luton Taun – Bromli</span><br><span class="pick2">Seçim: Luton Taun qalib gəlir</span></div>
+<div class="krow"><span class="game">FK Patrik Tistl – Kvins Park FC</span><br><span class="pick2">Seçim: FK Patrik Tistl qalib gəlir</span></div>
+<div class="krow"><span class="game">Lester Siti – AFK Vimbledon</span><br><span class="pick2">Seçim: Lester Siti qalib gəlir</span></div>
+<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div></div>
+<div class="adbox">📢 REKLAM YERİ<br><small>300x250</small></div>
+<div class="top3"><h3>🥇 Top 3 etibarlı proqnoz</h3><div id="top3"></div></div>
+<div class="toolbar">
+<input id="search" type="text" placeholder="🔍 Komanda axtar... məsələn Liverpul" oninput="applyFilters()">
+<select id="sort" onchange="sortCards()"><option value="default">Sıralama: əsas oyunlar əvvəl</option><option value="conf">Əminliyə görə (yüksəkdən)</option><option value="time">Vaxta görə (tez başlayan)</option></select>
+<div class="timebtns">
+<button class="active" onclick="setTime('all',this)">Hamısı</button>
+<button onclick="setTime('day',this)">🌤️ Gündüz</button>
+<button onclick="setTime('evening',this)">🌆 Axşam 18:00+</button>
+<button onclick="setTime('night',this)">🌙 Gecə 22:00+</button>
+<button id="riskBtn" onclick="toggleRisk(this)">🛡️ Yalnız aşağı risk</button>
+<button id="favBtn" onclick="toggleFav(this)">❤️ Sevimlilər</button>
+</div></div>
+<h2>⭐ Sabahın oyunları</h2>
+<div id="games"></div>
+<div class="empty" id="empty">Axtarışa uyğun oyun tapılmadı.</div>
 
-<details class="card" data-cat="england"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/gb-eng.png" alt="">İngiltərə Premyer Liqası</span><span class="time">16:30</span></div>
-<div class="teams">Aston Villa – Lids Yunayted</div>
-<div class="pick"><span>Seçim: <b>Aston Villa qalib gəlir</b></span><span class="odds">2.16</span></div>
-<div class="open">Analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Analiz:</b> Villa 7-ci, Lids 5-cidir, aralarında cəmi 2 xal var. Villa səfərdə Çelsini 2-0 udub və 12 oyundur məğlub olmur. Lids də yaxşı formadadır, Fulhemi 3-0 udub və liqanın ən az qol buraxan komandalarındandır.</p>
-<p><b>Heyət:</b> Villada Joao Gomes cəzalıdır, Onana və Goretzka zədəlidir. Lidsdə kapitan Ampadu cəzalıdır, Stach və Gudmundssonun oynaması şübhəlidir.</p>
-<p><b>Niyə bu seçim:</b> Ev üstünlüyü və Lidsin orta xəttdəki itkiləri Villanın xeyrinədir.</p>
-<p><b>Risk:</b> Lidsin müdafiəsi çox möhkəmdir, oyun heç-heçəyə gedə bilər.</p>
-<p><b>Hesab təxmini:</b> 2-1</p>
-</div></details>
+<h2 class="mt">📰 İdman xəbərləri</h2>
+<div class="news-main">
+<img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1200&q=80&auto=format&fit=crop" alt="Gecə stadionu işıqlar altında" onerror="this.src='https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&q=80&auto=format&fit=crop'">
+<div class="nbody"><span class="ntag">İngiltərə Premyer Liqası</span>
+<h3>Boxing Day: 26 dekabrda 81 oyun saytdadır</h3>
+<p>İngiltərədə Boxing Day turu başlayır. Günü Aston Villa – Lids oyunu açır, axşam Hall evdə məğlubiyyətsiz seriyasını Liverpula qarşı qoruyacaq, gecə isə Nyukasl – Mançester Siti oyunu olacaq. Şotlandiya, Şimali İrlandiya və Belçika oyunları da siyahıdadır.</p></div></div>
 
-<details class="card" data-cat="england"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/gb-eng.png" alt="">İngiltərə Premyer Liqası</span><span class="time">19:00</span></div>
-<div class="teams">Tottenhem – Bornmut</div>
-<div class="pick"><span>Seçim: <b>2.5 qol üst</b></span><span class="odds">1.65</span></div>
-<div class="open">Analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Analiz:</b> Hər iki komanda böhrandadır. Tottenhem 4 oyundur, Bornmut 6 oyundur qələbə qazana bilmir. Bornmut səfərdə açıq oynayır.</p>
-<p><b>Heyət:</b> Tottenhemdə Xavi Simons, Odobert və Savio yoxdur. Bornmutda Alex Scott sağalıb.</p>
-<p><b>Niyə bu seçim:</b> İki komandanın da qələbəyə ehtiyacı var, heç-heçə heç birinə yaramır. Tottenhem evdə irəli atılacaq, Bornmut əks-hücumda boşluq tapacaq.</p>
-<p><b>Risk:</b> Hər iki komandanın hücumçuları formsuzdur, oyun 1-1-də ilişib qala bilər.</p>
-<p><b>Hesab təxmini:</b> 2-2</p>
-</div></details>
+<div class="news-item"><div class="nicon ni-gold">🏆</div>
+<div><span class="ntag gold">Premyer Liqa</span><h3>Nyukasl formadadır, Siti səfərdə büdrəyir</h3>
+<p>Nyukasl son 5 oyunun 4-nü udub, amma Wissa cəzalıdır. Mançester Siti 2-cidir, lakin səfərdə 4 oyundur qələbə qazana bilmir.</p></div></div>
 
-<details class="card" data-cat="england"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/gb-eng.png" alt="">İngiltərə Premyer Liqası</span><span class="time">19:00</span></div>
-<div class="teams">Fulhem – Brayton</div>
-<div class="pick"><span>Seçim: <b>Brayton qalib gəlir</b></span><span class="odds">1.86</span></div>
-<div class="open">Analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Analiz:</b> Brayton 4-cüdür və İpsviçi 4-0 udub. Fulhem liqanın ən zəif ev komandalarındandır və oktyabrdan bəri liqada qələbə qazana bilmir.</p>
-<p><b>Heyət:</b> Fulhemdə Robinson və Shea Charles cəzalıdır, Sessegnon zədəlidir. Braytonda Dunk və Mitoma yoxdur.</p>
-<p><b>Niyə bu seçim:</b> Forma, cədvəl vəziyyəti və heyət itkiləri Braytonun xeyrinədir.</p>
-<p><b>Risk:</b> Fulhem evdə Braytonu son 6 oyunun 5-də udub.</p>
-<p><b>Hesab təxmini:</b> 1-2</p>
-</div></details>
+<div class="news-item"><div class="nicon ni-green"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="49" ry="49" fill="#1e3a8a"/><ellipse cx="50" cy="50" rx="44" ry="44" fill="#2563eb"/><ellipse cx="50" cy="50" rx="39" ry="39" fill="#93c5fd"/><ellipse cx="50" cy="50" rx="34" ry="34" fill="#e0f2fe"/><rect x="24" y="32" width="52" height="36" rx="3" fill="#16a34a"/><rect x="24" y="32" width="13" height="36" fill="#22c55e"/><rect x="50" y="32" width="13" height="36" fill="#22c55e"/><rect x="24" y="32" width="52" height="36" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M50 32 L50 68" stroke="#fff" stroke-width="2"/><circle cx="50" cy="50" r="9" fill="none" stroke="#fff" stroke-width="2"/><rect x="24" y="42" width="8" height="16" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="68" y="42" width="8" height="16" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="50" cy="50" r="11" fill="#fff" stroke="#111827" stroke-width="1.6"/><path d="M50 42 L56 47 L53 54 L46 54 L44 47 Z" fill="#111827"/><path d="M50 42 L50 39 M56 47 L60 45 M53 54 L55 58 M46 54 L44 58 M44 47 L40 45" stroke="#111827" stroke-width="1.4"/></svg></div>
+<div><span class="ntag green">Premyer Liqa</span><h3>Hall evdə uduzmur, Liverpulda itkilər var</h3>
+<p>Hall evdə hələ məğlub olmayıb, amma bombardiri McBurnie yoxdur. Liverpulda Araujo cəzalıdır, Van Dijkun oynaması şübhəlidir.</p></div></div>
 
-<details class="card" data-cat="england"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/gb-eng.png" alt="">İngiltərə Premyer Liqası</span><span class="time">19:00</span></div>
-<div class="teams">Everton – Sanderlend</div>
-<div class="pick"><span>Seçim: <b>2.5 qol alt</b></span><span class="odds">1.57</span></div>
-<div class="open">Analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Analiz:</b> Everton 6 oyundur liqada qələbə qazana bilmir. Sanderlend 3 oyundur məğlub olmur, amma heyəti çox zəifləyib.</p>
-<p><b>Heyət:</b> Evertonda Garner cəzalıdır. Sanderlenddə əsas hücumçu Brobbey zədələnib, Xhaka və Le Fee yoxdur.</p>
-<p><b>Niyə bu seçim:</b> Hər iki komandanın hücumu zəifdir, Sanderlendin qol vuran adamı yoxdur. Bu, günün ən az qollu oyunu olmağa namizəddir.</p>
-<p><b>Risk:</b> Erkən qol oyunu aça bilər.</p>
-<p><b>Hesab təxmini:</b> 1-0</p>
-</div></details>
+<div class="news-item"><div class="nicon ni-red"><svg viewBox="0 0 100 100"><defs><linearGradient id="bgblue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef6ff"/><stop offset="1" stop-color="#dcecff"/></linearGradient><linearGradient id="ycard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset=".35" stop-color="#fde047"/><stop offset=".7" stop-color="#facc15"/><stop offset="1" stop-color="#eab308"/></linearGradient><linearGradient id="rcard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fca5a5"/><stop offset=".35" stop-color="#ef4444"/><stop offset=".7" stop-color="#dc2626"/><stop offset="1" stop-color="#991b1b"/></linearGradient><linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="100" height="100" fill="url(#bgblue)"/><ellipse cx="50" cy="88" rx="34" ry="7" fill="rgba(10,42,94,.20)"/><g transform="rotate(-14 36 50)"><rect x="17" y="13" width="40" height="76" rx="6" fill="rgba(10,42,94,.25)"/><rect x="14" y="9" width="40" height="76" rx="6" fill="url(#ycard)"/><rect x="14" y="9" width="40" height="76" rx="6" fill="url(#shine)"/><rect x="14" y="9" width="40" height="76" rx="6" fill="none" stroke="rgba(161,98,7,.45)"/></g><g transform="rotate(14 64 50)"><rect x="45" y="13" width="40" height="76" rx="6" fill="rgba(10,42,94,.25)"/><rect x="42" y="9" width="40" height="76" rx="6" fill="url(#rcard)"/><rect x="42" y="9" width="40" height="76" rx="6" fill="url(#shine)"/><rect x="42" y="9" width="40" height="76" rx="6" fill="none" stroke="rgba(127,29,29,.5)"/></g></svg></div>
+<div><span class="ntag red">Premyer Liqa</span><h3>Cəzalılar günü: Ampadu, Wissa, Araujo yoxdur</h3>
+<p>26 dekabr oyunlarında bir neçə əsas oyunçu cəzalıdır: Lidsdə Ampadu, Nyukaslda Wissa, Liverpulda Araujo, Brentfordda qapıçı Kelleher, Fulhemdə Robinson və Charles.</p></div></div>
 
-<details class="card" data-cat="england"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/gb-eng.png" alt="">İngiltərə Premyer Liqası</span><span class="time">19:00</span></div>
-<div class="teams">İpsviç Taun – Brentford</div>
-<div class="pick"><span>Seçim: <b>Brentford qalib gəlir</b></span><span class="odds">1.65</span></div>
-<div class="open">Analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Analiz:</b> İpsviç 19-cudur, 10 oyundur qələbə qazana bilmir, məşqçisi qovulub və 35 oyundur qapısını toxunulmaz saxlaya bilmir. Brentford 6-cıdır və demək olar hər oyunda qol vurur.</p>
-<p><b>Heyət:</b> Brentfordda əsas qapıçı Kelleher cəzalıdır. İpsviçdə Palacios və Furlong yoxdur.</p>
-<p><b>Niyə bu seçim:</b> Səviyyə və forma fərqi böyükdür.</p>
-<p><b>Risk:</b> Məşqçi dəyişikliyindən sonra İpsviç ilk oyunda canlana bilər.</p>
-<p><b>Hesab təxmini:</b> 1-2</p>
-</div></details>
+<div class="news-item"><div class="nicon ni-blue"><span class="flameball"><span class="fl">🔥</span><span class="bl">⚽</span></span></div>
+<div><span class="ntag">İngiltərə</span><h3>İpsviç məşqçisini qovdu</h3>
+<p>İpsviç 10 oyundur qələbə qazana bilmir, Braytona 0-4-dən sonra Gary O'Neil qovuldu. Komanda Brentforda qarşı müvəqqəti məşqçi ilə çıxacaq.</p></div></div>
 
-<details class="card" data-cat="england"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/gb-eng.png" alt="">İngiltərə Premyer Liqası</span><span class="time">21:30</span></div>
-<div class="teams">Hall Siti – Liverpul</div>
-<div class="pick"><span>Seçim: <b>Liverpul qalib gəlir</b></span><span class="odds">1.49</span></div>
-<div class="open">Analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Analiz:</b> Hall 9-cudur və evdə hələ məğlub olmayıb. Liverpul 4-cüdür, Tottenhemi 2-1 udub.</p>
-<p><b>Heyət:</b> Hallda əsas bombardir McBurnie və kapitan Coyle yoxdur. Liverpulda Araujo cəzalıdır, Van Dijkun oynaması şübhəlidir.</p>
-<p><b>Niyə bu seçim:</b> Hallın qol vuran əsas adamı olmadan Liverpula qarşı çətin olacaq.</p>
-<p><b>Risk:</b> Hall evdə heç kimə uduzmayıb, heç-heçə ehtimalı yüksəkdir.</p>
-<p><b>Hesab təxmini:</b> 1-2</p>
-</div></details>
-
-<details class="card" data-cat="england"><summary>
-<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/gb-eng.png" alt="">İngiltərə Premyer Liqası</span><span class="time">00:00</span></div>
-<div class="teams">Nyukasl Yunayted – Mançester Siti</div>
-<div class="pick"><span>Seçim: <b>2.5 qol üst</b></span><span class="odds">1.45</span></div>
-<div class="open">Analizi açmaq üçün bas ▾</div></summary>
-<div class="body">
-<p><b>Analiz:</b> Siti 2-cidir, Nyukasl son 5 oyunun 4-nü udub və liqanın ən formalı komandasıdır. Siti səfərdə 4 oyundur qələbə qazana bilmir.</p>
-<p><b>Heyət:</b> Nyukaslda Wissa cəzalıdır, kapitan Burnun oynaması şübhəlidir. Sitidə tək itki Kovacicdir.</p>
-<p><b>Niyə bu seçim:</b> Nyukasl əks-hücumda çox təhlükəlidir, Siti də hər oyunda qol vurur, amma müdafiədə çox buraxır.</p>
-<p><b>Risk:</b> Wissanın yoxluğu Nyukaslın hücumunu zəiflədə bilər.</p>
-<p><b>Hesab təxmini:</b> 2-2</p>
-</div></details>
-
+<h2 class="mt">📊 Nəticələr</h2>
+<div class="info">
+<p><b>23 Dekabr 2026:</b> 20 proqnozdan <b>12-si tutdu ✅</b>, 8-i tutmadı ❌</p>
+<p style="margin-top:10px">24 və 25 dekabrın nəticələri oyunlar bitəndən sonra əlavə olunacaq.</p>
+<p style="margin-top:10px">Şəffaflıq üçün uduzan proqnozlar da silinmir, hamısı aşağıda arxivdədir.</p>
 </div>
-<div class="empty" id="empty">Bu bölmədə bu gün oyun yoxdur.<br>Yeni oyunlar hər gün 23:00-da əlavə olunur.</div>
-
-<h2 class="mt">🎟️ Günün kuponu</h2>
-<div class="coupon">
-<h3>3 oyunluq kupon</h3>
-<ul>
-<li>İpsviç Taun – Brentford: <b>Brentford qalib gəlir</b> (1.65)</li>
-<li>Fulhem – Brayton: <b>Brayton qalib gəlir</b> (1.86)</li>
-<li>Hall Siti – Liverpul: <b>Liverpul qalib gəlir</b> (1.49)</li>
-</ul>
-<div class="total">Ümumi əmsal: <b>4.57</b></div>
-</div>
+<h2 class="mt">🗂️ Keçmiş proqnozlar</h2>
+<div class="info"><p>Keçmiş günlərin proqnozları və nəticələri burada olacaq. Uduzan proqnozlar da silinmir.</p>
+<div id="archive"><details style="margin-top:12px">
+<summary style="cursor:pointer;font-weight:bold;color:#1456a0">📅 23 Dekabr 2026 • 12/20 tutdu ✅</summary>
+<div style="margin-top:10px;line-height:2">
+✅ Al-Ahli 1-3 Al-Nassr • Hər iki qol<br>✅ Olympiacos 1-1 AEK • 2.5 qol alt<br>✅ Galatasaray 7-0 Muş Spor • Galatasaray -2.5<br>✅ PAOK 4-0 Larissa • PAOK qalib<br>✅ Zamalek 1-0 El Geish • Zamalek qalib<br>❌ Sivasspor 0-2 Samsunspor • Hər iki qol<br>✅ Alanyaspor 3-2 1461 Trabzon • Alanyaspor qalib<br>✅ Fatih Karagümrük 2-4 Çaykur Rizespor • 2.5 qol üst<br>✅ Aris 2-0 Niki Volou • Aris qalib<br>❌ OFI Crete 0-3 Asteras Tripolis • 2.5 qol alt<br>✅ Al Masry 5-2 El Gouna • Al Masry qalib<br>❌ Smouha 0-0 Pyramids • Pyramids qalib<br>❌ RS Berkane 1-1 Widad Temara • Berkane qalib<br>✅ FAR Rabat 2-0 Amal Tiznit • FAR Rabat -1.5<br>✅ Ajman 2-2 Al Wasl • 2.5 qol üst<br>❌ Arbroath 0-1 Inverness • Hər iki qol<br>❌ Ayr United 1-0 Greenock Morton • 2.5 qol üst<br>✅ Portimonense 1-0 Lourosa • Portimonense qalib<br>❌ Partizani 3-2 AF Elbasani • 2.5 qol alt<br>❌ Mingəçevir 0-0 MOİK Bakı • Mingəçevir qalib
+</div></details></div></div>
 
 <h2 class="mt">ℹ️ BOLQOL nədir?</h2>
 <div class="info">
-<p>BOLQOL hər gün günün oyunlarını seçib hər birinə səbəbi ilə birlikdə analiz verir. Məqsəd kor-koranə seçim yox, oyunu başa düşüb qərar verməkdir.</p>
-<p style="margin-top:10px">Yeni proqnozlar hər gün saat <b>23:00</b>-da yayımlanır.</p>
+<p>BOLQOL hər gün oyunları seçib hər birinə oyunun mənzərəsi, forma, qarşılıqlı oyunlar, zədəlilər, statistika, açar amil, risk və əminlik faizi ilə ətraflı analiz verir.</p>
+<p style="margin-top:10px">Yeni proqnozlar hər axşam saat <b>23:00</b>-da yayımlanır.</p>
 </div>
 </main>
+<div class="adside"><div class="adbox">📢 REKLAM YERİ<br><small>200x600</small></div></div>
 </div>
-
-<footer>
-<b>⚽ BOLQOL</b><br>
-Proqnozlar analizdir, qazanc zəmanəti deyil.<br>
-Məsuliyyətli oynayın • 18+
-</footer>
+<footer><b>⚽ BOLQOL</b><br><div id="counter">👁️ Baxış sayı yüklənir...</div>
+<a href="terms.html">📜 Şərtlər və qaydalar</a><br>Proqnozlar analizdir, qazanc zəmanəti deyil.<br>Məsuliyyətli oynayın • 18+</footer>
+<div id="stickyAd">📢 REKLAM YERİ 320x50<button onclick="document.getElementById('stickyAd').remove()">✕</button></div>
 
 <script>
-function filterGames(cat,btn){
-document.querySelectorAll('.side button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-let visible=0;
-document.querySelectorAll('#games .card').forEach(card=>{
-const show=(cat==='all'||card.dataset.cat===cat);
-card.style.display=show?'':'none';
-if(show)visible++;
+const countries=[["all","⭐ Hamısı",""],["azerbaijan","Azərbaycan","az"],["turkiye","Türkiyə","tr"],["england","İngiltərə","gb-eng"],["scotland","Şotlandiya","gb-sct"],["nireland","Şimali İrlandiya","gb-nir"],["spain","İspaniya","es"],["italy","İtaliya","it"],["germany","Almaniya","de"],["france","Fransa","fr"],["netherlands","Hollandiya","nl"],["portugal","Portuqaliya","pt"],["belgium","Belçika","be"],["austria","Avstriya","at"],["switzerland","İsveçrə","ch"],["denmark","Danimarka","dk"],["norway","Norveç","no"],["sweden","İsveç","se"],["poland","Polşa","pl"],["czechia","Çexiya","cz"],["croatia","Xorvatiya","hr"],["serbia","Serbiya","rs"],["ukraine","Ukrayna","ua"],["greece","Yunanıstan","gr"],["albania","Albaniya","al"],["romania","Rumıniya","ro"],["hungary","Macarıstan","hu"],["russia","Rusiya","ru"],["georgia","Gürcüstan","ge"],["kazakhstan","Qazaxıstan","kz"],["saudi","Səudiyyə Ərəbistanı","sa"],["uae","BƏƏ","ae"],["egypt","Misir","eg"],["morocco","Mərakeş","ma"],["algeria","Əlcəzair","dz"],["tunisia","Tunis","tn"],["iran","İran","ir"],["iraq","İraq","iq"],["israel","İsrail","il"],["jordan","İordaniya","jo"],["bahrain","Bəhreyn","bh"],["ghana","Qana","gh"],["usa","ABŞ","us"],["mexico","Meksika","mx"],["brazil","Braziliya","br"],["argentina","Argentina","ar"],["japan","Yaponiya","jp"],["korea","Cənubi Koreya","kr"],["australia","Avstraliya","au"]];
+document.getElementById('countries').innerHTML=countries.map((c,i)=>'<button class="'+(i==0?'active':'')+'" onclick="filterGames(\''+c[0]+'\',this)">'+(c[2]?'<img class="flag" src="https://flagcdn.com/w40/'+c[2]+'.png" alt="">':'')+c[1]+'</button>').join('');
+/* [ölkə,bayraq,liqa,vaxt,saat,ev,qonaq,1,X,2,alt,üst] */
+const R=[
+["england","gb-eng","İngiltərə Premyer Liqası","16:30",16,"Aston Villa","Lids Yunayted",2.16,3.31,3.06,1.79,1.75],
+["england","gb-eng","İngiltərə Premyer Liqası","19:00",19,"Tottenhem","Bornmut",2.24,3.36,2.88,1.91,1.65],
+["england","gb-eng","İngiltərə Premyer Liqası","19:00",19,"Fulhem","Brayton",3.77,3.48,1.86,1.84,1.70],
+["england","gb-eng","İngiltərə Premyer Liqası","19:00",19,"Everton","Sanderlend",1.85,3.28,4.09,1.57,2.01],
+["england","gb-eng","İngiltərə Premyer Liqası","19:00",19,"İpsviç Taun","Brentford",4.33,3.94,1.65,2.18,1.49],
+["england","gb-eng","İngiltərə Premyer Liqası","21:30",21,"Hall Siti","Liverpul",5.31,4.34,1.49,2.19,1.49],
+["england","gb-eng","İngiltərə Premyer Liqası","00:00",0,"Nyukasl Yunayted","Mançester Siti",3.55,3.74,1.84,2.26,1.45],
+["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Stok Siti","Rekshem",2.17,2.95,3.30,1.40,2.35],
+["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Kuinz Park Reyncer","Bristol Siti",1.60,3.82,4.63,1.99,1.56],
+["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Vest Hem","Norviç Siti",1.68,3.81,4.10,2.13,1.49],
+["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Vulverhempton","Suonsi Siti",1.50,4.11,5.27,2.02,1.55],
+["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Portsmut","Votford",1.90,3.26,3.74,1.61,1.92],
+["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Blekbör Rovers","Birmingem Siti",3.29,3.32,2.01,1.85,1.67],
+["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Preston Nort End","Derbi Kaunti",2.36,3.18,2.74,1.71,1.79],
+["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Çarlton Atletik","Sauthempton",3.50,3.51,1.89,1.97,1.58],
+["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Kardiff Siti","Milluoll",2.03,3.64,2.98,2.52,1.34],
+["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Linkoln Siti","Vest Bromviç Albion",3.71,3.20,1.92,1.55,2.02],
+["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Donkeyster Rovers","Viqan Atletik",2.08,3.29,3.05,1.86,1.66],
+["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Milton Keynes Dons","Leyton Orient",1.80,3.48,3.72,1.94,1.60],
+["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Barton Albion","Şeffild Uensdey",3.22,3.34,1.99,1.96,1.58],
+["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Stiveneyc","Redinq",3.18,3.31,2.01,1.79,1.71],
+["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Haddersfild Taun","Blekpul",1.31,4.93,6.73,2.34,1.40],
+["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Bredford Siti","FK Stokport Kaunti",3.06,3.25,2.10,1.79,1.72],
+["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Oksford Yunayted","Plimut Arqayl",1.86,3.45,3.51,2.01,1.55],
+["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Mansfild Taun","Barnsli",1.94,3.55,3.15,2.24,1.44],
+["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Luton Taun","Bromli",1.20,5.98,9.05,2.67,1.31],
+["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Piterboro Yunayted","Vikombe Vonderers",2.51,3.49,2.34,2.19,1.46],
+["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Notts Kaunti","Kembric Yunayted",1.84,3.30,3.77,1.57,1.98],
+["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Lester Siti","AFK Vimbledon",1.25,5.46,7.93,2.52,1.34],
+["england","gb-eng","İngiltərə Liqa İki","19:00",19,"FK Çesterfild","Northemton Taun",1.52,3.90,5.01,1.91,1.61],
+["england","gb-eng","İngiltərə Liqa İki","19:00",19,"Çeltenham Taun","Port Veyl",3.74,3.40,1.81,1.82,1.68],
+["england","gb-eng","İngiltərə Liqa İki","19:00",19,"Krouley Taun","Qillinqam",2.83,3.24,2.22,1.80,1.70],
+["england","gb-eng","İngiltərə Liqa İki","19:00",19,"Ekseter Siti","Nyuport Kaunti",2.36,3.02,2.79,1.53,2.05],
+["england","gb-eng","İngiltərə Liqa İki","19:00",19,"Flitvud Taun","Kru Aleksandra",1.84,3.44,3.61,1.85,1.67],
+["england","gb-eng","İngiltərə Liqa İki","19:00",19,"FK Barnet","Kolçester Yunated",1.45,4.19,5.46,2.03,1.54],
+["england","gb-eng","İngiltərə Liqa İki","19:00",19,"Oldhem Atletik","FK York Siti",2.63,3.36,2.30,2.03,1.54],
+["england","gb-eng","İngiltərə Liqa İki","19:00",19,"Roterem Yunayted","Roçdeyl",1.85,3.46,3.52,1.91,1.62],
+["england","gb-eng","İngiltərə Liqa İki","19:00",19,"Bristol Rovers","Volsol",2.39,3.35,2.52,1.92,1.61],
+["england","gb-eng","İngiltərə Milli Liqa Şimal","19:00",19,"FC Çester","AFK Telford Yunayted",1.77,3.41,3.50,1.87,1.56],
+["england","gb-eng","İngiltərə Milli Liqa Şimal","19:00",19,"Kinqs Linn","Speldinq Yunayed",2.14,3.23,2.71,1.81,1.61],
+["england","gb-eng","İngiltərə Milli Liqa Şimal","19:00",19,"Hereford FC","Mertir Taun",1.49,4.10,4.38,2.36,1.33],
+["england","gb-eng","İngiltərə Milli Liqa Şimal","19:00",19,"Uorksop Taun","Hednesford Taun",2.42,3.16,2.41,1.82,1.60],
+["england","gb-eng","İngiltərə Milli Liqa Şimal","19:00",19,"Harborough Town FC","Bedford Taun",1.91,3.44,3.05,1.97,1.50],
+["england","gb-eng","İngiltərə Milli Liqa Şimal","19:00",19,"FC Çorli","FC Morekeimb",2.31,3.32,2.43,1.92,1.53],
+["england","gb-eng","İngiltərə Milli Liqa Şimal","19:00",19,"FK Radklif","Spennimur Taun",1.93,3.43,2.99,2.14,1.42],
+["england","gb-eng","İngiltərə Milli Liqa Şimal","19:00",19,"Darlinqton","Skarborou Atletik",2.10,3.37,2.71,1.99,1.49],
+["england","gb-eng","İngiltərə Milli Liqa Şimal","19:00",19,"FC Marin","Sautport",1.62,3.63,4.00,2.01,1.47],
+["england","gb-eng","İngiltərə Milli Liqa Şimal","19:00",19,"Macclesfield FC","Bakston",1.93,3.51,2.91,2.02,1.47],
+["england","gb-eng","İngiltərə Milli Liqa Cənub","19:00",19,"Truro Siti","Torkuay Yunayted",1.66,3.48,3.93,1.90,1.55],
+["england","gb-eng","İngiltərə Milli Liqa Cənub","19:00",19,"Walton and Hersham","FC Hempton end Riçmond",2.18,3.30,2.62,2.06,1.45],
+["england","gb-eng","İngiltərə Milli Liqa Cənub","19:00",19,"Çelmsford Siti","FK Breyntri Taun",1.43,4.11,4.98,2.17,1.40],
+["england","gb-eng","İngiltərə Milli Liqa Cənub","19:00",19,"Salisbyuri","Ueston Super Meyr",1.65,3.57,3.87,1.84,1.58],
+["england","gb-eng","İngiltərə Milli Liqa Cənub","19:00",19,"FK Farnboroq","Farnham Town",3.31,3.67,1.75,2.45,1.31],
+["england","gb-eng","İngiltərə Milli Liqa Cənub","19:00",19,"Slou Taun","FK Meydenhed Yunayted",2.70,3.38,2.10,2.21,1.39],
+["england","gb-eng","İngiltərə Milli Liqa Cənub","19:00",19,"Dorking Uonderers","Horşam",1.64,3.82,3.68,2.41,1.32],
+["england","gb-eng","İngiltərə Milli Liqa Cənub","19:00",19,"Tonbric Eyncels","AFC Totton",1.70,3.51,3.68,2.08,1.44],
+["england","gb-eng","İngiltərə Cənub Liqası, Premyer Divizion","17:00",17,"Bishop's Stortford","Leighton Town",2.30,3.40,2.41,1.97,1.50],
+["england","gb-eng","İngiltərə Cənub Liqası, Premyer Divizion","17:00",17,"FC Nidhem Market","Leiston",1.70,3.68,3.49,2.17,1.40],
+["england","gb-eng","İngiltərə Həvəskar","17:00",17,"Stokton Taun","Workington AFC",1.71,3.69,3.43,2.11,1.44],
+["scotland","gb-sct","Şotlandiya Premyerşip","19:00",19,"Seltik","Moteruell",1.16,6.91,10.50,3.12,1.22],
+["scotland","gb-sct","Şotlandiya Premyerşip","19:00",19,"Sent-Conston","Aberdin",2.31,3.37,2.67,1.95,1.59],
+["scotland","gb-sct","Şotlandiya Premyerşip","19:00",19,"FC Dandi","Sent-Mirren",2.49,3.31,2.51,1.85,1.67],
+["scotland","gb-sct","Şotlandiya Premyerşip","19:00",19,"FK Falkirk","Dandi Yunayted",2.51,3.47,2.41,2.23,1.44],
+["scotland","gb-sct","Şotlandiya Çempionşip","19:00",19,"FK Danfermlayn Atletik","Rait Rovers",1.59,3.51,4.73,1.59,1.91],
+["scotland","gb-sct","Şotlandiya Çempionşip","19:00",19,"FK Patrik Tistl","Kvins Park FC",1.20,5.51,9.17,2.22,1.43],
+["scotland","gb-sct","Şotlandiya Çempionşip","19:00",19,"Livinqston","Stenhausmuir",1.27,4.78,8.06,1.94,1.56],
+["scotland","gb-sct","Şotlandiya 1-ci Liqa","19:00",19,"İst Kilbrayd","Kvin of the Sol FC",1.25,5.52,7.17,3.13,1.21],
+["scotland","gb-sct","Şotlandiya 1-ci Liqa","19:00",19,"Cove Reyncer","Piterhed",1.94,3.48,3.11,1.79,1.67],
+["scotland","gb-sct","Şotlandiya 1-ci Liqa","19:00",19,"FK Hamilton Akademikal","FK Eyrdrieonians",1.84,3.32,3.58,1.72,1.76],
+["scotland","gb-sct","Şotlandiya 2-ci Liqa","19:00",19,"Dumbarton FC","Klide FC",3.58,3.80,1.72,2.32,1.39],
+["scotland","gb-sct","Şotlandiya 2-ci Liqa","19:00",19,"FC Kelti Harts","FK Stirlinq Albion",1.94,3.49,3.10,2.17,1.44],
+["scotland","gb-sct","Şotlandiya 2-ci Liqa","19:00",19,"Spartans FC","Edinburq Siti FC",1.80,3.58,3.47,2.09,1.48],
+["nireland","gb-nir","Şimali İrlandiya Premyerşip","19:00",19,"Larne","FK Karrik Reyncer",1.45,4.18,5.22,2.00,1.54],
+["nireland","gb-nir","Şimali İrlandiya Premyerşip","19:00",19,"FK Kruseyders","FK Kliftonvil",4.11,3.81,1.62,2.19,1.44],
+["nireland","gb-nir","Şimali İrlandiya Premyerşip","19:00",19,"Bangor FC","Limavady United FC",1.79,3.41,3.67,1.78,1.68],
+["nireland","gb-nir","Şimali İrlandiya Premyerşip","19:00",19,"FC Qlentoran","FK Linfild",3.82,3.44,1.75,1.74,1.73],
+["nireland","gb-nir","Şimali İrlandiya Premyerşip","19:00",19,"FK Dunqannon Svifts","FC Portadaun",1.44,4.24,5.27,2.13,1.46],
+["nireland","gb-nir","Şimali İrlandiya Premyerşip","19:00",19,"Kolreyn","FK Ballimena Yunayted",1.30,4.78,6.95,2.15,1.45],
+["belgium","be","Belçika Pro Liqa","19:00",19,"Kortreyk","Serkl Brügge",2.39,3.42,2.55,1.98,1.57],
+["belgium","be","Belçika Pro Liqa","23:45",23,"Raal La Louviere","Beveren",2.63,3.29,2.39,1.82,1.68],
+["belgium","be","Belçika Pro Liqa","23:45",23,"Standard","Yunion Sent-Jilluaz",5.43,4.21,1.47,2.07,1.52]
+];
+const DETAIL={
+"Aston Villa":"Villa səfərdə Çelsini 2-0 udub və 12 oyundur məğlub olmur. Lidsdə kapitan Ampadu cəzalıdır, Stach və Gudmundsson şübhəlidir. Ev üstünlüyü və Lidsin orta xəttdəki itkiləri Villanın xeyrinədir.",
+"Tottenhem":"Hər iki komanda böhrandadır, Tottenhem 4, Bornmut 6 oyundur qələbə qazana bilmir. İki komandanın da qələbəyə ehtiyacı var, oyun açıq keçməlidir.",
+"Fulhem":"Brayton İpsviçi 4-0 udub, Fulhem oktyabrdan bəri liqada qələbə qazana bilmir. Fulhemdə Robinson və Charles cəzalıdır.",
+"Everton":"Sanderlenddə əsas hücumçu Brobbey və Xhaka yoxdur, Evertonun da hücumu zəifdir. Günün ən az qollu oyunu olmağa namizəddir.",
+"İpsviç Taun":"İpsviç 10 oyundur qələbə qazana bilmir, məşqçisi qovulub və 35 oyundur qapısını toxunulmaz saxlaya bilmir. Brentford demək olar hər oyunda qol vurur.",
+"Hall Siti":"Hall evdə məğlub olmayıb, amma bombardiri McBurnie yoxdur. Liverpulda Araujo cəzalıdır, Van Dijk şübhəlidir.",
+"Nyukasl Yunayted":"Nyukasl son 5 oyunun 4-nü udub, Siti səfərdə 4 oyundur qələbə qazana bilmir. Wissa cəzalıdır, oyun açıq və qollu keçməlidir."
+};
+function makePick(g){
+const home=g[5],away=g[6],o1=g[7],ox=g[8],o2=g[9],under=g[10],over=g[11];
+const fav=o1<=o2?home:away, favOdds=Math.min(o1,o2), dog=fav===home?away:home;
+let pick,alt,conf,score;
+if(DETAIL[home]&&home==="Tottenhem"){pick="2.5 qol üst";alt="Hər iki komanda qol vurar";conf=70;score="2-2";}
+else if(DETAIL[home]&&home==="Everton"){pick="2.5 qol alt";alt="Everton qalib gəlir";conf=71;score="1-0";}
+else if(DETAIL[home]&&home==="Nyukasl Yunayted"){pick="2.5 qol üst";alt="Hər iki komanda qol vurar";conf=74;score="2-2";}
+else if(favOdds<=1.85){pick=fav+" qalib gəlir";alt=over<=1.60?"2.5 qol üst":(fav===home?home+" uduzmaz":away+" uduzmaz");conf=Math.round(Math.min(88,Math.max(66,100/favOdds-4)));score=fav===home?(over<=1.45?"3-1":"2-1"):(over<=1.45?"1-3":"1-2");}
+else if(over<=1.55){pick="2.5 qol üst";alt="Hər iki komanda qol vurar";conf=70;score="2-2";}
+else if(under<=1.65){pick="2.5 qol alt";alt="Heç-heçə";conf=69;score="1-1";}
+else{pick=fav+" uduzmaz";alt=over<under?"2.5 qol üst":"2.5 qol alt";conf=66;score=fav===home?"1-1":"1-1";}
+return{pick,alt,conf,score,fav,favOdds,dog};
+}
+const note='<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>';
+document.getElementById('games').innerHTML=R.map((g,i)=>{
+const p=makePick(g);
+const goalText=g[11]<g[10]?"Qol gözləntisi yüksəkdir, oyun açıq keçsə hər iki qapıya qol yaxınlaşacaq.":"Qol gözləntisi aşağıdır, bir qol oyunun taleyini həll edə bilər.";
+const scene=DETAIL[g[5]]||(p.favOdds<=1.85?p.fav+" bu oyunda favoritdir və oyunu nəzarətdə saxlamağa çalışacaq. "+p.dog+" müdafiədə sıx oturub əks-hücum və standart vəziyyətlərdən qol axtaracaq.":"Güclər bir-birinə yaxındır, heç kim oyunun əvvəlində riskə getmək istəmir. "+g[5]+" ev üstünlüyündən istifadə etməyə, "+g[6]+" isə əks-hücumda boşluq tapmağa çalışacaq.");
+const ad=(i%10===9)?'<div class="adbox">📢 REKLAM YERİ<br><small>300x250</small></div>':'';
+return '<details class="card'+(i<7?' main-game':'')+'" data-cat="'+g[0]+'" data-time="'+g[4]+'" data-conf="'+p.conf+'"><summary>'
++'<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/'+g[1]+'.png" alt="">'+g[2]+'</span><span class="time">26.12 • '+g[3]+'</span></div>'
++'<div class="teams"><span class="num">'+(i+1)+'</span>'+g[5]+' – '+g[6]+'</div>'
++'<div class="pick">Seçim: <b>'+p.pick+'</b></div><div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>'
++'<div class="body"><p><b>Oyunun mənzərəsi:</b> '+scene+'</p>'
++'<p><b>Forma və statistika:</b> Əmsallar '+g[5]+' üçün '+g[7].toFixed(2)+', heç-heçə üçün '+g[8].toFixed(2)+', '+g[6]+' üçün '+g[9].toFixed(2)+' göstərir. '+goalText+'</p>'
++'<p><b>Zədəlilər:</b> Bu oyun üçün rəsmi zədə siyahısı yayımlanmayıb, heyətlər oyundan əvvəl dəqiqləşəcək.</p>'
++'<p><b>Açar amil:</b> İlk qol. Hesabı açan tərəf oyunun planını dəyişəcək, geridə qalan komanda riskə getməyə məcbur olacaq.</p>'
++'<p><b>Risk:</b> Boxing Day oyunlarında rotasiya və erkən qol ssenarini dəyişə bilər, hesab gec açılsa bərabərlik riski artır.</p>'
++'<p class="alt"><b>Alternativ:</b> '+p.alt+' &nbsp;•&nbsp; <b>Hesab təxmini:</b> '+p.score+'</p>'+note+'</div></details>'+ad;
+}).join('');
+let currentCat='all',currentTime='all',onlyRisk=false,onlyFav=false,favs=[];
+try{favs=JSON.parse(localStorage.getItem('bolqolFavs')||'[]');}catch(e){favs=[];}
+if(localStorage.getItem('bolqolDark')==='1')document.body.classList.add('dark');
+if(window.innerWidth<=760){document.querySelectorAll('.side').forEach(d=>d.removeAttribute('open'));}
+const cards=[...document.querySelectorAll('#games .card')];
+cards.forEach((card,i)=>{
+card.dataset.idx=i;
+const conf=parseInt(card.dataset.conf||'65');
+const risk=conf>=75?'<span class="risk-low">Aşağı risk</span>':conf>=65?'<span class="risk-mid">Orta risk</span>':'<span class="risk-high">Yüksək risk</span>';
+const div=document.createElement('div');div.className='conf';
+div.innerHTML='Əminlik: '+conf+'% &nbsp;•&nbsp; '+risk+'<div class="confbar"><div style="width:'+conf+'%"></div></div>';
+card.querySelector('.pick').after(div);
+const btn=document.createElement('button');
+btn.className='favbtn'+(favs.includes(i)?' on':'');btn.textContent=favs.includes(i)?'❤️':'🤍';
+btn.onclick=function(e){e.preventDefault();e.stopPropagation();
+if(favs.includes(i)){favs=favs.filter(x=>x!==i);btn.textContent='🤍';btn.classList.remove('on');}
+else{favs.push(i);btn.textContent='❤️';btn.classList.add('on');}
+try{localStorage.setItem('bolqolFavs',JSON.stringify(favs));}catch(err){}applyFilters();};
+card.querySelector('summary').appendChild(btn);
+});
+const top3=[...cards].sort((a,b)=>b.dataset.conf-a.dataset.conf).slice(0,3);
+document.getElementById('top3').innerHTML=top3.map((c,i)=>{
+const teams=c.querySelector('.teams').textContent.replace(/^\d+/,'').trim();
+const pick=c.querySelector('.pick b').textContent;
+return '<div class="item" onclick="goCard('+c.dataset.idx+')"><span>'+(i+1)+'. '+teams+'<br>'+pick+'</span><b>'+c.dataset.conf+'%</b></div>';
+}).join('');
+function goCard(i){const card=cards[i];card.style.display='';card.open=true;card.scrollIntoView({behavior:'smooth',block:'center'});}
+function toggleDark(){document.body.classList.toggle('dark');try{localStorage.setItem('bolqolDark',document.body.classList.contains('dark')?'1':'0');}catch(e){}}
+function filterGames(cat,btn){currentCat=cat;document.querySelectorAll('.side button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');applyFilters();document.querySelector('main').scrollIntoView({behavior:'smooth'});}
+function setTime(t,btn){currentTime=t;document.querySelectorAll('.timebtns button').forEach(b=>{if(b.id!=='riskBtn'&&b.id!=='favBtn')b.classList.remove('active');});btn.classList.add('active');applyFilters();}
+function toggleRisk(btn){onlyRisk=!onlyRisk;btn.classList.toggle('active',onlyRisk);applyFilters();}
+function toggleFav(btn){onlyFav=!onlyFav;btn.classList.toggle('active',onlyFav);applyFilters();}
+function applyFilters(){
+const q=document.getElementById('search').value.toLowerCase().trim();let visible=0;
+cards.forEach(card=>{
+const hour=parseInt(card.dataset.time||'0');let timeOk=true;
+if(currentTime==='day')timeOk=hour<18&&hour>0;
+if(currentTime==='evening')timeOk=hour>=18;
+if(currentTime==='night')timeOk=hour>=22||hour===0;
+const show=(currentCat==='all'||card.dataset.cat===currentCat)&&timeOk&&(!onlyRisk||parseInt(card.dataset.conf)>=75)&&(!onlyFav||favs.includes(parseInt(card.dataset.idx)))&&card.textContent.toLowerCase().includes(q);
+card.style.display=show?'':'none';if(show)visible++;
 });
 document.getElementById('empty').style.display=visible?'none':'block';
 }
+function sortCards(){
+const mode=document.getElementById('sort').value;const box=document.getElementById('games');
+let sorted=[...cards];
+if(mode==='conf')sorted.sort((a,b)=>b.dataset.conf-a.dataset.conf);
+if(mode==='time')sorted.sort((a,b)=>a.dataset.time-b.dataset.time);
+if(mode==='default')sorted.sort((a,b)=>a.dataset.idx-b.dataset.idx);
+sorted.forEach(c=>box.appendChild(c));
+}
+fetch('https://bolqol.goatcounter.com/counter/TOTAL.json').then(r=>r.json())
+.then(d=>{document.getElementById('counter').textContent='👁️ Ümumi baxış: '+d.count;})
+.catch(()=>{document.getElementById('counter').textContent='';});
 </script>
+<script data-goatcounter="https://bolqol.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
