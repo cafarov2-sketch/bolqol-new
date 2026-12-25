@@ -413,11 +413,7 @@ const goalText=g[11]<g[10]?"Qol gözləntisi yüksəkdir, oyun açıq keçsə h�
 const scene=DETAIL[g[5]]||(p.favOdds<=1.85?p.fav+" bu oyunda favoritdir və oyunu nəzarətdə saxlamağa çalışacaq. "+p.dog+" müdafiədə sıx oturub əks-hücum və standart vəziyyətlərdən qol axtaracaq.":"Güclər bir-birinə yaxındır, heç kim oyunun əvvəlində riskə getmək istəmir. "+g[5]+" ev üstünlüyündən istifadə etməyə, "+g[6]+" isə əks-hücumda boşluq tapmağa çalışacaq.");
 const ad=(i%10===9)?'<div class="adbox">📢 REKLAM YERİ<br><small>300x250</small></div>':'';
 const shareText=encodeURIComponent('⚽ '+g[5]+' – '+g[6]+'\nSeçim: '+p.pick+'\nBOLQOL: https://bolqol.az');
-const share='<div class="share"><a class="tg" target="_blank" href="https://t.me/share/url?url=https%3A%2F%2Fbolqol.az&text='+shareText+'">'+tgIcon+'</a><a class="wa" target="_blank" href="https://wa.me/?text='+shareText+'">'+waIcon+'</a><a class="ch" target="_blank" href="https://wa.me/?text=https://
-
-whatsapp.com/channel
-
-/0029VbEaQBA0QeajmBqeIT01">📣 Kanal</a></div>';
+const share='<div class="share"><a class="tg" target="_blank" href="https://t.me/bolqol">'+tgIcon+'</a><a class="wa" target="_blank" href="https://whatsapp.com/channel/0029VbEaQBA0QeajmBqeIT01">'+waIcon+'</a></div>';
 return '<details class="card'+(i<7?' main-game':'')+'" data-cat="'+g[0]+'" data-time="'+g[4]+'" data-conf="'+p.conf+'"><summary>'
 +'<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/'+g[1]+'.png" alt="">'+g[2]+'</span><span class="time">'+gameDate+' • '+g[3]+'</span></div>'
 +'<div class="teams"><span class="num">'+(i+1)+'</span>'+g[5]+' – '+g[6]+'</div>'
