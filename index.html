@@ -71,6 +71,9 @@ aside{width:250px;flex-shrink:0;position:sticky;top:86px}
 .b-nations{background:radial-gradient(circle at 32% 26%,#c4b5fd,#4c1d95 72%)}
 .b-copa{background:radial-gradient(circle at 32% 26%,#fca5a5,#7f1d1d 72%)}
 .b-afcon{background:radial-gradient(circle at 32% 26%,#86efac,#713f12 78%);font-size:8px}
+.b-mail{background:linear-gradient(145deg,#38bdf8,#1673e6 55%,#0a2a5e);border:2px solid #f5d67b;box-shadow:0 6px 16px rgba(22,115,230,.45),inset 0 2px 5px rgba(255,255,255,.7)}
+.b-mail svg{width:20px;height:20px;fill:#fff;filter:drop-shadow(0 2px 3px rgba(10,42,94,.45))}
+.mailicon{width:24px;height:24px;vertical-align:-6px;margin-right:6px}
 main{flex:1;min-width:0;max-width:760px}
 h2{font-size:24px;margin:4px 0 14px;color:#0a2a5e;border-left:5px solid #1673e6;padding-left:10px}
 h2.mt{margin-top:30px}
@@ -192,7 +195,7 @@ function goTop(){try{sessionStorage.setItem('bolqolTop','1');}catch(e){}window.s
 </div></details>
 <details class="side" open><summary>📄 Səhifələr <span class="arrow">▾</span></summary><div class="row">
 <button onclick="showPage('about',this)"><span class="badge b-euro">ℹ️</span>Haqqında</button>
-<button onclick="showPage('contact',this)"><span class="badge b-uecl">📩</span>Əlaqə</button>
+<button onclick="showPage('contact',this)"><span class="badge b-mail"><svg viewBox="0 0 24 24"><path d="M2 5.5C2 4.1 3.1 3 4.5 3h15C20.9 3 22 4.1 22 5.5v13c0 1.4-1.1 2.5-2.5 2.5h-15C3.1 21 2 19.9 2 18.5v-13zm10 6.2L3.7 6.2c-.3-.2-.7.2-.4.5l8.2 6.1c.3.2.7.2 1 0l8.2-6.1c.3-.3-.1-.7-.4-.5L12 11.7z"/></svg></span>Əlaqə</button>
 </div></details>
 </aside>
 <main>
@@ -270,9 +273,9 @@ function goTop(){try{sessionStorage.setItem('bolqolTop','1');}catch(e){}window.s
 
 <div class="page" id="page-contact">
 <button class="backbtn" onclick="showHome()">← Oyunlara qayıt</button>
-<h2>📩 Əlaqə</h2>
+<h2>Əlaqə</h2>
 <div class="info contact">
-<p>✉️ Email: <a href="mailto:cafarov2@gmail.com">cafarov2@gmail.com</a></p>
+<p><svg class="mailicon" viewBox="0 0 24 24"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset=".55" stop-color="#1673e6"/><stop offset="1" stop-color="#0a2a5e"/></linearGradient></defs><path fill="url(#mg)" d="M2 5.5C2 4.1 3.1 3 4.5 3h15C20.9 3 22 4.1 22 5.5v13c0 1.4-1.1 2.5-2.5 2.5h-15C3.1 21 2 19.9 2 18.5v-13zm10 6.2L3.7 6.2c-.3-.2-.7.2-.4.5l8.2 6.1c.3.2.7.2 1 0l8.2-6.1c.3-.3-.1-.7-.4-.5L12 11.7z"/></svg>Email: <a href="mailto:cafarov2@gmail.com">cafarov2@gmail.com</a></p>
 <p style="margin-top:10px">Telegram: <a href="https://t.me/bolqol" target="_blank">t.me/bolqol</a></p>
 <p style="margin-top:10px">Reklam və əməkdaşlıq üçün emailə yazın.</p>
 </div>
@@ -281,7 +284,7 @@ function goTop(){try{sessionStorage.setItem('bolqolTop','1');}catch(e){}window.s
 <div class="adside"><div class="adbox">📢 REKLAM YERİ<br><small>200x600</small></div></div>
 </div>
 <footer><b>⚽ BOLQOL</b><br><div id="counter">👁️ Baxış sayı yüklənir...</div>
-<a href="terms.html">📜 Şərtlər və qaydalar</a> • <a href="https://t.me/bolqol" target="_blank">Telegram</a> • <a href="mailto:cafarov2@gmail.com">✉️ Email</a><br>Proqnozlar analizdir, qazanc zəmanəti deyil.<br>Məsuliyyətli oynayın • 18+</footer>
+<a href="terms.html">📜 Şərtlər və qaydalar</a> • <a href="https://t.me/bolqol" target="_blank">Telegram</a> • <a href="mailto:cafarov2@gmail.com">Email</a><br>Proqnozlar analizdir, qazanc zəmanəti deyil.<br>Məsuliyyətli oynayın • 18+</footer>
 <a class="tgbtn" href="https://t.me/bolqol" target="_blank" title="Telegram" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.9 4.4c.2-1-.6-1.8-1.6-1.4L2.7 9.6c-.9.4-.9 1.7.1 2l4.4 1.4 1.7 5.3c.3.8 1.3 1 1.9.4l2.4-2.3 4.5 3.3c.8.6 2 .2 2.2-.8l2-14.5zM8.4 12.3l9.5-6c.2-.1.4.2.2.3l-8 7.3-.3 3-1.4-4.6z"/></svg></a>
 <div id="stickyAd">📢 REKLAM YERİ 320x50<button onclick="document.getElementById('stickyAd').remove()">✕</button></div>
 
