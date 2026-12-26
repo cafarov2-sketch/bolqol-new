@@ -122,7 +122,18 @@ body.dark .side button{color:#e2e8f0}body.dark .side summary{background:#0f2a3d;
 <div class="news-item"><span class="ntag">Premyer Liqa</span><h3>Boxing Day oyunları saytdadır</h3><p>Günü Aston Villa - Lids oyunu açır, axşam Hall evdə Liverpulu qəbul edir, gecə Nyukasl - Mançester Siti oyunu olacaq.</p></div>
 <div class="news-item"><span class="ntag">Premyer Liqa</span><h3>Cəzalılar: Ampadu, Wissa, Araujo yoxdur</h3><p>Lidsdə Ampadu, Nyukaslda Wissa, Liverpulda Araujo cəzalıdır.</p></div>
 <h2 class="mt">📊 Nəticələr</h2>
-<div class="info"><p><b>23 Dekabr 2026:</b> 20 proqnozdan <b>12-si tutdu ✅</b>, 8-i tutmadı ❌</p><p style="margin-top:10px">Şəffaflıq üçün uduzan proqnozlar da silinmir.</p></div>
+<div class="info">
+<p><b>23 Dekabr 2026:</b> 20 proqnozdan <b>12-si tutdu ✅</b>, 8-i tutmadı ❌</p>
+<p style="margin-top:10px">24 və 25 dekabrın nəticələri oyunlar bitəndən sonra əlavə olunacaq.</p>
+<p style="margin-top:10px">Şəffaflıq üçün uduzan proqnozlar da silinmir, hamısı aşağıda arxivdədir.</p>
+</div>
+<h2 class="mt">🗂️ Keçmiş proqnozlar</h2>
+<div class="info"><p>Keçmiş günlərin proqnozları və nəticələri burada olacaq. Uduzan proqnozlar da silinmir.</p>
+<div id="archive"><details style="margin-top:12px">
+<summary style="cursor:pointer;font-weight:bold;color:#1456a0">📅 23 Dekabr 2026 • 12/20 tutdu ✅</summary>
+<div style="margin-top:10px;line-height:2">
+✅ Al-Ahli 1-3 Al-Nassr • Hər iki qol<br>✅ Olympiacos 1-1 AEK • 2.5 qol alt<br>✅ Galatasaray 7-0 Muş Spor • Galatasaray -2.5<br>✅ PAOK 4-0 Larissa • PAOK qalib<br>✅ Zamalek 1-0 El Geish • Zamalek qalib<br>❌ Sivasspor 0-2 Samsunspor • Hər iki qol<br>✅ Alanyaspor 3-2 1461 Trabzon • Alanyaspor qalib<br>✅ Fatih Karagümrük 2-4 Çaykur Rizespor • 2.5 qol üst<br>✅ Aris 2-0 Niki Volou • Aris qalib<br>❌ OFI Crete 0-3 Asteras Tripolis • 2.5 qol alt<br>✅ Al Masry 5-2 El Gouna • Al Masry qalib<br>❌ Smouha 0-0 Pyramids • Pyramids qalib<br>❌ RS Berkane 1-1 Widad Temara • Berkane qalib<br>✅ FAR Rabat 2-0 Amal Tiznit • FAR Rabat -1.5<br>✅ Ajman 2-2 Al Wasl • 2.5 qol üst<br>❌ Arbroath 0-1 Inverness • Hər iki qol<br>❌ Ayr United 1-0 Greenock Morton • 2.5 qol üst<br>✅ Portimonense 1-0 Lourosa • Portimonense qalib<br>❌ Partizani 3-2 AF Elbasani • 2.5 qol alt<br>❌ Mingəçevir 0-0 MOİK Bakı • Mingəçevir qalib
+</div></details></div></div>
 </div>
 <div class="page" id="page-about"><button class="backbtn" onclick="showHome()">← Oyunlara qayıt</button><h2>ℹ️ Haqqında</h2>
 <div class="info"><p>BOLQOL hər gün futbol oyunlarını seçib forma, statistika, açar amil, risk və əminlik faizi ilə analiz verir.</p><p style="margin-top:10px">Yeni proqnozlar hər axşam saat <b>23:00</b>-da yayımlanır. Proqnozlar analizdir, qazanc zəmanəti deyil. Məsuliyyətli oynayın, 18+.</p></div></div>
@@ -299,7 +310,7 @@ fetch('https://bolqol.goatcounter.com/counter/TOTAL.json').then(r=>r.json())
 .then(d=>{document.getElementById('counter').textContent='👁️ Ümumi baxış: '+d.count;})
 .catch(()=>{document.getElementById('counter').textContent='';});
 </script>
-  <script>
+<script>
 const tgLogo='<svg viewBox="0 0 24 24" style="width:26px;height:26px;fill:#fff"><path d="M21.9 4.4c.2-1-.6-1.8-1.6-1.4L2.7 9.6c-.9.4-.9 1.7.1 2l4.4 1.4 1.7 5.3c.3.8 1.3 1 1.9.4l2.4-2.3 4.5 3.3c.8.6 2 .2 2.2-.8l2-14.5zM8.4 12.3l9.5-6c.2-.1.4.2.2.3l-8 7.3-.3 3-1.4-4.6z"/></svg>';
 const waLogo='<svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:#fff"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2"/></svg>';
 document.querySelectorAll('.share .tg').forEach(a=>a.innerHTML=tgLogo);
