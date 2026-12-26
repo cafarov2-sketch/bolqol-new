@@ -58,20 +58,33 @@ h2{font-size:24px;margin:4px 0 14px;color:#0a2a5e;border-left:5px solid #1673e6;
 .body .alt{background:rgba(255,255,255,.75);border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px}
 .share{display:flex;gap:10px;margin-top:14px;justify-content:center;flex-wrap:wrap}
 .share a,.share button{flex:0 0 54px;width:54px;height:54px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-size:24px;cursor:pointer}
+.share svg{width:26px;height:26px;fill:#fff}
 .share .tg{background:#1E96C8}.share .wa{background:#1da851}.share .ch{background:#075e54}.share .img{background:linear-gradient(180deg,#f59e0b,#d97706)}
 .note{margin-top:14px;background:rgba(255,255,255,.65);border:1px dashed #9ec8f5;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#475569}
 .empty{display:none;background:#fff;border-radius:20px;padding:26px;text-align:center;color:#64748b}
-.news-item{background:linear-gradient(160deg,#fff,#e2efff);border:1px solid #cfe6ff;border-radius:22px;padding:18px;margin:14px 0}
-.news-item h3{color:#0a2a5e;margin:8px 0 5px}.news-item p{color:#31567f;line-height:1.65;font-size:14px}
+.news-main{background:linear-gradient(160deg,#fff,#e2efff);border:1px solid #cfe6ff;border-radius:22px;overflow:hidden;box-shadow:0 12px 32px rgba(20,70,140,.16);margin-bottom:14px}
+.news-main img{width:100%;height:240px;object-fit:cover;display:block;background:#0a2a5e;filter:saturate(1.25) contrast(1.08)}
+.news-main .nbody{padding:20px}.news-main h3{font-size:28px;line-height:1.2;color:#0a2a5e;margin:10px 0 8px}
+.news-main p{color:#31567f;line-height:1.7;font-size:15px}
 .ntag{display:inline-block;font-size:11px;font-weight:900;color:#1456a0;background:#dbeafe;padding:5px 10px;border-radius:999px;text-transform:uppercase}
+.ntag.gold{color:#b45309;background:#fef3c7}.ntag.green{color:#15803d;background:#dcfce7}.ntag.red{color:#c2410c;background:#ffedd5}
+.news-item{display:flex;gap:16px;align-items:center;background:linear-gradient(160deg,#fff,#e2efff);border:1px solid #cfe6ff;border-radius:22px;padding:18px;margin:14px 0}
+.nicon{width:96px;height:96px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:50px;border:3px solid #fff;box-shadow:0 14px 30px rgba(10,42,94,.28);overflow:hidden}
+.ni-gold{background:radial-gradient(circle at 32% 26%,#fff7d6,#fde68a 55%,#f59e0b)}
+.ni-green{background:radial-gradient(circle at 50% 0%,#fef9c3,#4ade80 55%,#15803d)}
+.ni-red{background:linear-gradient(160deg,#fff,#dcecff);font-size:42px}
+.ni-blue{background:radial-gradient(circle at 32% 26%,#eff6ff,#93c5fd 55%,#1673e6)}
+.news-item h3{color:#0a2a5e;margin:8px 0 5px}.news-item p{color:#31567f;line-height:1.65;font-size:14px}
+.flameball{position:relative}.flameball .fl{font-size:64px}.flameball .bl{position:absolute;font-size:36px;bottom:2px;right:-4px}
 footer{background:#0a2a5e;color:#bfdbfe;text-align:center;padding:28px 18px 60px;font-size:13px;line-height:1.7;border-radius:22px 22px 0 0}
 footer b{color:#fff;font-size:18px}footer a{color:#7dd3fc;font-weight:bold;cursor:pointer}
 #counter{color:#fde68a;font-weight:bold;margin:8px 0}
 .page{display:none}.backbtn{background:#1673e6;color:#fff;border:none;font-weight:bold;padding:11px 18px;border-radius:999px;cursor:pointer;margin-bottom:18px}
-@media(max-width:760px){.logo{font-size:21px}.date{font-size:11px;padding:6px 8px}.hero h1{font-size:28px}.teams{font-size:18px}.layout{flex-direction:column}main{order:1;width:100%}aside{order:2;width:100%;position:static}}
-body.dark{background:#0b1622;color:#e2e8f0}body.dark header{background:#0f2233}body.dark .logo,body.dark .hero,body.dark .teams,body.dark h2{color:#fff}
-body.dark .card,body.dark .side,body.dark .toolbar,body.dark .info,body.dark .news-item,body.dark .banko{background:#122334;color:#e2e8f0}
+@media(max-width:760px){.logo{font-size:21px}.date{font-size:11px;padding:6px 8px}.hero h1{font-size:28px}.teams{font-size:18px}.layout{flex-direction:column}main{order:1;width:100%}aside{order:2;width:100%;position:static}.news-main img{height:210px}.news-main h3{font-size:25px}.nicon{width:82px;height:82px;font-size:43px}}
+body.dark{background:#0b1622;color:#e2e8f0}body.dark header{background:#0f2233}body.dark .logo,body.dark .hero,body.dark .teams,body.dark h2,body.dark .news-main h3,body.dark .news-item h3{color:#fff}
+body.dark .card,body.dark .side,body.dark .toolbar,body.dark .info,body.dark .news-item,body.dark .news-main,body.dark .banko{background:#122334;color:#e2e8f0}
 body.dark .side button{color:#e2e8f0}body.dark .side summary{background:#0f2a3d;color:#7dd3fc}
+body.dark .news-main p,body.dark .news-item p{color:#cbd5e1}
 </style>
 </head>
 <body>
@@ -119,8 +132,23 @@ body.dark .side button{color:#e2e8f0}body.dark .side summary{background:#0f2a3d;
 <div id="games"></div>
 <div class="empty" id="empty">Axtarışa uyğun oyun tapılmadı.</div>
 <h2 class="mt">📰 İdman xəbərləri</h2>
-<div class="news-item"><span class="ntag">Premyer Liqa</span><h3>Boxing Day oyunları saytdadır</h3><p>Günü Aston Villa - Lids oyunu açır, axşam Hall evdə Liverpulu qəbul edir, gecə Nyukasl - Mançester Siti oyunu olacaq.</p></div>
-<div class="news-item"><span class="ntag">Premyer Liqa</span><h3>Cəzalılar: Ampadu, Wissa, Araujo yoxdur</h3><p>Lidsdə Ampadu, Nyukaslda Wissa, Liverpulda Araujo cəzalıdır.</p></div>
+<div class="news-main">
+<img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1200&q=80&auto=format&fit=crop" alt="Gecə stadionu işıqlar altında" onerror="this.src='https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&q=80&auto=format&fit=crop'">
+<div class="nbody"><span class="ntag">İngiltərə Premyer Liqası</span>
+<h3>Boxing Day oyunları saytdadır</h3>
+<p>Günü Aston Villa - Lids oyunu açır, axşam Hall evdə Liverpulu qəbul edir, gecə Nyukasl - Mançester Siti oyunu olacaq.</p></div></div>
+<div class="news-item"><div class="nicon ni-gold">🏆</div>
+<div><span class="ntag gold">Premyer Liqa</span><h3>Nyukasl formadadır, Siti səfərdə büdrəyir</h3>
+<p>Nyukasl son 5 oyunun 4-nü udub, amma Wissa cəzalıdır. Mançester Siti səfərdə 4 oyundur qələbə qazana bilmir.</p></div></div>
+<div class="news-item"><div class="nicon ni-green">⚽</div>
+<div><span class="ntag green">Premyer Liqa</span><h3>Hall evdə uduzmur, Liverpulda itkilər var</h3>
+<p>Hall evdə hələ məğlub olmayıb, amma bombardiri McBurnie yoxdur. Liverpulda Araujo cəzalıdır.</p></div></div>
+<div class="news-item"><div class="nicon ni-red">🟨🟥</div>
+<div><span class="ntag red">Premyer Liqa</span><h3>Cəzalılar: Ampadu, Wissa, Araujo yoxdur</h3>
+<p>Lidsdə Ampadu, Nyukaslda Wissa, Liverpulda Araujo cəzalıdır.</p></div></div>
+<div class="news-item"><div class="nicon ni-blue"><span class="flameball"><span class="fl">🔥</span><span class="bl">⚽</span></span></div>
+<div><span class="ntag">İngiltərə</span><h3>İpsviç məşqçisini qovdu</h3>
+<p>İpsviç 10 oyundur qələbə qazana bilmir, Braytona 0-4-dən sonra Gary O'Neil qovuldu.</p></div></div>
 <h2 class="mt">📊 Nəticələr</h2>
 <div class="info">
 <p><b>23 Dekabr 2026:</b> 20 proqnozdan <b>12-si tutdu ✅</b>, 8-i tutmadı ❌</p>
@@ -211,12 +239,14 @@ else{pick=fav+" uduzmaz";alt=over<under?"2.5 qol üst":"2.5 qol alt";conf=66;sco
 return{pick,alt,conf,score,fav,favOdds,dog};
 }
 const note='<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>';
+const tgIcon='<svg viewBox="0 0 24 24"><path d="M21.9 4.4c.2-1-.6-1.8-1.6-1.4L2.7 9.6c-.9.4-.9 1.7.1 2l4.4 1.4 1.7 5.3c.3.8 1.3 1 1.9.4l2.4-2.3 4.5 3.3c.8.6 2 .2 2.2-.8l2-14.5zM8.4 12.3l9.5-6c.2-.1.4.2.2.3l-8 7.3-.3 3-1.4-4.6z"/></svg>';
+const waIcon='<svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2"/></svg>';
 const gameDate=today.getDate()+'.'+String(today.getMonth()+1).padStart(2,'0');
 document.getElementById('games').innerHTML=R.map((g,i)=>{
 const p=makePick(g);
 const scene=DETAIL[g[5]]||(p.favOdds<=1.85?p.fav+" favoritdir və oyunu nəzarətdə saxlamağa çalışacaq. "+p.dog+" əks-hücumdan qol axtaracaq.":"Güclər yaxındır, "+g[5]+" ev üstünlüyündən istifadə etməyə çalışacaq.");
 const shareText=encodeURIComponent('⚽ '+g[5]+' - '+g[6]+'\nSeçim: '+p.pick+'\nBOLQOL: https://bolqol.az');
-const share='<div class="share"><a class="tg" target="_blank" href="https://t.me/share/url?url=https://bolqol.az&text='+shareText+'">✈️</a><a class="wa" target="_blank" href="https://wa.me/?text='+shareText+'">💬</a><a class="ch" target="_blank" href="https://whatsapp.com/channel/0029VbEaQBA0QeajmBqeIT01">📣</a><button class="img" onclick="event.preventDefault();event.stopPropagation();shareMatchImage(this.closest(\'.card\'))">📸</button></div>';
+const share='<div class="share"><a class="tg" target="_blank" href="https://t.me/share/url?url=https://bolqol.az&text='+shareText+'">'+tgIcon+'</a><a class="wa" target="_blank" href="https://wa.me/?text='+shareText+'">'+waIcon+'</a><a class="ch" target="_blank" href="https://whatsapp.com/channel/0029VbEaQBA0QeajmBqeIT01">📣</a><button class="img" onclick="event.preventDefault();event.stopPropagation();shareMatchImage(this.closest(\'.card\'))">📸</button></div>';
 return '<details class="card'+(i<7?' main-game':'')+'" data-cat="'+g[0]+'" data-time="'+g[4]+'" data-conf="'+p.conf+'"><summary>'
 +'<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/'+g[1]+'.png" alt="">'+g[2]+'</span><span class="time">'+gameDate+' • '+g[3]+'</span></div>'
 +'<div class="teams"><span class="num">'+(i+1)+'</span>'+g[5]+' - '+g[6]+'</div>'
@@ -309,12 +339,6 @@ try{await navigator.share({files:[file],title:'BOLQOL',text:teams+'\nSeçim: '+p
 fetch('https://bolqol.goatcounter.com/counter/TOTAL.json').then(r=>r.json())
 .then(d=>{document.getElementById('counter').textContent='👁️ Ümumi baxış: '+d.count;})
 .catch(()=>{document.getElementById('counter').textContent='';});
-</script>
-<script>
-const tgLogo='<svg viewBox="0 0 24 24" style="width:26px;height:26px;fill:#fff"><path d="M21.9 4.4c.2-1-.6-1.8-1.6-1.4L2.7 9.6c-.9.4-.9 1.7.1 2l4.4 1.4 1.7 5.3c.3.8 1.3 1 1.9.4l2.4-2.3 4.5 3.3c.8.6 2 .2 2.2-.8l2-14.5zM8.4 12.3l9.5-6c.2-.1.4.2.2.3l-8 7.3-.3 3-1.4-4.6z"/></svg>';
-const waLogo='<svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:#fff"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2"/></svg>';
-document.querySelectorAll('.share .tg').forEach(a=>a.innerHTML=tgLogo);
-document.querySelectorAll('.share .wa').forEach(a=>a.innerHTML=waLogo);
 </script>
 <script data-goatcounter="https://bolqol.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
