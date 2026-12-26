@@ -299,6 +299,12 @@ fetch('https://bolqol.goatcounter.com/counter/TOTAL.json').then(r=>r.json())
 .then(d=>{document.getElementById('counter').textContent='👁️ Ümumi baxış: '+d.count;})
 .catch(()=>{document.getElementById('counter').textContent='';});
 </script>
+  <script>
+const tgLogo='<svg viewBox="0 0 24 24" style="width:26px;height:26px;fill:#fff"><path d="M21.9 4.4c.2-1-.6-1.8-1.6-1.4L2.7 9.6c-.9.4-.9 1.7.1 2l4.4 1.4 1.7 5.3c.3.8 1.3 1 1.9.4l2.4-2.3 4.5 3.3c.8.6 2 .2 2.2-.8l2-14.5zM8.4 12.3l9.5-6c.2-.1.4.2.2.3l-8 7.3-.3 3-1.4-4.6z"/></svg>';
+const waLogo='<svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:#fff"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2"/></svg>';
+document.querySelectorAll('.share .tg').forEach(a=>a.innerHTML=tgLogo);
+document.querySelectorAll('.share .wa').forEach(a=>a.innerHTML=waLogo);
+</script>
 <script data-goatcounter="https://bolqol.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
