@@ -54,11 +54,6 @@ header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:bl
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .layout{max-width:1500px;margin:0 auto;display:flex;gap:20px;padding:22px 16px 42px;align-items:flex-start;justify-content:center}
 aside{width:250px;flex-shrink:0;position:sticky;top:86px}
-.adside{width:200px;flex-shrink:0;position:sticky;top:86px}
-.adbox{background:#fff7ed;border:2px dashed #fdba74;border-radius:16px;padding:28px 12px;text-align:center;color:#9a3412;font-weight:bold;margin:14px 0;line-height:1.6}
-.adbox small{font-weight:normal}
-.adside .adbox{height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0}
-@media(max-width:1400px){.adside{display:none}}
 .side{background:rgba(255,255,255,.97);border:1px solid #dbeafe;border-radius:20px;box-shadow:0 8px 24px rgba(20,70,140,.10);margin-bottom:16px;overflow:hidden}
 .side summary{cursor:pointer;list-style:none;padding:15px 16px;font-size:15px;font-weight:bold;text-transform:uppercase;letter-spacing:.6px;color:#0a2a5e;display:flex;justify-content:space-between;align-items:center;background:#f2f8ff}
 .side summary::-webkit-details-marker{display:none}
@@ -92,6 +87,8 @@ h2.mt{margin-top:30px}
 .krow .game{color:#000;font-weight:bold}.krow .pick2{color:#1673e6;font-weight:bold}
 .toolbar,.info{background:linear-gradient(160deg,#ffffff,#eef6ff 55%,#e2efff);border:1px solid #cfe6ff;border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(20,70,140,.10);margin-bottom:16px}
 .info{padding:20px;line-height:1.65}
+.info h3{color:#0a2a5e;margin:16px 0 6px;font-size:17px}
+.info a{color:#1673e6;font-weight:bold}
 .toolbar input{width:100%;font-size:16px;padding:12px 14px;border:2px solid #bfdbfe;border-radius:12px;outline:none}
 .toolbar select{width:100%;font-size:15px;padding:11px 12px;border:2px solid #bfdbfe;border-radius:12px;margin-top:10px;background:#fff;color:#12365e}
 .timebtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -118,13 +115,12 @@ h2.mt{margin-top:30px}
 .body{padding:0 18px 18px;line-height:1.75;font-size:15px;color:#1e3a4c}
 .body p{margin:12px 0}
 .body .alt{background:rgba(255,255,255,.75);border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px}
-.share{display:flex;gap:10px;margin-top:14px}
-.share a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;text-decoration:none;font-weight:bold;font-size:14px;padding:12px 8px;border-radius:999px}
+.share{display:flex;gap:10px;margin-top:14px;justify-content:center}
+.share a{flex:0 0 54px;width:54px;height:54px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:bold;font-size:14px}
 .share svg{width:20px;height:20px;fill:#fff;flex-shrink:0}
 .share .tg{background:linear-gradient(180deg,#37AEE2,#1E96C8);box-shadow:0 6px 16px rgba(34,158,217,.4)}
 .share .wa{background:linear-gradient(180deg,#2ee06f,#1da851);box-shadow:0 6px 16px rgba(37,211,102,.4)}
-  .share .ch{background:linear-gradient(180deg,#128c7e,#075e54)}
-  .share{justify-content:center}.share a{flex:0 0 54px;width:54px;height:54px;border-radius:50%;padding:0}
+.share .ch{background:linear-gradient(180deg,#128c7e,#075e54)}
 .note{margin-top:14px;background:rgba(255,255,255,.65);border:1px dashed #9ec8f5;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#475569}
 .empty{display:none;background:#fff;border:1px solid #dbeafe;border-radius:20px;padding:26px;text-align:center;color:#64748b}
 .news-main{background:linear-gradient(160deg,#ffffff,#eef6ff 55%,#e2efff);border:1px solid #cfe6ff;border-radius:22px;overflow:hidden;box-shadow:0 12px 32px rgba(20,70,140,.16);margin-bottom:14px}
@@ -146,10 +142,9 @@ h2.mt{margin-top:30px}
 .flameball .bl{position:absolute;font-size:36px;bottom:2px;right:-4px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}
 .news-item h3{font-size:18px;color:#0a2a5e;margin:8px 0 5px}
 .news-item p{color:#31567f;line-height:1.65;font-size:14px}
-footer{background:#0a2a5e;color:#bfdbfe;text-align:center;padding:28px 18px 90px;font-size:13px;line-height:1.7;border-radius:22px 22px 0 0}
-footer b{color:#fff;font-size:18px}footer a{color:#7dd3fc;font-weight:bold}
+footer{background:#0a2a5e;color:#bfdbfe;text-align:center;padding:28px 18px 60px;font-size:13px;line-height:1.7;border-radius:22px 22px 0 0}
+footer b{color:#fff;font-size:18px}footer a{color:#7dd3fc;font-weight:bold;cursor:pointer}
 #counter{color:#fde68a;font-weight:bold;font-size:15px;margin:8px 0}
-#stickyAd{display:none}
 .contact a{color:#1673e6;font-weight:bold;text-decoration:none}
 body.dark .contact a{color:#7dd3fc}
 .page{display:none}
@@ -163,14 +158,12 @@ header{padding:8px 12px;gap:6px}.logo{padding-bottom:7px}.logorow{gap:6px}
 main{order:1;width:100%}aside{order:2;width:100%;position:static}
 .news-main img{height:210px}.news-main h3{font-size:25px}
 .nicon{width:82px;height:82px;font-size:43px}.nicon svg{width:82px;height:82px}body::before{font-size:380px;right:-150px}
-#stickyAd{display:block;position:fixed;left:0;right:0;bottom:0;background:#fff7ed;border-top:2px dashed #fdba74;text-align:center;padding:14px 44px 14px 12px;font-weight:bold;color:#9a3412;z-index:50}
-#stickyAd button{position:absolute;right:8px;top:8px;border:none;background:#fed7aa;border-radius:50%;width:28px;height:28px;cursor:pointer}
 }
 body.dark{background:linear-gradient(180deg,#0f2233,#0b1622);color:#e2e8f0}
 body.dark header{background:rgba(15,34,51,.96)}body.dark .logotext,body.dark .hero,body.dark .hero h1{color:#fff}
 body.dark .ticker{background:#0f2233;color:#cbd5e1;border-color:#1e3a4c}
 body.dark .card,body.dark .side,body.dark .toolbar,body.dark .info,body.dark .empty,body.dark .news-main,body.dark .news-item,body.dark .banko{background:#122334;border-color:#1e3a4c;color:#e2e8f0}
-body.dark .teams,body.dark h2,body.dark .news-main h3,body.dark .news-item h3{color:#e0f2fe}
+body.dark .teams,body.dark h2,body.dark .news-main h3,body.dark .news-item h3,body.dark .info h3{color:#e0f2fe}
 body.dark .body,body.dark .news-main p,body.dark .news-item p{color:#cbd5e1}
 body.dark .body .alt,body.dark .note,body.dark .pick,body.dark .krow{background:#0f2a3d;border-color:#1e4a66;color:#cbd5e1}
 body.dark .side button{color:#e2e8f0}body.dark .side summary{background:#0f2a3d;color:#7dd3fc}
@@ -186,11 +179,10 @@ function goTop(){try{sessionStorage.setItem('bolqolTop','1');}catch(e){}window.s
 <header><div class="logo" onclick="goTop()"><span class="logorow"><span class="logoballwrap"><span class="logoball">⚽</span><svg class="ballaccent" viewBox="0 0 60 12"><path d="M2 9 C 18 2, 42 1, 58 5 C 44 10, 18 12, 2 9 Z" fill="#22c55e"/><path d="M6 10 C 24 5, 44 4, 56 6 C 42 11, 20 12, 6 10 Z" fill="#1673e6" opacity=".85"/></svg></span><span class="logotext">BOL<span class="qol">QOL</span><sup>®</sup></span></span><svg class="logoswoosh" viewBox="0 0 240 16" preserveAspectRatio="none"><defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a2a5e"/><stop offset=".55" stop-color="#0a3d91"/><stop offset="1" stop-color="#1673e6"/></linearGradient></defs><path d="M3 10 C 55 2, 170 1, 237 4 C 175 13, 60 15, 3 10 Z" fill="url(#sw)"/></svg></div><div class="headright"><div class="date" id="todayDate">📅 Tarix yüklənir...</div><button class="darkbtn" onclick="toggleDark()">🌙</button></div></header>
 <section class="hero"><div class="live"><span class="dot"></span> SABAHIN 81 OYUNU HAZIRDIR</div><h1>QOLUNUZ <span class="gold">BOL OLSUN</span></h1></section>
 <div class="ticker"><div class="track">
-<span>16:30 Aston Villa – Lids: <i>Aston Villa qalib</i></span><span>19:00 Seltik – Moteruell: <i>Seltik qalib</i></span><span>19:00 Luton Taun – Bromli: <i>Luton qalib</i></span><span>19:00 Lester Siti – AFK Vimbledon: <i>Lester qalib</i></span><span>21:30 Hall – Liverpul: <i>Liverpul qalib</i></span><span>00:00 Nyukasl – Mançester Siti: <i>2.5 qol üst</i></span>
-<span>16:30 Aston Villa – Lids: <i>Aston Villa qalib</i></span><span>19:00 Seltik – Moteruell: <i>Seltik qalib</i></span><span>19:00 Luton Taun – Bromli: <i>Luton qalib</i></span><span>19:00 Lester Siti – AFK Vimbledon: <i>Lester qalib</i></span><span>21:30 Hall – Liverpul: <i>Liverpul qalib</i></span><span>00:00 Nyukasl – Mançester Siti: <i>2.5 qol üst</i></span>
+<span>16:30 Aston Villa - Lids: <i>Aston Villa qalib</i></span><span>19:00 Seltik - Moteruell: <i>Seltik qalib</i></span><span>19:00 Luton Taun - Bromli: <i>Luton qalib</i></span><span>19:00 Lester Siti - AFK Vimbledon: <i>Lester qalib</i></span><span>21:30 Hall - Liverpul: <i>Liverpul qalib</i></span><span>00:00 Nyukasl - Mançester Siti: <i>2.5 qol üst</i></span>
+<span>16:30 Aston Villa - Lids: <i>Aston Villa qalib</i></span><span>19:00 Seltik - Moteruell: <i>Seltik qalib</i></span><span>19:00 Luton Taun - Bromli: <i>Luton qalib</i></span><span>19:00 Lester Siti - AFK Vimbledon: <i>Lester qalib</i></span><span>21:30 Hall - Liverpul: <i>Liverpul qalib</i></span><span>00:00 Nyukasl - Mançester Siti: <i>2.5 qol üst</i></span>
 </div></div>
 <div class="layout">
-<div class="adside"><div class="adbox">📢 REKLAM YERİ<br><small>200x600</small></div></div>
 <aside>
 <details class="side" open><summary>🌍 Ölkələr <span class="arrow">▾</span></summary><div class="row" id="countries"></div></details>
 <details class="side" open><summary>🏆 Beynəlxalq <span class="arrow">▾</span></summary><div class="row">
@@ -207,17 +199,17 @@ function goTop(){try{sessionStorage.setItem('bolqolTop','1');}catch(e){}window.s
 <details class="side" open><summary>📄 Səhifələr <span class="arrow">▾</span></summary><div class="row">
 <button onclick="showPage('about',this)"><span class="badge b-euro">ℹ️</span>Haqqında</button>
 <button onclick="showPage('contact',this)"><span class="badge b-mail"><svg viewBox="0 0 24 24"><path d="M2 5.5C2 4.1 3.1 3 4.5 3h15C20.9 3 22 4.1 22 5.5v13c0 1.4-1.1 2.5-2.5 2.5h-15C3.1 21 2 19.9 2 18.5v-13zm10 6.2L3.7 6.2c-.3-.2-.7.2-.4.5l8.2 6.1c.3.2.7.2 1 0l8.2-6.1c.3-.3-.1-.7-.4-.5L12 11.7z"/></svg></span>Əlaqə</button>
+<button onclick="showPage('privacy',this)"><span class="badge b-nations">🔒</span>Məxfilik siyasəti</button>
 </div></details>
 </aside>
 <main>
 <div id="home">
 <div class="banko"><div class="label">🎟️ GÜNÜN SEÇİMLƏRİ</div>
-<div class="krow"><span class="game">Seltik – Moteruell</span><br><span class="pick2">Seçim: Seltik qalib gəlir</span></div>
-<div class="krow"><span class="game">Luton Taun – Bromli</span><br><span class="pick2">Seçim: Luton Taun qalib gəlir</span></div>
-<div class="krow"><span class="game">FK Patrik Tistl – Kvins Park FC</span><br><span class="pick2">Seçim: FK Patrik Tistl qalib gəlir</span></div>
-<div class="krow"><span class="game">Lester Siti – AFK Vimbledon</span><br><span class="pick2">Seçim: Lester Siti qalib gəlir</span></div>
+<div class="krow"><span class="game">Seltik - Moteruell</span><br><span class="pick2">Seçim: Seltik qalib gəlir</span></div>
+<div class="krow"><span class="game">Luton Taun - Bromli</span><br><span class="pick2">Seçim: Luton Taun qalib gəlir</span></div>
+<div class="krow"><span class="game">FK Patrik Tistl - Kvins Park FC</span><br><span class="pick2">Seçim: FK Patrik Tistl qalib gəlir</span></div>
+<div class="krow"><span class="game">Lester Siti - AFK Vimbledon</span><br><span class="pick2">Seçim: Lester Siti qalib gəlir</span></div>
 <div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div></div>
-<div class="adbox">📢 REKLAM YERİ<br><small>300x250</small></div>
 <div class="toolbar">
 <input id="search" type="text" placeholder="🔍 Komanda axtar... məsələn Liverpul" oninput="applyFilters()">
 <select id="sort" onchange="sortCards()"><option value="default">Sıralama: əsas oyunlar əvvəl</option><option value="conf">Əminliyə görə (yüksəkdən)</option><option value="time">Vaxta görə (tez başlayan)</option></select>
@@ -238,7 +230,7 @@ function goTop(){try{sessionStorage.setItem('bolqolTop','1');}catch(e){}window.s
 <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1200&q=80&auto=format&fit=crop" alt="Gecə stadionu işıqlar altında" onerror="this.src='https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&q=80&auto=format&fit=crop'">
 <div class="nbody"><span class="ntag">İngiltərə Premyer Liqası</span>
 <h3>Boxing Day: 26 dekabrda 81 oyun saytdadır</h3>
-<p>İngiltərədə Boxing Day turu başlayır. Günü Aston Villa – Lids oyunu açır, axşam Hall evdə məğlubiyyətsiz seriyasını Liverpula qarşı qoruyacaq, gecə isə Nyukasl – Mançester Siti oyunu olacaq. Şotlandiya, Şimali İrlandiya və Belçika oyunları da siyahıdadır.</p></div></div>
+<p>İngiltərədə Boxing Day turu başlayır. Günü Aston Villa - Lids oyunu açır, axşam Hall evdə məğlubiyyətsiz seriyasını Liverpula qarşı qoruyacaq, gecə isə Nyukasl - Mançester Siti oyunu olacaq. Şotlandiya, Şimali İrlandiya və Belçika oyunları da siyahıdadır.</p></div></div>
 
 <div class="news-item"><div class="nicon ni-gold">🏆</div>
 <div><span class="ntag gold">Premyer Liqa</span><h3>Nyukasl formadadır, Siti səfərdə büdrəyir</h3>
@@ -290,12 +282,32 @@ function goTop(){try{sessionStorage.setItem('bolqolTop','1');}catch(e){}window.s
 <p style="margin-top:10px">Reklam və əməkdaşlıq üçün emailə yazın.</p>
 </div>
 </div>
+
+<div class="page" id="page-privacy">
+<button class="backbtn" onclick="showHome()">← Oyunlara qayıt</button>
+<h2>🔒 Məxfilik siyasəti</h2>
+<div class="info">
+<p>Bu səhifə BOLQOL (bolqol.az) saytının ziyarətçi məlumatlarını necə topladığını və istifadə etdiyini izah edir. Saytdan istifadə etməklə bu siyasətlə razılaşmış olursunuz.</p>
+<h3>Toplanan məlumatlar</h3>
+<p>Saytda qeydiyyat yoxdur, ad və ya telefon nömrəsi istəmirik. Baxış sayını ölçmək üçün GoatCounter xidmətindən istifadə edirik, bu xidmət şəxsi məlumat toplamır və izləmə cookie-ləri qoymur.</p>
+<h3>Brauzer yaddaşı</h3>
+<p>Sevimli oyunlarınız və qaranlıq rejim seçiminiz yalnız öz brauzerinizin yaddaşında (localStorage) saxlanılır. Bu məlumatlar bizə göndərilmir, brauzerin məlumatlarını təmizləsəniz silinir.</p>
+<h3>Reklam və cookie-lər</h3>
+<p>Saytda Google AdSense vasitəsilə reklam göstərilə bilər. Google daxil olmaqla üçüncü tərəf təchizatçılar, sizin bu sayta və digər saytlara əvvəlki səfərləriniz əsasında reklam göstərmək üçün cookie-lərdən istifadə edirlər. Google reklam cookie-lərindən istifadə edərək sizə və digər istifadəçilərə maraqlarınıza uyğun reklamlar göstərir.</p>
+<p style="margin-top:10px">Fərdiləşdirilmiş reklamları <a href="https://adssettings.google.com" target="_blank">Google Reklam Parametrləri</a> səhifəsindən söndürə bilərsiniz. Üçüncü tərəf təchizatçıların cookie istifadəsini <a href="https://www.aboutads.info/choices/" target="_blank">aboutads.info</a> səhifəsindən də idarə etmək olar. Brauzer parametrlərindən cookie-ləri tamamilə bağlamaq da mümkündür, bu halda sayt yenə işləyəcək.</p>
+<h3>Xarici keçidlər</h3>
+<p>Saytda Telegram və digər xarici saytlara keçidlər var. Həmin saytların məxfilik qaydalarına biz cavabdeh deyilik.</p>
+<h3>Uşaqlar</h3>
+<p>Sayt 18 yaşdan yuxarı istifadəçilər üçündür. Bilərəkdən uşaqlardan məlumat toplamırıq.</p>
+<h3>Dəyişikliklər və əlaqə</h3>
+<p>Bu siyasət yenilənə bilər, dəyişikliklər bu səhifədə yayımlanacaq. Suallarınız üçün: <a href="mailto:cafarov2@gmail.com">cafarov2@gmail.com</a></p>
+<p style="margin-top:10px">Son yenilənmə: 26 Dekabr 2026</p>
+</div>
+</div>
 </main>
-<div class="adside"><div class="adbox">📢 REKLAM YERİ<br><small>200x600</small></div></div>
 </div>
 <footer><b>⚽ BOLQOL</b><br><div id="counter">👁️ Baxış sayı yüklənir...</div>
-<a href="terms.html">📜 Şərtlər və qaydalar</a> • <a href="https://t.me/bolqol" target="_blank">Telegram</a> • <a href="mailto:cafarov2@gmail.com">Email</a><br>Proqnozlar analizdir, qazanc zəmanəti deyil.<br>Məsuliyyətli oynayın • 18+</footer>
-<div id="stickyAd">📢 REKLAM YERİ 320x50<button onclick="document.getElementById('stickyAd').remove()">✕</button></div>
+<a href="terms.html">📜 Şərtlər və qaydalar</a> • <a onclick="showPage('privacy')">🔒 Məxfilik siyasəti</a> • <a href="https://t.me/bolqol" target="_blank">Telegram</a> • <a href="mailto:cafarov2@gmail.com">Email</a><br>Proqnozlar analizdir, qazanc zəmanəti deyil.<br>Məsuliyyətli oynayın • 18+</footer>
 
 <script>
 const months=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
@@ -306,7 +318,6 @@ document.getElementById('todayDate').textContent='📅 '+fmtDate(today);
 document.getElementById('tomorrowDate').textContent=fmtDate(tomorrow);
 const countries=[["all","⭐ Hamısı",""],["azerbaijan","Azərbaycan","az"],["turkiye","Türkiyə","tr"],["england","İngiltərə","gb-eng"],["scotland","Şotlandiya","gb-sct"],["nireland","Şimali İrlandiya","gb-nir"],["spain","İspaniya","es"],["italy","İtaliya","it"],["germany","Almaniya","de"],["france","Fransa","fr"],["netherlands","Hollandiya","nl"],["portugal","Portuqaliya","pt"],["belgium","Belçika","be"],["austria","Avstriya","at"],["switzerland","İsveçrə","ch"],["denmark","Danimarka","dk"],["norway","Norveç","no"],["sweden","İsveç","se"],["poland","Polşa","pl"],["czechia","Çexiya","cz"],["croatia","Xorvatiya","hr"],["serbia","Serbiya","rs"],["ukraine","Ukrayna","ua"],["greece","Yunanıstan","gr"],["albania","Albaniya","al"],["romania","Rumıniya","ro"],["hungary","Macarıstan","hu"],["russia","Rusiya","ru"],["georgia","Gürcüstan","ge"],["kazakhstan","Qazaxıstan","kz"],["saudi","Səudiyyə Ərəbistanı","sa"],["uae","BƏƏ","ae"],["egypt","Misir","eg"],["morocco","Mərakeş","ma"],["algeria","Əlcəzair","dz"],["tunisia","Tunis","tn"],["iran","İran","ir"],["iraq","İraq","iq"],["israel","İsrail","il"],["jordan","İordaniya","jo"],["bahrain","Bəhreyn","bh"],["ghana","Qana","gh"],["usa","ABŞ","us"],["mexico","Meksika","mx"],["brazil","Braziliya","br"],["argentina","Argentina","ar"],["japan","Yaponiya","jp"],["korea","Cənubi Koreya","kr"],["australia","Avstraliya","au"]];
 document.getElementById('countries').innerHTML=countries.map((c,i)=>'<button class="'+(i==0?'active':'')+'" onclick="filterGames(\''+c[0]+'\',this)">'+(c[2]?'<img class="flag" src="https://flagcdn.com/w40/'+c[2]+'.png" alt="">':'')+c[1]+'</button>').join('');
-/* [ölkə,bayraq,liqa,vaxt,saat,ev,qonaq,1,X,2,alt,üst] */
 const R=[
 ["england","gb-eng","İngiltərə Premyer Liqası","16:30",16,"Aston Villa","Lids Yunayted",2.16,3.31,3.06,1.79,1.75],
 ["england","gb-eng","İngiltərə Premyer Liqası","19:00",19,"Tottenhem","Bornmut",2.24,3.36,2.88,1.91,1.65],
@@ -420,19 +431,18 @@ document.getElementById('games').innerHTML=R.map((g,i)=>{
 const p=makePick(g);
 const goalText=g[11]<g[10]?"Qol gözləntisi yüksəkdir, oyun açıq keçsə hər iki qapıya qol yaxınlaşacaq.":"Qol gözləntisi aşağıdır, bir qol oyunun taleyini həll edə bilər.";
 const scene=DETAIL[g[5]]||(p.favOdds<=1.85?p.fav+" bu oyunda favoritdir və oyunu nəzarətdə saxlamağa çalışacaq. "+p.dog+" müdafiədə sıx oturub əks-hücum və standart vəziyyətlərdən qol axtaracaq.":"Güclər bir-birinə yaxındır, heç kim oyunun əvvəlində riskə getmək istəmir. "+g[5]+" ev üstünlüyündən istifadə etməyə, "+g[6]+" isə əks-hücumda boşluq tapmağa çalışacaq.");
-const ad=(i%10===9)?'<div class="adbox">📢 REKLAM YERİ<br><small>300x250</small></div>':'';
-const shareText=encodeURIComponent('⚽ '+g[5]+' – '+g[6]+'\nSeçim: '+p.pick+'\nBOLQOL: https://bolqol.az');
+const shareText=encodeURIComponent('⚽ '+g[5]+' - '+g[6]+'\nSeçim: '+p.pick+'\nBOLQOL: https://bolqol.az');
 const share='<div class="share"><a class="tg" target="_blank" href="https://t.me/share/url?url=https://bolqol.az&text='+shareText+ '">'+tgIcon+'</a><a class="wa" target="_blank" href="https://wa.me/?text='+shareText+'">'+waIcon+'</a><a class="ch" target="_blank" href="https://whatsapp.com/channel/0029VbEaQBA0QeajmBqeIT01">📣</a></div>';
 return '<details class="card'+(i<7?' main-game':'')+'" data-cat="'+g[0]+'" data-time="'+g[4]+'" data-conf="'+p.conf+'"><summary>'
 +'<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/'+g[1]+'.png" alt="">'+g[2]+'</span><span class="time">'+gameDate+' • '+g[3]+'</span></div>'
-+'<div class="teams"><span class="num">'+(i+1)+'</span>'+g[5]+' – '+g[6]+'</div>'
++'<div class="teams"><span class="num">'+(i+1)+'</span>'+g[5]+' - '+g[6]+'</div>'
 +'<div class="pick">Seçim: <b>'+p.pick+'</b></div><div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>'
 +'<div class="body"><p><b>Oyunun mənzərəsi:</b> '+scene+'</p>'
 +'<p><b>Forma və statistika:</b> Əmsallar '+g[5]+' üçün '+g[7].toFixed(2)+', heç-heçə üçün '+g[8].toFixed(2)+', '+g[6]+' üçün '+g[9].toFixed(2)+' göstərir. '+goalText+'</p>'
 +'<p><b>Zədəlilər:</b> Bu oyun üçün rəsmi zədə siyahısı yayımlanmayıb, heyətlər oyundan əvvəl dəqiqləşəcək.</p>'
 +'<p><b>Açar amil:</b> İlk qol. Hesabı açan tərəf oyunun planını dəyişəcək, geridə qalan komanda riskə getməyə məcbur olacaq.</p>'
 +'<p><b>Risk:</b> Boxing Day oyunlarında rotasiya və erkən qol ssenarini dəyişə bilər, hesab gec açılsa bərabərlik riski artır.</p>'
-+'<p class="alt"><b>Alternativ:</b> '+p.alt+' &nbsp;•&nbsp; <b>Hesab təxmini:</b> '+p.score+'</p>'+share+note+'</div></details>'+ad;
++'<p class="alt"><b>Alternativ:</b> '+p.alt+' &nbsp;•&nbsp; <b>Hesab təxmini:</b> '+p.score+'</p>'+share+note+'</div></details>';
 }).join('');
 let currentCat='all',currentTime='all',onlyRisk=false,onlyFav=false,favs=[];
 try{favs=JSON.parse(localStorage.getItem('bolqolFavs')||'[]');}catch(e){favs=[];}
