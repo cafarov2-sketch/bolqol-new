@@ -81,6 +81,16 @@ footer b{color:#fff;font-size:18px}footer a{color:#7dd3fc;font-weight:bold;curso
 #counter{color:#fde68a;font-weight:bold;margin:8px 0}
 .page{display:none}.backbtn{background:#1673e6;color:#fff;border:none;font-weight:bold;padding:11px 18px;border-radius:999px;cursor:pointer;margin-bottom:18px}
 @media(max-width:760px){.logo{font-size:21px}.date{font-size:11px;padding:6px 8px}.hero h1{font-size:28px}.teams{font-size:18px}.layout{flex-direction:column}main{order:1;width:100%}aside{order:2;width:100%;position:static}.news-main img{height:210px}.news-main h3{font-size:25px}.nicon{width:82px;height:82px;font-size:43px}}
+  .ownad{display:block;text-decoration:none;text-align:center;border-radius:20px;padding:20px 16px;margin:14px 0;line-height:1.5}
+.ownad b{display:block;font-size:20px;margin-bottom:6px}
+.ownad.tg{background:linear-gradient(135deg,#229ed9,#1673e6);color:#fff}
+.ownad.sell{background:#fff;border:2px dashed #9ec8f5;color:#0a2a5e}
+.ownad.sell span{color:#1673e6;font-weight:bold}
+.adside{width:250px;flex-shrink:0;position:sticky;top:86px}
+.sidead{height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0}
+.stickyown{display:none}
+@media(max-width:1200px){.adside{display:none}}
+@media(max-width:760px){.stickyown{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:50;background:#229ed9;color:#fff;text-decoration:none;font-weight:bold;padding:14px;border-radius:999px;align-items:center;justify-content:center}}
 body.dark{background:#0b1622;color:#e2e8f0}body.dark header{background:#0f2233}body.dark .logo,body.dark .hero,body.dark .teams,body.dark h2,body.dark .news-main h3,body.dark .news-item h3{color:#fff}
 body.dark .card,body.dark .side,body.dark .toolbar,body.dark .info,body.dark .news-item,body.dark .news-main,body.dark .banko{background:#122334;color:#e2e8f0}
 body.dark .side button{color:#e2e8f0}body.dark .side summary{background:#0f2a3d;color:#7dd3fc}
@@ -109,6 +119,7 @@ body.dark .news-main p,body.dark .news-item p{color:#cbd5e1}
 <button onclick="showPage('contact',this)"><span class="badge">✉️</span>Əlaqə</button>
 <button onclick="showPage('privacy',this)"><span class="badge">🔒</span>Məxfilik siyasəti</button>
 </div></details>
+  <a class="ownad tg" href="https://t.me/bolqol" target="_blank"><b>📣 Telegram</b><span>@bolqol • Qoşul →</span></a>
 </aside>
 <main>
 <div id="home">
@@ -117,6 +128,7 @@ body.dark .news-main p,body.dark .news-item p{color:#cbd5e1}
 <div class="krow"><span class="game">Lester Siti - AFK Vimbledon</span><br><span class="pick2">Seçim: Lester Siti qalib gəlir</span></div>
 <div class="krow"><span class="game">Haddersfild Taun - Blekpul</span><br><span class="pick2">Seçim: Haddersfild Taun qalib gəlir</span></div>
 <div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div></div>
+  <a class="ownad tg" href="https://t.me/bolqol" target="_blank"><b>📣 BOLQOL Telegram-da</b><span>Hər gün seçimlər ilk orada çıxır. Qoşul →</span></a>
 <div class="toolbar">
 <input id="search" type="text" placeholder="🔍 Komanda axtar... məsələn Liverpul" oninput="applyFilters()">
 <select id="sort" onchange="sortCards()"><option value="default">Sıralama: əsas oyunlar əvvəl</option><option value="conf">Əminliyə görə</option><option value="time">Vaxta görə</option></select>
@@ -172,10 +184,12 @@ body.dark .news-main p,body.dark .news-item p{color:#cbd5e1}
 <h3>Reklam və cookie-lər</h3><p>Saytda Google AdSense vasitəsilə reklam göstərilə bilər. Google daxil olmaqla üçüncü tərəf təchizatçılar əvvəlki səfərləriniz əsasında reklam göstərmək üçün cookie-lərdən istifadə edirlər. Fərdiləşdirilmiş reklamları <a href="https://adssettings.google.com" target="_blank">Google Reklam Parametrləri</a> səhifəsindən söndürə bilərsiniz.</p>
 <h3>Əlaqə</h3><p>Suallarınız üçün: <a href="mailto:cafarov2@gmail.com">cafarov2@gmail.com</a></p></div></div>
 </main>
+<div class="adside"><a class="ownad sell sidead" href="mailto:cafarov2@gmail.com"><b>📢 Reklam yeri</b><span>cafarov2@gmail.com</span></a></div></div>
 </div>
 <footer><b>⚽ BOLQOL</b><br><div id="counter">👁️ Baxış sayı yüklənir...</div>
 <a href="terms.html">📜 Şərtlər və qaydalar</a> • <a onclick="showPage('privacy')">🔒 Məxfilik siyasəti</a> • <a href="https://t.me/bolqol" target="_blank">Telegram</a> • <a href="mailto:cafarov2@gmail.com">Email</a><br>
 Proqnozlar analizdir, qazanc zəmanəti deyil.<br>Məsuliyyətli oynayın • 18+</footer>
+  <a class="stickyown" href="https://t.me/bolqol" target="_blank">📣 Telegram-a qoşul</a>
 <script>
 const months=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
 function fmtDate(d){return d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear();}
@@ -247,7 +261,7 @@ const p=makePick(g);
 const scene=DETAIL[g[5]]||(p.favOdds<=1.85?p.fav+" favoritdir və oyunu nəzarətdə saxlamağa çalışacaq. "+p.dog+" əks-hücumdan qol axtaracaq.":"Güclər yaxındır, "+g[5]+" ev üstünlüyündən istifadə etməyə çalışacaq.");
 const shareText=encodeURIComponent('⚽ '+g[5]+' - '+g[6]+'\nSeçim: '+p.pick+'\nBOLQOL: https://bolqol.az');
 const share='<div class="share"><a class="tg" target="_blank" href="https://t.me/share/url?url=https://bolqol.az&text='+shareText+'">'+tgIcon+'</a><a class="wa" target="_blank" href="https://wa.me/?text='+shareText+'">'+waIcon+'</a><a class="ch" target="_blank" href="https://whatsapp.com/channel/0029VbEaQBA0QeajmBqeIT01">📣</a><button class="img" onclick="event.preventDefault();event.stopPropagation();shareMatchImage(this.closest(\'.card\'))">📸</button></div>';
-return '<details class="card'+(i<7?' main-game':'')+'" data-cat="'+g[0]+'" data-time="'+g[4]+'" data-conf="'+p.conf+'"><summary>'
+const ad=(i===9)?'<a class="ownad tg" href="https://t.me/bolqol" target="_blank"><b>📣 Telegram kanalımız</b><span>Seçimləri qaçırmamaq üçün qoşul →</span></a>':(i===19)?'<a class="ownad sell" href="mailto:cafarov2@gmail.com"><b>📢 Burada reklamınız ola bilər</b><span>Əlaqə: cafarov2@gmail.com</span></a>':'';return ad+ '<details class="card'+(i<7?' main-game':'')+'" data-cat="'+g[0]+'" data-time="'+g[4]+'" data-conf="'+p.conf+'"><summary>'
 +'<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/'+g[1]+'.png" alt="">'+g[2]+'</span><span class="time">'+gameDate+' • '+g[3]+'</span></div>'
 +'<div class="teams"><span class="num">'+(i+1)+'</span>'+g[5]+' - '+g[6]+'</div>'
 +'<div class="pick">Seçim: <b>'+p.pick+'</b></div><div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>'
