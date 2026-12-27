@@ -98,6 +98,9 @@ body.dark .card,body.dark .side,body.dark .toolbar,body.dark .info,body.dark .ne
 body.dark .side button{color:#e2e8f0}body.dark .side summary{background:#0f2a3d;color:#7dd3fc}
 body.dark .news-main p,body.dark .news-item p{color:#cbd5e1}
 body.dark::before,body.dark::after{opacity:.10}
+.share img{width:28px;height:28px}
+.share .ch{position:relative}
+.share .ch i{position:absolute;right:-2px;bottom:-2px;background:#fff;color:#075e54;font-size:12px;font-style:normal;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}</style>
 </style>
 </head>
 <body>
@@ -265,15 +268,14 @@ if(i===7){const a=document.createElement('a');a.className='ownad tg';a.href='htt
 <script>
 document.querySelectorAll('.share').forEach(function(el){
 const txt='⚽ '+el.dataset.t+'\nSeçim: '+el.dataset.p+'\nBOLQOL: https://bolqol.az';
-const b1=document.createElement('button');
-b1.className='tg';b1.textContent='✈️';b1.title='Paylaş';
-b1.onclick=function(e){e.preventDefault();e.stopPropagation();
-if(navigator.share){navigator.share({title:'BOLQOL',text:txt});}
-else{navigator.clipboard.writeText(txt);alert('Kopyalandı');}};
-const b2=document.createElement('button');
-b2.className='img';b2.textContent='📸';b2.title='Şəkil kimi paylaş';
-b2.onclick=function(e){e.preventDefault();e.stopPropagation();shareMatchImage(el.closest('.card'));};
-el.appendChild(b1);el.appendChild(b2);
+const a=document.createElement('a');
+a.href='https://wa.me/?text='+encodeURIComponent(txt);
+a.target='_blank';a.title='WhatsApp-da paylaş';
+a.innerHTML='<img src="https://cdn.simpleicons.org/whatsapp/25D366">';
+const c=document.createElement('a');
+c.className='ch';c.href='https://t.me/bolqol';c.target='_blank';c.title='Telegram kanalımız';
+c.innerHTML='<img src="https://cdn.simpleicons.org/telegram/26A5E4"><i>+</i>';
+el.appendChild(a);el.appendChild(c);
 });
 </script>
 <script>
