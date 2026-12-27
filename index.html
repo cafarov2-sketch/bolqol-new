@@ -11,7 +11,10 @@
 <link rel="canonical" href="https://bolqol.az/">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:linear-gradient(180deg,#dcecff,#f4f9ff 620px,#eef5fd);color:#12365e;min-height:100vh}
+body{font-family:Arial,sans-serif;background:linear-gradient(180deg,#dcecff,#f4f9ff 620px,#eef5fd);color:#12365e;min-height:100vh;position:relative;overflow-x:hidden}
+body::before{content:"⚽";position:fixed;right:-90px;top:120px;font-size:430px;line-height:1;opacity:.07;z-index:0;pointer-events:none;transform:rotate(-18deg)}
+body::after{content:"⚽";position:fixed;left:-120px;bottom:-80px;font-size:340px;line-height:1;opacity:.05;z-index:0;pointer-events:none;transform:rotate(20deg)}
+header,.hero,.ticker,.layout,footer{position:relative;z-index:1}
 header{position:sticky;top:0;background:rgba(255,255,255,.96);padding:10px 18px;display:flex;justify-content:space-between;align-items:center;z-index:10;box-shadow:0 6px 22px rgba(20,70,140,.13);border-radius:0 0 22px 22px}
 .logo{cursor:pointer;font-size:30px;font-weight:900;color:#0a2a5e}.logo .qol{color:#1673e6}
 .headright{display:flex;gap:8px;align-items:center}
@@ -80,8 +83,7 @@ footer{background:#0a2a5e;color:#bfdbfe;text-align:center;padding:28px 18px 60px
 footer b{color:#fff;font-size:18px}footer a{color:#7dd3fc;font-weight:bold;cursor:pointer}
 #counter{color:#fde68a;font-weight:bold;margin:8px 0}
 .page{display:none}.backbtn{background:#1673e6;color:#fff;border:none;font-weight:bold;padding:11px 18px;border-radius:999px;cursor:pointer;margin-bottom:18px}
-@media(max-width:760px){.logo{font-size:21px}.date{font-size:11px;padding:6px 8px}.hero h1{font-size:28px}.teams{font-size:18px}.layout{flex-direction:column}main{order:1;width:100%}aside{order:2;width:100%;position:static}.news-main img{height:210px}.news-main h3{font-size:25px}.nicon{width:82px;height:82px;font-size:43px}}
-  .ownad{display:block;text-decoration:none;text-align:center;border-radius:20px;padding:20px 16px;margin:14px 0;line-height:1.5}
+.ownad{display:block;text-decoration:none;text-align:center;border-radius:20px;padding:20px 16px;margin:14px 0;line-height:1.5}
 .ownad b{display:block;font-size:20px;margin-bottom:6px}
 .ownad.tg{background:linear-gradient(135deg,#229ed9,#1673e6);color:#fff}
 .ownad.sell{background:#fff;border:2px dashed #9ec8f5;color:#0a2a5e}
@@ -90,20 +92,21 @@ footer b{color:#fff;font-size:18px}footer a{color:#7dd3fc;font-weight:bold;curso
 .sidead{height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0}
 .stickyown{display:none}
 @media(max-width:1200px){.adside{display:none}}
-@media(max-width:760px){.stickyown{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:50;background:#229ed9;color:#fff;text-decoration:none;font-weight:bold;padding:14px;border-radius:999px;align-items:center;justify-content:center}}
+@media(max-width:760px){.logo{font-size:21px}.date{font-size:11px;padding:6px 8px}.hero h1{font-size:28px}.teams{font-size:18px}.layout{flex-direction:column}main{order:1;width:100%}aside{order:2;width:100%;position:static}.news-main img{height:210px}.news-main h3{font-size:25px}.nicon{width:82px;height:82px;font-size:43px}.stickyown{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:50;background:#229ed9;color:#fff;text-decoration:none;font-weight:bold;padding:14px;border-radius:999px;align-items:center;justify-content:center}}
 body.dark{background:#0b1622;color:#e2e8f0}body.dark header{background:#0f2233}body.dark .logo,body.dark .hero,body.dark .teams,body.dark h2,body.dark .news-main h3,body.dark .news-item h3{color:#fff}
 body.dark .card,body.dark .side,body.dark .toolbar,body.dark .info,body.dark .news-item,body.dark .news-main,body.dark .banko{background:#122334;color:#e2e8f0}
 body.dark .side button{color:#e2e8f0}body.dark .side summary{background:#0f2a3d;color:#7dd3fc}
 body.dark .news-main p,body.dark .news-item p{color:#cbd5e1}
+body.dark::before,body.dark::after{opacity:.10}
 </style>
 </head>
 <body>
 <header><div class="logo" onclick="location.reload()">⚽ BOL<span class="qol">QOL</span><sup>®</sup></div>
 <div class="headright"><div class="date" id="todayDate">📅 Tarix yüklənir...</div><button class="darkbtn" onclick="toggleDark()">🌙</button></div></header>
-<section class="hero"><div class="live"><span class="dot"></span> BUGÜNÜN 30 OYUNU HAZIRDIR</div><h1>QOLUNUZ <span class="gold">BOL OLSUN</span></h1></section>
+<section class="hero"><div class="live"><span class="dot"></span> BUGÜNÜN 16 OYUNU HAZIRDIR</div><h1>QOLUNUZ <span class="gold">BOL OLSUN</span></h1></section>
 <div class="ticker"><div class="track">
-<span>16:30 Aston Villa - Lids: <i>Aston Villa qalib</i></span><span>19:00 Tottenhem - Bornmut: <i>2.5 qol üst</i></span><span>21:30 Hall - Liverpul: <i>Liverpul qalib</i></span><span>00:00 Nyukasl - Mançester Siti: <i>2.5 qol üst</i></span>
-<span>16:30 Aston Villa - Lids: <i>Aston Villa qalib</i></span><span>19:00 Tottenhem - Bornmut: <i>2.5 qol üst</i></span><span>21:30 Hall - Liverpul: <i>Liverpul qalib</i></span><span>00:00 Nyukasl - Mançester Siti: <i>2.5 qol üst</i></span>
+<span>22:00 Maritimo - Braqa: <i>Braqa qalib</i></span><span>22:00 Əl-Əhli - Əl-İttihad: <i>Əl-Əhli qalib</i></span><span>22:45 Jil Visente - Arouka: <i>Jil Visente uduzmaz</i></span><span>00:45 Portu - Nasional: <i>Portu qalib</i></span>
+<span>22:00 Maritimo - Braqa: <i>Braqa qalib</i></span><span>22:00 Əl-Əhli - Əl-İttihad: <i>Əl-Əhli qalib</i></span><span>22:45 Jil Visente - Arouka: <i>Jil Visente uduzmaz</i></span><span>00:45 Portu - Nasional: <i>Portu qalib</i></span>
 </div></div>
 <div class="layout">
 <aside>
@@ -119,18 +122,18 @@ body.dark .news-main p,body.dark .news-item p{color:#cbd5e1}
 <button onclick="showPage('contact',this)"><span class="badge">✉️</span>Əlaqə</button>
 <button onclick="showPage('privacy',this)"><span class="badge">🔒</span>Məxfilik siyasəti</button>
 </div></details>
-  <a class="ownad tg" href="https://t.me/bolqol" target="_blank"><b>📣 Telegram</b><span>@bolqol • Qoşul →</span></a>
+<a class="ownad tg" href="https://t.me/bolqol" target="_blank"><b>📣 Telegram</b><span>@bolqol • Qoşul →</span></a>
 </aside>
 <main>
 <div id="home">
 <div class="banko"><div class="label">🎟️ GÜNÜN SEÇİMLƏRİ</div>
-<div class="krow"><span class="game">Luton Taun - Bromli</span><br><span class="pick2">Seçim: Luton Taun qalib gəlir</span></div>
-<div class="krow"><span class="game">Lester Siti - AFK Vimbledon</span><br><span class="pick2">Seçim: Lester Siti qalib gəlir</span></div>
-<div class="krow"><span class="game">Haddersfild Taun - Blekpul</span><br><span class="pick2">Seçim: Haddersfild Taun qalib gəlir</span></div>
+<div class="krow"><span class="game">Portu - Nasional</span><br><span class="pick2">Seçim: Portu qalib gəlir</span></div>
+<div class="krow"><span class="game">Əl-Əhli - Əl-İttihad</span><br><span class="pick2">Seçim: Əl-Əhli qalib gəlir</span></div>
+<div class="krow"><span class="game">Maritimo - Braqa</span><br><span class="pick2">Seçim: Braqa qalib gəlir</span></div>
 <div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div></div>
-  <a class="ownad tg" href="https://t.me/bolqol" target="_blank"><b>📣 BOLQOL Telegram-da</b><span>Hər gün seçimlər ilk orada çıxır. Qoşul →</span></a>
+<a class="ownad tg" href="https://t.me/bolqol" target="_blank"><b>📣 BOLQOL Telegram-da</b><span>Hər gün seçimlər ilk orada çıxır. Qoşul →</span></a>
 <div class="toolbar">
-<input id="search" type="text" placeholder="🔍 Komanda axtar... məsələn Liverpul" oninput="applyFilters()">
+<input id="search" type="text" placeholder="🔍 Komanda axtar... məsələn Portu" oninput="applyFilters()">
 <select id="sort" onchange="sortCards()"><option value="default">Sıralama: əsas oyunlar əvvəl</option><option value="conf">Əminliyə görə</option><option value="time">Vaxta görə</option></select>
 <div class="timebtns">
 <button class="active" onclick="setTime('all',this)">Hamısı</button>
@@ -146,25 +149,25 @@ body.dark .news-main p,body.dark .news-item p{color:#cbd5e1}
 <h2 class="mt">📰 İdman xəbərləri</h2>
 <div class="news-main">
 <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1200&q=80&auto=format&fit=crop" alt="Gecə stadionu işıqlar altında" onerror="this.src='https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&q=80&auto=format&fit=crop'">
-<div class="nbody"><span class="ntag">İngiltərə Premyer Liqası</span>
-<h3>Boxing Day oyunları saytdadır</h3>
-<p>Günü Aston Villa - Lids oyunu açır, axşam Hall evdə Liverpulu qəbul edir, gecə Nyukasl - Mançester Siti oyunu olacaq.</p></div></div>
+<div class="nbody"><span class="ntag">Portuqaliya Primeira Liqa</span>
+<h3>Bazar ertəsi Portuqaliyadadır</h3>
+<p>Günü Maritimo - Braqa oyunu açır, gecə lider Portu evdə Nasionalı qəbul edir. İngiltərədə Premyer Liqa bu gün fasilə verir.</p></div></div>
 <div class="news-item"><div class="nicon ni-gold">🏆</div>
-<div><span class="ntag gold">Premyer Liqa</span><h3>Nyukasl formadadır, Siti səfərdə büdrəyir</h3>
-<p>Nyukasl son 5 oyunun 4-nü udub, amma Wissa cəzalıdır. Mançester Siti səfərdə 4 oyundur qələbə qazana bilmir.</p></div></div>
+<div><span class="ntag gold">Primeira Liqa</span><h3>Portu lider kimi çıxır</h3>
+<p>Portu evdə Nasionala qarşı açıq favoritdir, qonaqların şansı az görünür.</p></div></div>
 <div class="news-item"><div class="nicon ni-green">⚽</div>
-<div><span class="ntag green">Premyer Liqa</span><h3>Hall evdə uduzmur, Liverpulda itkilər var</h3>
-<p>Hall evdə hələ məğlub olmayıb, amma bombardiri McBurnie yoxdur. Liverpulda Araujo cəzalıdır.</p></div></div>
+<div><span class="ntag green">Misir Premyer Liqası</span><h3>Əl-Əhli evdə favoritdir</h3>
+<p>Əl-Əhli Əl-İttihadı qəbul edir, qonaqlar az qol buraxsa da ev sahibi üstün görünür.</p></div></div>
 <div class="news-item"><div class="nicon ni-red">🟨🟥</div>
-<div><span class="ntag red">Premyer Liqa</span><h3>Cəzalılar: Ampadu, Wissa, Araujo yoxdur</h3>
-<p>Lidsdə Ampadu, Nyukaslda Wissa, Liverpulda Araujo cəzalıdır.</p></div></div>
+<div><span class="ntag red">İngiltərə</span><h3>National League tam tur oynayır</h3>
+<p>İngiltərədə bu gün National League oyunları Bakı vaxtı ilə 19:00-da başlayır.</p></div></div>
 <div class="news-item"><div class="nicon ni-blue"><span class="flameball"><span class="fl">🔥</span><span class="bl">⚽</span></span></div>
-<div><span class="ntag">İngiltərə</span><h3>İpsviç məşqçisini qovdu</h3>
-<p>İpsviç 10 oyundur qələbə qazana bilmir, Braytona 0-4-dən sonra Gary O'Neil qovuldu.</p></div></div>
+<div><span class="ntag">Premyer Liqa</span><h3>İngiltərə sabah qayıdır</h3>
+<p>29 dekabrda Hall - Lids, Tottenhem - Brayton və Everton - Mançester Siti oyunları olacaq.</p></div></div>
 <h2 class="mt">📊 Nəticələr</h2>
 <div class="info">
 <p><b>23 Dekabr 2026:</b> 20 proqnozdan <b>12-si tutdu ✅</b>, 8-i tutmadı ❌</p>
-<p style="margin-top:10px">24 və 25 dekabrın nəticələri oyunlar bitəndən sonra əlavə olunacaq.</p>
+<p style="margin-top:10px">24, 25, 26 və 27 dekabrın nəticələri oyunlar bitəndən sonra əlavə olunacaq.</p>
 <p style="margin-top:10px">Şəffaflıq üçün uduzan proqnozlar da silinmir, hamısı aşağıda arxivdədir.</p>
 </div>
 <h2 class="mt">🗂️ Keçmiş proqnozlar</h2>
@@ -189,88 +192,91 @@ body.dark .news-main p,body.dark .news-item p{color:#cbd5e1}
 <footer><b>⚽ BOLQOL</b><br><div id="counter">👁️ Baxış sayı yüklənir...</div>
 <a href="terms.html">📜 Şərtlər və qaydalar</a> • <a onclick="showPage('privacy')">🔒 Məxfilik siyasəti</a> • <a href="https://t.me/bolqol" target="_blank">Telegram</a> • <a href="mailto:cafarov2@gmail.com">Email</a><br>
 Proqnozlar analizdir, qazanc zəmanəti deyil.<br>Məsuliyyətli oynayın • 18+</footer>
-  <a class="stickyown" href="https://t.me/bolqol" target="_blank">📣 Telegram-a qoşul</a>
+<a class="stickyown" href="https://t.me/bolqol" target="_blank">📣 Telegram-a qoşul</a>
 <script>
 const months=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
 function fmtDate(d){return d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear();}
 const today=new Date();
 document.getElementById('todayDate').textContent='📅 '+fmtDate(today);
-document.getElementById('gamesDate').textContent=fmtDate(today);
-const countries=[["all","⭐ Hamısı",""],["azerbaijan","Azərbaycan","az"],["turkiye","Türkiyə","tr"],["england","İngiltərə","gb-eng"],["scotland","Şotlandiya","gb-sct"],["spain","İspaniya","es"],["italy","İtaliya","it"],["germany","Almaniya","de"],["france","Fransa","fr"],["netherlands","Hollandiya","nl"],["portugal","Portuqaliya","pt"],["belgium","Belçika","be"]];
+document.getElementById('gamesDate').textContent='28 Dekabr 2026';
+const countries=[["all","⭐ Hamısı",""],["azerbaijan","Azərbaycan","az"],["turkiye","Türkiyə","tr"],["england","İngiltərə","gb-eng"],["scotland","Şotlandiya","gb-sct"],["spain","İspaniya","es"],["italy","İtaliya","it"],["germany","Almaniya","de"],["france","Fransa","fr"],["netherlands","Hollandiya","nl"],["portugal","Portuqaliya","pt"],["belgium","Belçika","be"],["egypt","Misir","eg"]];
 document.getElementById('countries').innerHTML=countries.map((c,i)=>'<button class="'+(i==0?'active':'')+'" onclick="filterGames(\''+c[0]+'\',this)">'+(c[2]?'<img class="flag" src="https://flagcdn.com/w40/'+c[2]+'.png" alt="">':'')+c[1]+'</button>').join('');
 const R=[
-["england","gb-eng","İngiltərə Premyer Liqası","16:30",16,"Aston Villa","Lids Yunayted",2.16,3.31,3.06,1.79,1.75],
-["england","gb-eng","İngiltərə Premyer Liqası","19:00",19,"Tottenhem","Bornmut",2.24,3.36,2.88,1.91,1.65],
-["england","gb-eng","İngiltərə Premyer Liqası","19:00",19,"Fulhem","Brayton",3.77,3.48,1.86,1.84,1.70],
-["england","gb-eng","İngiltərə Premyer Liqası","19:00",19,"Everton","Sanderlend",1.85,3.28,4.09,1.57,2.01],
-["england","gb-eng","İngiltərə Premyer Liqası","19:00",19,"İpsviç Taun","Brentford",4.33,3.94,1.65,2.18,1.49],
-["england","gb-eng","İngiltərə Premyer Liqası","21:30",21,"Hall Siti","Liverpul",5.31,4.34,1.49,2.19,1.49],
-["england","gb-eng","İngiltərə Premyer Liqası","00:00",0,"Nyukasl Yunayted","Mançester Siti",3.55,3.74,1.84,2.26,1.45],
-["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Stok Siti","Rekshem",2.17,2.95,3.30,1.40,2.35],
-["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Kuinz Park Reyncer","Bristol Siti",1.60,3.82,4.63,1.99,1.56],
-["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Vest Hem","Norviç Siti",1.68,3.81,4.10,2.13,1.49],
-["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Vulverhempton","Suonsi Siti",1.50,4.11,5.27,2.02,1.55],
-["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Portsmut","Votford",1.90,3.26,3.74,1.61,1.92],
-["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Blekbör Rovers","Birmingem Siti",3.29,3.32,2.01,1.85,1.67],
-["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Preston Nort End","Derbi Kaunti",2.36,3.18,2.74,1.71,1.79],
-["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Çarlton Atletik","Sauthempton",3.50,3.51,1.89,1.97,1.58],
-["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Kardiff Siti","Milluoll",2.03,3.64,2.98,2.52,1.34],
-["england","gb-eng","İngiltərə Çempionşip","19:00",19,"Linkoln Siti","Vest Bromviç Albion",3.71,3.20,1.92,1.55,2.02],
-["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Donkeyster Rovers","Viqan Atletik",2.08,3.29,3.05,1.86,1.66],
-["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Milton Keynes Dons","Leyton Orient",1.80,3.48,3.72,1.94,1.60],
-["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Barton Albion","Şeffild Uensdey",3.22,3.34,1.99,1.96,1.58],
-["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Stiveneyc","Redinq",3.18,3.31,2.01,1.79,1.71],
-["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Haddersfild Taun","Blekpul",1.31,4.93,6.73,2.34,1.40],
-["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Bredford Siti","FK Stokport Kaunti",3.06,3.25,2.10,1.79,1.72],
-["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Oksford Yunayted","Plimut Arqayl",1.86,3.45,3.51,2.01,1.55],
-["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Mansfild Taun","Barnsli",1.94,3.55,3.15,2.24,1.44],
-["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Luton Taun","Bromli",1.20,5.98,9.05,2.67,1.31],
-["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Piterboro Yunayted","Vikombe Vonderers",2.51,3.49,2.34,2.19,1.46],
-["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Notts Kaunti","Kembric Yunayted",1.84,3.30,3.77,1.57,1.98],
-["england","gb-eng","İngiltərə Liqa Bir","19:00",19,"Lester Siti","AFK Vimbledon",1.25,5.46,7.93,2.52,1.34],
-["england","gb-eng","İngiltərə Liqa İki","19:00",19,"FK Çesterfild","Northemton Taun",1.52,3.90,5.01,1.91,1.61]
+["portugal","pt","Portuqaliya Primeira Liqa","22:00",22,"Maritimo","Braqa",5.05,3.76,1.64,1.90,1.90],
+["portugal","pt","Portuqaliya Primeira Liqa","22:45",22,"Jil Visente","Arouka",2.06,3.28,3.56,1.65,2.15],
+["portugal","pt","Portuqaliya Primeira Liqa","00:45",0,"Portu","Nasional",1.08,10.33,23.62,3.10,1.34],
+["egypt","eg","Misir Premyer Liqası","22:00",22,"Əl-Əhli","Əl-İttihad",1.38,4.18,7.99,1.88,1.91],
+["egypt","eg","Misir Premyer Liqası","19:00",19,"Əl-Quna","Qəzl Əl-Məhəllə",3.01,2.69,2.56,1.42,2.88],
+["egypt","eg","Misir Premyer Liqası","19:00",19,"Əl-Mukavlun","Abu Kir",2.15,2.68,3.99,1.70,2.05],
+["egypt","eg","Misir Premyer Liqası","22:00",22,"Olimpik Əl-Qəna","Petrojet",2.56,2.94,2.77,1.85,1.90],
+["england","gb-eng","İngiltərə National League","19:00",19,"Karlisl Yunayted","Hartlpul Yunayted",1.95,3.30,3.40,1.85,1.85],
+["england","gb-eng","İngiltərə National League","19:00",19,"Halifaks Taun","Skantorpe Yunayted",2.10,3.25,3.10,1.80,1.90],
+["england","gb-eng","İngiltərə National League","19:00",19,"Hornçerç","Borem Vud",2.80,3.30,2.25,1.75,1.95],
+["england","gb-eng","İngiltərə National League","19:00",19,"Altrinqem","Barrou",2.35,3.25,2.75,1.80,1.90],
+["england","gb-eng","İngiltərə National League","19:00",19,"Fayld","Qeytshed",2.20,3.30,2.90,1.75,1.95],
+["england","gb-eng","İngiltərə National League","19:00",19,"Sutton Yunayted","Sautend Yunayted",2.90,3.25,2.20,1.85,1.85],
+["england","gb-eng","İngiltərə National League","19:00",19,"Vokinq","Yovil Taun",2.15,3.25,3.05,1.70,2.00],
+["england","gb-eng","İngiltərə National League","19:00",19,"Vortinq","Oldershot Taun",1.85,3.45,3.60,1.65,2.10],
+["england","gb-eng","İngiltərə National League","19:00",19,"Tamvort","Kidderminster",2.45,3.25,2.60,1.80,1.90]
 ];
 const DETAIL={
-"Aston Villa":"Villa səfərdə Çelsini 2-0 udub və 12 oyundur məğlub olmur. Lidsdə kapitan Ampadu cəzalıdır.",
-"Tottenhem":"Hər iki komanda böhrandadır, qələbəyə ehtiyacı var, oyun açıq keçməlidir.",
-"Fulhem":"Brayton İpsviçi 4-0 udub, Fulhem oktyabrdan bəri liqada qələbə qazana bilmir.",
-"Everton":"Sanderlenddə Brobbey və Xhaka yoxdur, Evertonun da hücumu zəifdir.",
-"İpsviç Taun":"İpsviç 10 oyundur qələbə qazana bilmir, məşqçisi qovulub.",
-"Hall Siti":"Hall evdə məğlub olmayıb, amma bombardiri McBurnie yoxdur. Liverpulda Araujo cəzalıdır.",
-"Nyukasl Yunayted":"Nyukasl son 5 oyunun 4-nü udub, Siti səfərdə 4 oyundur qələbə qazana bilmir. Wissa cəzalıdır."
+"Maritimo":"Braqa səfərdə favoritdir, amma Maritimo evdə asan təslim olmur.",
+"Jil Visente":"Güclər yaxındır, ev sahibi bir qədər üstün görünür.",
+"Portu":"Portu liqanın lideridir və evdə çox güclüdür.",
+"Əl-Əhli":"Əl-Əhli evdə favoritdir, rəqib isə az qol buraxır."
 };
+</script>
+<script>
 function makePick(g){
 const home=g[5],away=g[6],o1=g[7],o2=g[9],under=g[10],over=g[11];
 const fav=o1<=o2?home:away,favOdds=Math.min(o1,o2),dog=fav===home?away:home;
 let pick,alt,conf,score;
-if(home==="Tottenhem"){pick="2.5 qol üst";alt="Hər iki komanda qol vurar";conf=70;score="2-2";}
-else if(home==="Everton"){pick="2.5 qol alt";alt="Everton qalib gəlir";conf=71;score="1-0";}
-else if(home==="Nyukasl Yunayted"){pick="2.5 qol üst";alt="Hər iki komanda qol vurar";conf=74;score="2-2";}
-else if(favOdds<=1.85){pick=fav+" qalib gəlir";alt=over<=1.60?"2.5 qol üst":fav+" uduzmaz";conf=Math.round(Math.min(88,Math.max(66,100/favOdds-4)));score=fav===home?"2-1":"1-2";}
+if(favOdds<=1.85){pick=fav+" qalib gəlir";alt=over<=1.60?"2.5 qol üst":fav+" uduzmaz";conf=Math.round(Math.min(88,Math.max(66,100/favOdds-4)));score=fav===home?"2-1":"1-2";}
 else if(over<=1.55){pick="2.5 qol üst";alt="Hər iki komanda qol vurar";conf=70;score="2-2";}
 else if(under<=1.65){pick="2.5 qol alt";alt="Heç-heçə";conf=69;score="1-1";}
 else{pick=fav+" uduzmaz";alt=over<under?"2.5 qol üst":"2.5 qol alt";conf=66;score="1-1";}
 return{pick,alt,conf,score,fav,favOdds,dog};
 }
 const note='<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>';
-const tgIcon='<svg viewBox="0 0 24 24"><path d="M21.9 4.4c.2-1-.6-1.8-1.6-1.4L2.7 9.6c-.9.4-.9 1.7.1 2l4.4 1.4 1.7 5.3c.3.8 1.3 1 1.9.4l2.4-2.3 4.5 3.3c.8.6 2 .2 2.2-.8l2-14.5zM8.4 12.3l9.5-6c.2-.1.4.2.2.3l-8 7.3-.3 3-1.4-4.6z"/></svg>';
-const waIcon='<svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2"/></svg>';
-const gameDate=today.getDate()+'.'+String(today.getMonth()+1).padStart(2,'0');
-document.getElementById('games').innerHTML=R.map((g,i)=>{
+</script>
+<script>
+const box=document.getElementById('games');
+R.forEach(function(g,i){
 const p=makePick(g);
 const scene=DETAIL[g[5]]||(p.favOdds<=1.85?p.fav+" favoritdir və oyunu nəzarətdə saxlamağa çalışacaq. "+p.dog+" əks-hücumdan qol axtaracaq.":"Güclər yaxındır, "+g[5]+" ev üstünlüyündən istifadə etməyə çalışacaq.");
-const shareText=encodeURIComponent('⚽ '+g[5]+' - '+g[6]+'\nSeçim: '+p.pick+'\nBOLQOL: https://bolqol.az');
-const share='<div class="share"><a class="tg" target="_blank" href="https://t.me/share/url?url=https://bolqol.az&text='+shareText+'">'+tgIcon+'</a><a class="wa" target="_blank" href="https://wa.me/?text='+shareText+'">'+waIcon+'</a><a class="ch" target="_blank" href="https://whatsapp.com/channel/0029VbEaQBA0QeajmBqeIT01">📣</a><button class="img" onclick="event.preventDefault();event.stopPropagation();shareMatchImage(this.closest(\'.card\'))">📸</button></div>';
-const ad=(i===9)?'<a class="ownad tg" href="https://t.me/bolqol" target="_blank"><b>📣 Telegram kanalımız</b><span>Seçimləri qaçırmamaq üçün qoşul →</span></a>':(i===19)?'<a class="ownad sell" href="mailto:cafarov2@gmail.com"><b>📢 Burada reklamınız ola bilər</b><span>Əlaqə: cafarov2@gmail.com</span></a>':'';return ad+ '<details class="card'+(i<7?' main-game':'')+'" data-cat="'+g[0]+'" data-time="'+g[4]+'" data-conf="'+p.conf+'"><summary>'
-+'<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/'+g[1]+'.png" alt="">'+g[2]+'</span><span class="time">'+gameDate+' • '+g[3]+'</span></div>'
+const d=document.createElement('details');
+d.className='card'+(i<4?' main-game':'');
+d.dataset.cat=g[0];d.dataset.time=g[4];d.dataset.conf=p.conf;
+d.innerHTML='<summary>'
++'<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/'+g[1]+'.png" alt="">'+g[2]+'</span><span class="time">28.12 • '+g[3]+'</span></div>'
 +'<div class="teams"><span class="num">'+(i+1)+'</span>'+g[5]+' - '+g[6]+'</div>'
-+'<div class="pick">Seçim: <b>'+p.pick+'</b></div><div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>'
++'<div class="pick">Seçim: <b>'+p.pick+'</b></div>'
++'<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>'
 +'<div class="body"><p><b>Oyunun mənzərəsi:</b> '+scene+'</p>'
 +'<p><b>Forma və statistika:</b> Əmsallar '+g[5]+' üçün '+g[7].toFixed(2)+', heç-heçə üçün '+g[8].toFixed(2)+', '+g[6]+' üçün '+g[9].toFixed(2)+' göstərir.</p>'
 +'<p><b>Açar amil:</b> İlk qol oyunun planını dəyişəcək.</p>'
 +'<p><b>Risk:</b> Rotasiya və erkən qol ssenarini dəyişə bilər.</p>'
-+'<p class="alt"><b>Alternativ:</b> '+p.alt+' • <b>Hesab təxmini:</b> '+p.score+'</p>'+share+note+'</div></details>';
-}).join('');
++'<p class="alt"><b>Alternativ:</b> '+p.alt+' • <b>Hesab təxmini:</b> '+p.score+'</p>'
++'<div class="share" data-t="'+g[5]+' - '+g[6]+'" data-p="'+p.pick+'"></div>'+note+'</div>';
+box.appendChild(d);
+if(i===7){const a=document.createElement('a');a.className='ownad tg';a.href='https://t.me/bolqol';a.target='_blank';a.innerHTML='<b>📣 Telegram kanalımız</b><span>Seçimləri qaçırmamaq üçün qoşul →</span>';box.appendChild(a);}
+});
+</script>
+<script>
+document.querySelectorAll('.share').forEach(function(el){
+const txt='⚽ '+el.dataset.t+'\nSeçim: '+el.dataset.p+'\nBOLQOL: https://bolqol.az';
+const b1=document.createElement('button');
+b1.className='tg';b1.textContent='✈️';b1.title='Paylaş';
+b1.onclick=function(e){e.preventDefault();e.stopPropagation();
+if(navigator.share){navigator.share({title:'BOLQOL',text:txt});}
+else{navigator.clipboard.writeText(txt);alert('Kopyalandı');}};
+const b2=document.createElement('button');
+b2.className='img';b2.textContent='📸';b2.title='Şəkil kimi paylaş';
+b2.onclick=function(e){e.preventDefault();e.stopPropagation();shareMatchImage(el.closest('.card'));};
+el.appendChild(b1);el.appendChild(b2);
+});
+</script>
+<script>
 let currentCat='all',currentTime='all',onlyRisk=false,onlyFav=false,favs=[];
 try{favs=JSON.parse(localStorage.getItem('bolqolFavs')||'[]');}catch(e){}
 if(localStorage.getItem('bolqolDark')==='1')document.body.classList.add('dark');
@@ -295,6 +301,8 @@ function filterGames(cat,btn){showHome();currentCat=cat;document.querySelectorAl
 function setTime(t,btn){currentTime=t;btn.parentNode.querySelectorAll('button').forEach(b=>{if(b.id!=='riskBtn'&&b.id!=='favBtn')b.classList.remove('active');});btn.classList.add('active');applyFilters();}
 function toggleRisk(btn){onlyRisk=!onlyRisk;btn.classList.toggle('active',onlyRisk);applyFilters();}
 function toggleFav(btn){onlyFav=!onlyFav;btn.classList.toggle('active',onlyFav);applyFilters();}
+</script>
+<script>
 function applyFilters(){
 const q=document.getElementById('search').value.toLowerCase().trim();let visible=0;
 cards.forEach(card=>{
@@ -314,13 +322,18 @@ if(mode==='time')sorted.sort((a,b)=>a.dataset.time-b.dataset.time);
 if(mode==='default')sorted.sort((a,b)=>a.dataset.idx-b.dataset.idx);
 sorted.forEach(c=>box.appendChild(c));
 }
+</script>
+<script>
 function wrapText(ctx,text,x,y,maxWidth,lineHeight){
 const words=String(text).split(' ');let line='',lines=[];
 words.forEach(w=>{const test=line?line+' '+w:w;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=w;}else line=test;});
 if(line)lines.push(line);lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineHeight));return lines.length;
 }
 function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
-async function shareMatchImage(card){
+</script>
+<script>
+let imgData=null;
+function drawMatchImage(card){
 const league=card.querySelector('.league').textContent.trim();
 const time=card.querySelector('.time').textContent.trim();
 const teams=card.querySelector('.teams').textContent.replace(/^\d+/,'').trim();
@@ -343,6 +356,13 @@ ctx.fillStyle='#0a2a5e';ctx.font='900 54px Arial';wrapText(ctx,away,540,700,880,
 ctx.fillStyle='#f59e0b';roundRect(ctx,110,830,860,130,28);ctx.fill();
 ctx.fillStyle='#0a2a5e';ctx.font='900 42px Arial';wrapText(ctx,'Seçim: '+pick,540,910,800,50);
 ctx.fillStyle='#fff';ctx.font='bold 32px Arial';ctx.fillText('bolqol.az  •  t.me/bolqol',540,1030);
+imgData={canvas,home,away,teams,pick};
+}
+</script>
+<script>
+async function shareMatchImage(card){
+drawMatchImage(card);
+const canvas=imgData.canvas,home=imgData.home,away=imgData.away,teams=imgData.teams,pick=imgData.pick;
 canvas.toBlob(async blob=>{
 const file=new File([blob],'BOLQOL-'+home+'-'+away+'.png',{type:'image/png'});
 if(navigator.canShare&&navigator.canShare({files:[file]})){
