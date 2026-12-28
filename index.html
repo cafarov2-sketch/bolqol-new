@@ -212,6 +212,10 @@ function fmtDate(d){return d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYea
 const today=new Date();
 document.getElementById('todayDate').textContent='📅 '+fmtDate(today);
 document.getElementById('gamesDate').textContent='29 Dekabr 2026';
+  const gamesDay=new Date(2026,11,29);
+const nowDay=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+document.getElementById('gamesTitle').textContent=nowDay.getTime()===gamesDay.getTime()?'Bugünün oyunları':nowDay<gamesDay?'Sabahın oyunları':'Keçmiş oyunlar';
+document.querySelector('.live').innerHTML='<span class="dot"></span> '+(nowDay.getTime()===gamesDay.getTime()?'BUGÜNÜN 16 OYUNU HAZIRDIR':'SABAHIN 16 OYUNU HAZIRDIR');
   document.getElementById('gamesDate').textContent='29 Dekabr 2026';
 const countries=[["all","⭐ Hamısı",""],["azerbaijan","Azərbaycan","az"],["turkiye","Türkiyə","tr"],["england","İngiltərə","gb-eng"],["scotland","Şotlandiya","gb-sct"],["spain","İspaniya","es"],["italy","İtaliya","it"],["germany","Almaniya","de"],["france","Fransa","fr"],["netherlands","Hollandiya","nl"],["portugal","Portuqaliya","pt"],["belgium","Belçika","be"],["egypt","Misir","eg"]];
 document.getElementById('countries').innerHTML=countries.map((c,i)=>'<button class="'+(i==0?'active':'')+'" onclick="filterGames(\''+c[0]+'\',this)">'+(c[2]?'<img class="flag" src="https://flagcdn.com/w40/'+c[2]+'.png" alt="">':'')+c[1]+'</button>').join('');
