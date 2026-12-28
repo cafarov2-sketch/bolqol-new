@@ -150,7 +150,7 @@ body.dark::before,body.dark::after{opacity:.10}
 <button id="riskBtn" onclick="toggleRisk(this)">🛡️ Yalnız aşağı risk</button>
 <button id="favBtn" onclick="toggleFav(this)">❤️ Sevimlilər</button>
 </div></div>
-<h2>⭐ Sabahın oyunları: <span id="gamesDate"></span></h2>
+<h2>⭐ <span id="gamesTitle">Sabahın oyunları</span>:: <span id="gamesDate"></span></h2>
 <div id="games"></div>
 <div class="empty" id="empty">Axtarışa uyğun oyun tapılmadı.</div>
 <h2 class="mt">📰 İdman xəbərləri</h2>
@@ -212,6 +212,7 @@ function fmtDate(d){return d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYea
 const today=new Date();
 document.getElementById('todayDate').textContent='📅 '+fmtDate(today);
 document.getElementById('gamesDate').textContent='29 Dekabr 2026';
+  document.getElementById('gamesDate').textContent='29 Dekabr 2026';
 const countries=[["all","⭐ Hamısı",""],["azerbaijan","Azərbaycan","az"],["turkiye","Türkiyə","tr"],["england","İngiltərə","gb-eng"],["scotland","Şotlandiya","gb-sct"],["spain","İspaniya","es"],["italy","İtaliya","it"],["germany","Almaniya","de"],["france","Fransa","fr"],["netherlands","Hollandiya","nl"],["portugal","Portuqaliya","pt"],["belgium","Belçika","be"],["egypt","Misir","eg"]];
 document.getElementById('countries').innerHTML=countries.map((c,i)=>'<button class="'+(i==0?'active':'')+'" onclick="filterGames(\''+c[0]+'\',this)">'+(c[2]?'<img class="flag" src="https://flagcdn.com/w40/'+c[2]+'.png" alt="">':'')+c[1]+'</button>').join('');
 const R=[
