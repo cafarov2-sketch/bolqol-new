@@ -137,17 +137,17 @@ body.dark::before,body.dark::after{opacity:.10}
 <div class="krow"><span class="game">Everton - Mançester Siti</span><br><span class="pick2">Seçim: Mançester Siti qalib gəlir</span></div>
 <div class="krow"><span class="game">Benfika - Sportinq</span><br><span class="pick2">Seçim: Benfika qalib gəlir</span></div>
 <div class="krow"><span class="game">Reksem - Blekbern</span><br><span class="pick2">Seçim: Reksem qalib gəlir</span></div>
-<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div></div>
+<div class="note">Qeyd: BOLQOL məlumatlandırıcı futbol təhlilidir. Nəticəyə zəmanət verilmir.</div></div>
 <a class="ownad tg" href="https://t.me/bolqol" target="_blank"><b>📣 BOLQOL Telegram-da</b><span>Hər gün seçimlər ilk orada çıxır. Qoşul →</span></a>
 <div class="toolbar">
 <input id="search" type="text" placeholder="🔍 Komanda axtar... məsələn Benfika" oninput="applyFilters()">
-<select id="sort" onchange="sortCards()"><option value="default">Sıralama: əsas oyunlar əvvəl</option><option value="conf">Əminliyə görə</option><option value="time">Vaxta görə</option></select>
+<select id="sort" onchange="sortCards()"><option value="default">Sıralama: əsas oyunlar əvvəl</option><option value="time">Vaxta görə</option></select>
 <div class="timebtns">
 <button class="active" onclick="setTime('all',this)">Hamısı</button>
 <button onclick="setTime('day',this)">🌤️ Gündüz</button>
 <button onclick="setTime('evening',this)">🌆 Axşam 18:00+</button>
 <button onclick="setTime('night',this)">🌙 Gecə 22:00+</button>
-<button id="riskBtn" onclick="toggleRisk(this)">🛡️ Yalnız aşağı risk</button>
+
 <button id="favBtn" onclick="toggleFav(this)">❤️ Sevimlilər</button>
 </div></div>
 <h2>⭐ <span id="gamesTitle">Sabahın oyunları</span>: <span id="gamesDate"></span></h2>
@@ -220,22 +220,22 @@ document.querySelector('.live').innerHTML='<span class="dot"></span> '+(nowDay.g
 const countries=[["all","⭐ Hamısı",""],["azerbaijan","Azərbaycan","az"],["turkiye","Türkiyə","tr"],["england","İngiltərə","gb-eng"],["scotland","Şotlandiya","gb-sct"],["spain","İspaniya","es"],["italy","İtaliya","it"],["germany","Almaniya","de"],["france","Fransa","fr"],["netherlands","Hollandiya","nl"],["portugal","Portuqaliya","pt"],["belgium","Belçika","be"],["egypt","Misir","eg"]];
 document.getElementById('countries').innerHTML=countries.map((c,i)=>'<button class="'+(i==0?'active':'')+'" onclick="filterGames(\''+c[0]+'\',this)">'+(c[2]?'<img class="flag" src="https://flagcdn.com/w40/'+c[2]+'.png" alt="">':'')+c[1]+'</button>').join('');
 const R=[
-["england","gb-eng","İngiltərə Premyer Liqa","23:30",23,"Hull Siti","Lids Yunayted",4.33,3.50,1.83,1.90,1.90],
-["england","gb-eng","İngiltərə Premyer Liqa","23:30",23,"Tottenhem","Brayton",2.88,3.30,2.50,2.05,1.75],
-["england","gb-eng","İngiltərə Premyer Liqa","00:15",0,"Everton","Mançester Siti",5.00,4.20,1.62,2.00,1.80],
-["portugal","pt","Portuqaliya Primeira Liqa","00:45",0,"Benfika","Sportinq",1.73,4.00,4.40,2.05,1.75],
-["portugal","pt","Portuqaliya Primeira Liqa","22:45",22,"Kaza Pia","Famalikao",3.00,3.28,2.31,1.80,1.95],
-["england","gb-eng","İngiltərə Çempionşip","22:00",22,"Reksem","Blekbern",1.77,3.54,4.55,1.85,1.90],
-["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Midlsbro","Bolton",1.35,4.60,8.00,1.95,1.80],
-["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Norviç Siti","Çarlton",1.48,4.00,6.00,1.85,1.90],
-["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Vest Bromviç","Preston",1.37,4.50,7.50,1.90,1.85],
-["england","gb-eng","İngiltərə Çempionşip","00:00",0,"Birminhem Siti","Kardiff Siti",1.81,3.50,4.20,1.90,1.85],
-["england","gb-eng","İngiltərə Çempionşip","00:15",0,"Sauthempton","Vest Hem",2.58,3.67,2.41,1.95,1.80],
-["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Uotford","Vulverhempton",5.50,3.80,1.51,2.00,1.75],
-["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Derbi Kaunti","Şeffild Yunayted",3.19,3.31,2.18,1.85,1.90],
-["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Bristol Siti","Stok Siti",3.04,3.27,2.28,1.80,1.95],
-["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Börnli","Linkoln Siti",2.22,3.32,3.11,1.75,2.00],
-["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Milluoll","Portsmut",1.95,3.30,3.80,1.70,2.05]
+["england","gb-eng","İngiltərə Premyer Liqa","23:30",23,"Hull Siti","Lids Yunayted"],
+["england","gb-eng","İngiltərə Premyer Liqa","23:30",23,"Tottenhem","Brayton"],
+["england","gb-eng","İngiltərə Premyer Liqa","00:15",0,"Everton","Mançester Siti"],
+["portugal","pt","Portuqaliya Primeira Liqa","00:45",0,"Benfika","Sportinq"],
+["portugal","pt","Portuqaliya Primeira Liqa","22:45",22,"Kaza Pia","Famalikao"],
+["england","gb-eng","İngiltərə Çempionşip","22:00",22,"Reksem","Blekbern"],
+["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Midlsbro","Bolton"],
+["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Norviç Siti","Çarlton"],
+["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Vest Bromviç","Preston"],
+["england","gb-eng","İngiltərə Çempionşip","00:00",0,"Birminhem Siti","Kardiff Siti"],
+["england","gb-eng","İngiltərə Çempionşip","00:15",0,"Sauthempton","Vest Hem"],
+["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Uotford","Vulverhempton"],
+["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Derbi Kaunti","Şeffild Yunayted"],
+["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Bristol Siti","Stok Siti"],
+["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Börnli","Linkoln Siti"],
+["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Milluoll","Portsmut"]
 ];
 const DETAIL={
 "Hull Siti":"Lids favoritdir, amma Hull evdə çətin rəqibdir.",
@@ -248,14 +248,7 @@ const DETAIL={
 </script>
 <script>
 function makePick(g){
-const home=g[5],away=g[6],o1=g[7],o2=g[9],under=g[10],over=g[11];
-const fav=o1<=o2?home:away,favOdds=Math.min(o1,o2),dog=fav===home?away:home;
-let pick,alt,conf,score;
-if(favOdds<=1.85){pick=fav+" qalib gəlir";alt=over<=1.60?"2.5 qol üst":fav+" uduzmaz";conf=Math.round(Math.min(88,Math.max(66,100/favOdds-4)));score=fav===home?"2-1":"1-2";}
-else if(over<=1.55){pick="2.5 qol üst";alt="Hər iki komanda qol vurar";conf=70;score="2-2";}
-else if(under<=1.65){pick="2.5 qol alt";alt="Heç-heçə";conf=69;score="1-1";}
-else{pick=fav+" uduzmaz";alt=over<under?"2.5 qol üst":"2.5 qol alt";conf=66;score="1-1";}
-return{pick,alt,conf,score,fav,favOdds,dog};
+  return {pick:"Təsdiqlənmiş statistika gözlənilir",alt:"",conf:null,score:"",fav:"",dog:""};
 }
 const note='<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təhlilidir; mərc qəbulu və operator reklamı deyil, nəticəyə zəmanət verilmir (18+).</div>';
 </script>
@@ -263,20 +256,19 @@ const note='<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təh
 const box=document.getElementById('games');
 R.forEach(function(g,i){
 const p=makePick(g);
-const scene=DETAIL[g[5]]||(p.favOdds<=1.85?p.fav+" favoritdir və oyunu nəzarətdə saxlamağa çalışacaq. "+p.dog+" əks-hücumdan qol axtaracaq.":"Güclər yaxındır, "+g[5]+" ev üstünlüyündən istifadə etməyə çalışacaq.");
+const scene=DETAIL[g[5]]||"Komandaların yoxlanılmış son forma və oyun statistikası əldə edildikdə təhlil yenilənəcək.";
 const d=document.createElement('details');
 d.className='card'+(i<4?' main-game':'');
-d.dataset.cat=g[0];d.dataset.time=g[4];d.dataset.conf=p.conf;
+d.dataset.cat=g[0];d.dataset.time=g[4];
 d.innerHTML='<summary>'
 +'<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/'+g[1]+'.png" alt="">'+g[2]+'</span><span class="time">29.12 • '+g[3]+'</span></div>'
 +'<div class="teams"><span class="num">'+(i+1)+'</span>'+g[5]+' - '+g[6]+'</div>'
 +'<div class="pick">Seçim: <b>'+p.pick+'</b></div>'
 +'<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>'
 +'<div class="body"><p><b>Oyunun mənzərəsi:</b> '+scene+'</p>'
-+'<p><b>Forma və statistika:</b> Əmsallar '+g[5]+' üçün '+g[7].toFixed(2)+', heç-heçə üçün '+g[8].toFixed(2)+', '+g[6]+' üçün '+g[9].toFixed(2)+' göstərir.</p>'
-+'<p><b>Açar amil:</b> İlk qol oyunun planını dəyişəcək.</p>'
-+'<p><b>Risk:</b> Rotasiya və erkən qol ssenarini dəyişə bilər.</p>'
-+'<p class="alt"><b>Alternativ:</b> '+p.alt+' • <b>Hesab təxmini:</b> '+p.score+'</p>'
++'<p><b>Forma və statistika:</b> Bu oyun üçün təsdiqlənmiş son forma, ev/səfər göstəriciləri və qarşılıqlı oyun statistikası hazırda mövcud deyil.</p>'
++'<p><b>Açar amil:</b> Komandaların təsdiqlənmiş heyəti və son oyun göstəriciləri təhlil üçün vacibdir.</p>'
++'<p><b>Qeyd:</b> Etibarlı statistik məlumat olmadan əminlik faizi, alternativ seçim və hesab proqnozu göstərilmir.</p>'
 +'<div class="share" data-t="'+g[5]+' - '+g[6]+'" data-p="'+p.pick+'"></div>'+note+'</div>';
 box.appendChild(d);
 if(i===7){const a=document.createElement('a');a.className='ownad tg';a.href='https://t.me/bolqol';a.target='_blank';a.innerHTML='<b>📣 Telegram kanalımız</b><span>Seçimləri qaçırmamaq üçün qoşul →</span>';box.appendChild(a);}
@@ -306,11 +298,7 @@ if(localStorage.getItem('bolqolDark')==='1')document.body.classList.add('dark');
 if(window.innerWidth<=760)document.querySelectorAll('.side').forEach(d=>d.removeAttribute('open'));
 const cards=[...document.querySelectorAll('#games .card')];
 cards.forEach((card,i)=>{
-card.dataset.idx=i;const conf=parseInt(card.dataset.conf);
-const risk=conf>=75?'Aşağı risk':conf>=65?'Orta risk':'Yüksək risk';
-const div=document.createElement('div');div.className='conf';
-div.innerHTML='Əminlik: '+conf+'% • '+risk+'<div class="confbar"><div style="width:'+conf+'%"></div></div>';
-card.querySelector('.pick').after(div);
+ card.dataset.idx=i;
 const btn=document.createElement('button');btn.className='favbtn';btn.textContent=favs.includes(i)?'❤️':'🤍';
 btn.onclick=function(e){e.preventDefault();e.stopPropagation();
 if(favs.includes(i)){favs=favs.filter(x=>x!==i);btn.textContent='🤍';}else{favs.push(i);btn.textContent='❤️';}
@@ -340,7 +328,7 @@ document.getElementById('empty').style.display=visible?'none':'block';
 }
 function sortCards(){
 const mode=document.getElementById('sort').value,box=document.getElementById('games');let sorted=[...cards];
-if(mode==='conf')sorted.sort((a,b)=>b.dataset.conf-a.dataset.conf);
+
 if(mode==='time')sorted.sort((a,b)=>a.dataset.time-b.dataset.time);
 if(mode==='default')sorted.sort((a,b)=>a.dataset.idx-b.dataset.idx);
 sorted.forEach(c=>box.appendChild(c));
