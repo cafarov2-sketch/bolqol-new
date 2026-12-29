@@ -194,7 +194,7 @@ document.getElementById('gamesDate').textContent=fmtDate(gamesDay);
 document.getElementById('gamesTitle').textContent='Bugünün oyunları';
 document.querySelector('.live').innerHTML='<span class="dot"></span> BUGÜNÜN FUTBOL OYUNLARI';
 const countries=[["all","⭐ Hamısı",""],["azerbaijan","Azərbaycan","az"],["turkiye","Türkiyə","tr"],["england","İngiltərə","gb-eng"],["scotland","Şotlandiya","gb-sct"],["spain","İspaniya","es"],["italy","İtaliya","it"],["germany","Almaniya","de"],["france","Fransa","fr"],["netherlands","Hollandiya","nl"],["portugal","Portuqaliya","pt"],["belgium","Belçika","be"],["egypt","Misir","eg"]];
-document.getElementById('countries').innerHTML=countries.map((c,i)=>'<button class="'+(i===0?'active':'')+'" onclick="filterGames(\\''+c[0]+'\\',this)">'+(c[2]?'<img class="flag" src="https://flagcdn.com/w40/'+c[2]+'.png" alt="">':'')+c[1]+'</button>').join('');
+document.getElementById('countries').innerHTML=countries.map((c,i)=>'<button class="'+(i===0?'active':'')+'" onclick="filterGames(\''+c[0]+'\',this)">'+(c[2]?'<img class="flag" src="https://flagcdn.com/w40/'+c[2]+'.png" alt="">':'')+c[1]+'</button>').join('');
 const R=[];
 const DETAIL={};
 </script>
@@ -228,7 +228,7 @@ function flagCode(cat){return ({azerbaijan:'az',turkiye:'tr',england:'gb-eng',sc
 function clockOf(date){return new Date(date).toLocaleTimeString('az-AZ',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Baku'});}
 function fixtureStatus(match){
  const s=String(match.fixture?.status?.short||'NS').toUpperCase();
- return ({NS:'Başlamayıb',LIVE:'CANLI',1H:'CANLI',2H:'CANLI',HT:'Fasilə',FT:'Bitib',PST:'Təxirə salınıb',CANC:'Ləğv edilib'})[s]||'Başlamayıb';
+ return ({NS:'Başlamayıb',LIVE:'CANLI','1H':'CANLI','2H':'CANLI',HT:'Fasilə',FT:'Bitib',PST:'Təxirə salınıb',CANC:'Ləğv edilib'})[s]||'Başlamayıb';
 }
 function renderFixtureCards(fixtures){
  box.innerHTML='';
