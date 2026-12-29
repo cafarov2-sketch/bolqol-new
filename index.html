@@ -301,9 +301,25 @@ window.bolqolFixturesReady=(async()=>{
   }catch(primaryError){
    console.warn('BOLQOL əsas oyun mənbəyi:',primaryError.message);
   }
-  // Əsas mənbə boş və ya xətalıdırsa, tarix üzrə alternativ endpoint-ləri yoxla.
-  if(data.length===0){
-   // Əsas endpoint boş qayıdarsa, yalnız 3 ayrı günü deyil, bütün yaxın 8 günü yoxla.
+  // Yalnız massivdə məlumat olmasına yox, bu gün və yaxın 7 gün üçün
+  // göstərilə bilən real oyunların olmasına bax. Köhnə/keçmiş oyunlar
+  // əsas cavabda qalıbsa, alternativ tarix sorğularını yenə işə sal.
+  const hasVisibleUpcoming = rows => {
+   const todayKey=localDate(new Date());
+   const [yy,mm,dd]=todayKey.split('-').map(Number);
+   const endKey=new Date(Date.UTC(yy,mm-1,dd+7)).toISOString().slice(0,10);
+   return Array.isArray(rows) && rows.some(m=>{
+    if(!m?.fixture?.date || !m?.teams?.home?.name || !m?.teams?.away?.name) return false;
+    const parsed=new Date(m.fixture.date);
+    if(Number.isNaN(parsed.getTime())) return false;
+    const day=localDate(parsed);
+    return day>=todayKey && day<=endKey;
+   });
+  };
+  // Əsas mənbə boş, xətalı və ya yalnız keçmiş/yararsız oyunlar qaytarıbsa,
+  // tarix üzrə alternativ endpoint-ləri yoxla.
+  if(!hasVisibleUpcoming(data)){
+   // Bütün yaxın 8 günü ayrıca yoxla.
    const dates=[];
    for(let offset=0;offset<=7;offset++){
     dates.push(new Date(Date.UTC(year,month-1,date+offset)).toISOString().slice(0,10));
