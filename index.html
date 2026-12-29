@@ -20,7 +20,7 @@ header{position:sticky;top:0;background:rgba(255,255,255,.96);padding:10px 18px;
 .headright{display:flex;gap:8px;align-items:center}
 .date{font-size:13px;color:#0a2a5e;background:#fff;border:1.5px solid #9ec8f5;padding:8px 13px;border-radius:12px;font-weight:bold;white-space:nowrap}
 .darkbtn{background:#eef6ff;border:1.5px solid #c9def7;width:38px;height:38px;border-radius:12px;cursor:pointer}
-.hero{text-align:center;min-height:270px;padding:62px 16px 48px;color:#fff;background:linear-gradient(90deg,rgba(3,16,38,.82),rgba(3,16,38,.38)),url('https://images.unsplash.com/photo-1745997632578-d973c2cec775?auto=format&fit=crop&w=1800&q=85') center 48%/cover no-repeat;border-radius:0 0 28px 28px;box-shadow:0 12px 32px rgba(3,16,38,.22);text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.hero{text-align:center;min-height:270px;padding:62px 16px 48px;color:#fff;background:linear-gradient(90deg,rgba(3,16,38,.82),rgba(3,16,38,.38)),url('https://image.dnevnik.hr/media/images/1920x1080/Nov2023/62668680-opus-arena.jpg') center 48%/cover no-repeat;border-radius:0 0 28px 28px;box-shadow:0 12px 32px rgba(3,16,38,.22);text-shadow:0 2px 12px rgba(0,0,0,.55)}
 .hero .live{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.42);backdrop-filter:blur(8px)}
 .hero h1 .gold{color:#facc15}
 .logo{cursor:pointer;display:flex;align-items:center;gap:9px;font-size:28px;font-weight:900;color:#0a2a5e;letter-spacing:.5px}
@@ -43,7 +43,7 @@ aside{width:250px;flex-shrink:0;position:sticky;top:86px}
 .side button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:none;font-size:15px;padding:8px 10px;border-radius:10px;cursor:pointer;color:#12365e}
 .side button.active{background:#dcfce7;color:#15803d;font-weight:bold}
 .flag{width:24px;height:17px;object-fit:cover;border-radius:3px}.flag-sm{width:20px;height:14px;object-fit:cover;border-radius:2px;vertical-align:-2px;margin-right:6px}
-.badge{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#fff;flex-shrink:0;background:#1673e6;border:2px solid #f5d67b}
+.badge{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#fff;flex-shrink:0;background:#1673e6;border:2px solid #f5d67b;overflow:hidden}.badge img{width:100%;height:100%;object-fit:contain;background:#fff;padding:3px}.team-crest{width:34px;height:34px;object-fit:contain;vertical-align:middle;margin:0 8px;filter:drop-shadow(0 2px 3px rgba(10,42,94,.18))}.team-crest-fallback{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;vertical-align:middle;margin:0 8px;border-radius:50%;background:linear-gradient(145deg,#1673e6,#0a2a5e);color:#fff;font-size:10px;font-weight:900;border:2px solid #fff;box-shadow:0 2px 6px #12365e33}
 main{flex:1;min-width:0;max-width:760px}
 h2{font-size:24px;margin:4px 0 14px;color:#0a2a5e;border-left:5px solid #1673e6;padding-left:10px}h2.mt{margin-top:30px}
 .banko,.toolbar,.info{background:linear-gradient(160deg,#fff,#e2efff);border:1px solid #cfe6ff;border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(20,70,140,.10);margin-bottom:16px;line-height:1.65}
@@ -263,8 +263,8 @@ function renderFixtureCards(fixtures){
   d.dataset.homeId=m.teams.home.id||'';d.dataset.awayId=m.teams.away.id||'';
   d.dataset.fixtureId=m.fixture.id||'';d.dataset.date=m.fixture.date;
   const status=fixtureStatus(m);
-  d.innerHTML='<summary><div class="top"><span class="league">'+(flag?'<img class="flag-sm" src="https://flagcdn.com/w40/'+flag+'.png" alt="">':'')+league+'</span><span class="time">'+clockOf(m.fixture.date)+' • '+status+'</span></div>'
-   +'<div class="teams"><span class="num">'+(i+1)+'</span>'+home+' - '+away+'</div>'
+  d.innerHTML='<summary><div class="top"><span class="league">'+(m.league?.logo?'<img class="flag-sm" style="width:22px;height:22px;object-fit:contain" src="'+m.league.logo+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':(flag?'<img class="flag-sm" src="https://flagcdn.com/w40/'+flag+'.png" alt="">':''))+league+'</span><span class="time">'+clockOf(m.fixture.date)+' • '+status+'</span></div>'
+   +'<div class="teams"><span class="num">'+(i+1)+'</span>'+(m.teams.home.logo?'<img class="team-crest" src="'+String(m.teams.home.logo).replace(/\"/g,'%22')+'" alt="'+home+' loqosu" loading="lazy" onerror="this.style.display=\'none\'">':'<span class="team-crest-fallback">'+home.split(/\\s+/).map(x=>x[0]||'').join('').slice(0,3)+'</span>')+home+' <span style="color:#64748b;font-size:13px">VS</span> '+(m.teams.away.logo?'<img class="team-crest" src="'+String(m.teams.away.logo).replace(/\"/g,'%22')+'" alt="'+away+' loqosu" loading="lazy" onerror="this.style.display=\'none\'">':'<span class="team-crest-fallback">'+away.split(/\\s+/).map(x=>x[0]||'').join('').slice(0,3)+'</span>')+away+'</div>'
    +'<div class="pick">BOLQOL proqnozu: <b>Statistik məlumat yoxlanılır</b></div>'
    +'<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>'
    +'<div class="body"><p><b>Oyunun mənzərəsi:</b> Komandaların son oyun statistikası yoxlanılır.</p>'
