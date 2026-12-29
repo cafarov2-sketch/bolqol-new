@@ -295,14 +295,18 @@ let currentCat='all',currentTime='all',onlyRisk=false,onlyFav=false,favs=[];
 try{favs=JSON.parse(localStorage.getItem('bolqolFavs')||'[]');}catch(e){}
 if(localStorage.getItem('bolqolDark')==='1')document.body.classList.add('dark');
 if(window.innerWidth<=760)document.querySelectorAll('.side').forEach(d=>d.removeAttribute('open'));
-const cards=[...document.querySelectorAll('#games .card')];
-cards.forEach((card,i)=>{
+let cards=[];
+window.bolqolFixturesReady.then(()=>{
+ cards=[...document.querySelectorAll('#games .card')];
+ cards.forEach((card,i)=>{
  card.dataset.idx=i;
 const btn=document.createElement('button');btn.className='favbtn';btn.textContent=favs.includes(i)?'❤️':'🤍';
 btn.onclick=function(e){e.preventDefault();e.stopPropagation();
 if(favs.includes(i)){favs=favs.filter(x=>x!==i);btn.textContent='🤍';}else{favs.push(i);btn.textContent='❤️';}
 try{localStorage.setItem('bolqolFavs',JSON.stringify(favs));}catch(err){}applyFilters();};
 card.querySelector('summary').appendChild(btn);
+ });
+ applyFilters();
 });
 function showPage(id,btn){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById('page-'+id).style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
 function showHome(){document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById('home').style.display='block';}
@@ -430,7 +434,7 @@ fetch('https://bolqol.goatcounter.com/counter/TOTAL.json').then(r=>r.json())
     const [hf,af,hs,as]=await Promise.all([get(API+'/api/team-form/'+homeId),get(API+'/api/team-form/'+awayId),get(API+'/api/team-splits/'+homeId),get(API+'/api/team-splits/'+awayId)]);
     const p=calculate(avgForm(arr(hf.matches)),avgForm(arr(af.matches)),hs.home,as.away);
     if(p)render(card,card.dataset.home,card.dataset.away,p);else card.dataset.predictionStatus='stats-insufficient';
-   }catch(e){card.dataset.predictionStatus='stats-unavailable';console.warn('BOLQOL statistika:',local[5]+' - '+local[6],e.message);}
+   }catch(e){card.dataset.predictionStatus='stats-unavailable';console.warn('BOLQOL statistika:',card.dataset.home+' - '+card.dataset.away,e.message);}
   }));
   refreshHighlights();
  }
