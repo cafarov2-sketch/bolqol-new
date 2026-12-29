@@ -469,7 +469,8 @@ fetch('https://bolqol.goatcounter.com/counter/TOTAL.json').then(r=>r.json())
  function same(a,b){const x=norm(a),y=norm(b);if(!x||!y)return false;if(x===y)return true;const aa=x.split(' '),bb=y.split(' ');return aa.every(t=>bb.includes(t))||bb.every(t=>aa.includes(t));}
  async function get(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}
  function arr(v){if(Array.isArray(v))return v;if(Array.isArray(v?.data))return v.data;if(Array.isArray(v?.fixtures))return v.fixtures;if(Array.isArray(v?.matches))return v.matches;return [];}
- function avgForm(matches){const valid=(matches||[]).filter(m=>/^\s*\d+\s*[-:–]\s*\d+\s*$/.test(String(m.score||'')));if(valid.length<3)return null;let gf=0,ga=0;valid.forEach(m=>{const z=m.score.split(/[-:–]/).map(Number);gf+=z[0];ga+=z[1];});return {scored:gf/valid.length,conceded:ga/valid.length,count:valid.length};}
+ function avgForm(matches){const valid=(matches||[]).filter(m=>/^\s*\d+\s*[-:–]\s*\d+\s*$/.test(String(m.score||'')));if(!valid.length)return null;let gf=0,ga=0;valid.forEach(m=>{const z=m.score.split(/[-:–]/).map(Number);gf+=z[0];ga+=z[1];});return {scored:gf/valid.length,conceded:ga/valid.length,count:valid.length};}
+  function avgSplit(split){const rows=Array.isArray(split?.matches)?split.matches:[];const valid=rows.filter(m=>Number.isFinite(Number(m.scored))&&Number.isFinite(Number(m.conceded)));if(!valid.length)return null;return {scored:valid.reduce((s,m)=>s+Number(m.scored),0)/valid.length,conceded:valid.reduce((s,m)=>s+Number(m.conceded),0)/valid.length,count:valid.length};}
  function poisson(k,l){let p=Math.exp(-l);for(let i=1;i<=k;i++)p*=l/i;return p;}
  function atMost(n,l){let v=0;for(let i=0;i<=n;i++)v+=poisson(i,l);return v;}
  function calculate(h,a,hs,as){if(!h||!a)return null;const valid=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));const hasSplit=[hs?.averageScored,hs?.averageConceded,as?.averageScored,as?.averageConceded].every(valid);let hg,ag;if(hasSplit){hg=(h.scored+Number(as.averageConceded)+Number(hs.averageScored)+a.conceded)/4;ag=(a.scored+Number(hs.averageConceded)+Number(as.averageScored)+h.conceded)/4;}else{hg=(h.scored+a.conceded)/2;ag=(a.scored+h.conceded)/2;}hg=Math.max(.2,Math.min(3.5,hg));ag=Math.max(.2,Math.min(3.5,ag));let H=0,D=0,A=0,best='',bp=0;for(let x=0;x<=8;x++)for(let y=0;y<=8;y++){const p=poisson(x,hg)*poisson(y,ag);if(x>y)H+=p;else if(x===y)D+=p;else A+=p;if(p>bp){bp=p;best=x+'-'+y;}}const t=H+D+A;H=Math.round(H/t*100);D=Math.round(D/t*100);A=100-H-D;const under25=atMost(2,hg+ag),btts=(1-Math.exp(-hg))*(1-Math.exp(-ag));return {home:H,draw:D,away:A,over25:Math.round((1-under25)*100),under25:Math.round(under25*100),btts:Math.round(btts*100),score:best,hg:hg.toFixed(2),ag:ag.toFixed(2),h,a,hasSplit};}
@@ -506,8 +507,15 @@ fetch('https://bolqol.goatcounter.com/counter/TOTAL.json').then(r=>r.json())
     if(!homeId||!awayId){card.dataset.predictionStatus='fixture-not-mapped';continue;}
     try{
      const [hf,af,hs,as]=await Promise.all([get(API+'/api/team-form/'+homeId),get(API+'/api/team-form/'+awayId),get(API+'/api/team-splits/'+homeId),get(API+'/api/team-splits/'+awayId)]);
-     const p=calculate(avgForm(arr(hf.matches)),avgForm(arr(af.matches)),hs.home,as.away);
-     if(p)render(card,card.dataset.home,card.dataset.away,p);else card.dataset.predictionStatus='stats-insufficient';
+     const homeForm=avgForm(arr(hf.matches))||avgSplit(hs.home);
+     const awayForm=avgForm(arr(af.matches))||avgSplit(as.away);
+     const p=calculate(homeForm,awayForm,hs.home,as.away);
+     if(p)render(card,card.dataset.home,card.dataset.away,p);else{
+      card.dataset.predictionStatus='stats-insufficient';
+      const pick=card.querySelector('.pick b'),body=card.querySelector('.body');
+      if(pick)pick.textContent='Kifayət qədər təsdiqlənmiş statistika yoxdur';
+      if(body){const ps=body.querySelectorAll('p');if(ps[0])ps[0].innerHTML='<b>Oyunun mənzərəsi:</b> Bu matç üçün etibarlı komanda statistikası hələ əldə edilməyib.';if(ps[1])ps[1].innerHTML='<b>Forma və statistika:</b> Son oyunların nəticələri və ev/səfər göstəriciləri yoxlanılır.';if(ps[2])ps[2].innerHTML='<b>Yekun:</b> Məlumat yetərli olmadığı üçün süni proqnoz və faiz göstərilmir.';if(ps[3])ps[3].textContent='Statistika yeniləndikdə proqnoz avtomatik hesablanacaq.';}
+     }
     }catch(e){card.dataset.predictionStatus='stats-unavailable';console.warn('BOLQOL statistika:',card.dataset.home+' - '+card.dataset.away,e.message);}
    }
   }
