@@ -292,8 +292,23 @@ window.bolqolFixturesReady=(async()=>{
   const to=new Date(Date.UTC(year,month-1,date)+2*86400000).toISOString().slice(0,10);
   const response=await fetch('https://bolqol.onrender.com/api/key-fixtures?from='+from+'&to='+to,{cache:'no-store'});
   if(!response.ok)throw new Error('API HTTP '+response.status);
-  const data=await response.json();
+  let data=await response.json();
   if(!Array.isArray(data))throw new Error('API cavabının formatı yanlışdır');
+  // Əsas siyahı boşdursa, Sportmonks-un tarix üzrə ayrıca endpoint-i ilə yoxla.
+  if(data.length===0){
+   const dates=[from,day,to];
+   const backups=await Promise.allSettled(dates.map(async matchDate=>{
+    const r=await fetch('https://bolqol.onrender.com/api/fixtures?date='+matchDate,{cache:'no-store'});
+    if(!r.ok)throw new Error('API fixtures HTTP '+r.status);
+    const rows=await r.json();
+    if(!Array.isArray(rows))throw new Error('Fixtures cavabı yanlışdır');
+    return rows;
+   }));
+   const fallback=backups.filter(x=>x.status==='fulfilled').flatMap(x=>x.value);
+   const unique=new Map();
+   fallback.forEach(m=>unique.set(String(m.fixture?.id||[m.teams?.home?.name,m.teams?.away?.name,m.fixture?.date].join('|')),m));
+   if(unique.size)data=[...unique.values()];
+  }
   renderFixtureCards(data);
  }catch(error){
   console.error('BOLQOL oyun siyahısı:',error);
