@@ -148,25 +148,7 @@ body.dark::before,body.dark::after{opacity:.10}
 <h2>⭐ <span id="gamesTitle">Sabahın oyunları</span>: <span id="gamesDate"></span></h2>
 <div id="games"></div>
 <div class="empty" id="empty">Axtarışa uyğun oyun tapılmadı.</div>
-<h2 class="mt">📰 İdman xəbərləri</h2>
-<div class="news-main">
-<img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1200&q=80&auto=format&fit=crop" alt="Gecə stadionu işıqlar altında" onerror="this.src='https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&q=80&auto=format&fit=crop'">
-<div class="nbody"><span class="ntag">İngiltərə Premyer Liqa</span>
-<h3>Çərşənbə axşamı İngiltərədədir</h3>
-<p>Günü Reksem - Blekbern oyunu açır, gecə Hull Siti Lids ilə, Tottenhem Brayton ilə oynayır. Everton Mançester Sitini qəbul edir.</p></div></div>
-<div class="news-item"><div class="nicon ni-gold">🏆</div>
-<div><span class="ntag gold">Portuqaliya</span><h3>Lissabon derbisi</h3>
-<p>Benfika evdə Sportinqi qəbul edir, gecənin ən böyük oyunu budur.</p></div></div>
-<div class="news-item"><div class="nicon ni-green">⚽</div>
-<div><span class="ntag green">Premyer Liqa</span><h3>Siti fərqi azaltmaq istəyir</h3>
-<p>Mançester Siti Everton səfərində qələbə ilə liderə yaxınlaşmağa çalışacaq.</p></div></div>
-<div class="news-item"><div class="nicon ni-red">🟨🟥</div>
-<div><span class="ntag red">Çempionşip</span><h3>Çempionşipdə tam tur</h3>
-<p>İngiltərədə Çempionşip oyunları Bakı vaxtı ilə 22:00-da başlayır.</p></div></div>
-<div class="news-item"><div class="nicon ni-blue"><span class="flameball"><span class="fl">🔥</span><span class="bl">⚽</span></span></div>
-<div><span class="ntag">Premyer Liqa</span><h3>Sabah daha 7 oyun var</h3>
-<p>30 dekabrda Premyer Liqanın qalan oyunları keçiriləcək.</p></div></div>
-<h2 class="mt">📊 Nəticələr</h2>
+<h2 class="mt">📰 İdman xəbərləri</h2><div class="info"><p>Oyun xəbərləri təsdiqlənmiş cari məlumatlar əsasında yenilənir.</p></div><h2 class="mt">📊 Nəticələr</h2>
 <div class="info">
 <p><b>23 Dekabr 2026:</b> 20 proqnozdan <b>12-si tutdu ✅</b>, 8-i tutmadı ❌</p>
 <p style="margin-top:10px">24, 25, 26, 27 və 28 dekabrın nəticələri oyunlar bitəndən sonra əlavə olunacaq.</p>
@@ -204,42 +186,17 @@ Proqnozlar analizdir, qazanc zəmanəti deyil.<br>Məsuliyyətli oynayın • 18
 <script>
 const months=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
 function fmtDate(d){return d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear();}
+function localDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 const today=new Date();
+const gamesDay=new Date(today.getFullYear(),today.getMonth(),today.getDate());
 document.getElementById('todayDate').textContent='📅 '+fmtDate(today);
-document.getElementById('gamesDate').textContent='29 Dekabr 2026';
-  const gamesDay=new Date(2026,11,29);
-const nowDay=new Date(today.getFullYear(),today.getMonth(),today.getDate());
-document.getElementById('gamesTitle').textContent=nowDay.getTime()===gamesDay.getTime()?'Bugünün oyunları':nowDay<gamesDay?'Sabahın oyunları':'Keçmiş oyunlar';
-document.querySelector('.live').innerHTML='<span class="dot"></span> '+(nowDay.getTime()===gamesDay.getTime()?'BUGÜNÜN 16 OYUNU HAZIRDIR':'SABAHIN 16 OYUNU HAZIRDIR');
-  document.getElementById('gamesDate').textContent='29 Dekabr 2026';
+document.getElementById('gamesDate').textContent=fmtDate(gamesDay);
+document.getElementById('gamesTitle').textContent='Bugünün oyunları';
+document.querySelector('.live').innerHTML='<span class="dot"></span> BUGÜNÜN FUTBOL OYUNLARI';
 const countries=[["all","⭐ Hamısı",""],["azerbaijan","Azərbaycan","az"],["turkiye","Türkiyə","tr"],["england","İngiltərə","gb-eng"],["scotland","Şotlandiya","gb-sct"],["spain","İspaniya","es"],["italy","İtaliya","it"],["germany","Almaniya","de"],["france","Fransa","fr"],["netherlands","Hollandiya","nl"],["portugal","Portuqaliya","pt"],["belgium","Belçika","be"],["egypt","Misir","eg"]];
-document.getElementById('countries').innerHTML=countries.map((c,i)=>'<button class="'+(i==0?'active':'')+'" onclick="filterGames(\''+c[0]+'\',this)">'+(c[2]?'<img class="flag" src="https://flagcdn.com/w40/'+c[2]+'.png" alt="">':'')+c[1]+'</button>').join('');
-const R=[
-["england","gb-eng","İngiltərə Premyer Liqa","23:30",23,"Hull Siti","Lids Yunayted"],
-["england","gb-eng","İngiltərə Premyer Liqa","23:30",23,"Tottenhem","Brayton"],
-["england","gb-eng","İngiltərə Premyer Liqa","00:15",0,"Everton","Mançester Siti"],
-["portugal","pt","Portuqaliya Primeira Liqa","00:45",0,"Benfika","Sportinq"],
-["portugal","pt","Portuqaliya Primeira Liqa","22:45",22,"Kaza Pia","Famalikao"],
-["england","gb-eng","İngiltərə Çempionşip","22:00",22,"Reksem","Blekbern"],
-["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Midlsbro","Bolton"],
-["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Norviç Siti","Çarlton"],
-["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Vest Bromviç","Preston"],
-["england","gb-eng","İngiltərə Çempionşip","00:00",0,"Birminhem Siti","Kardiff Siti"],
-["england","gb-eng","İngiltərə Çempionşip","00:15",0,"Sauthempton","Vest Hem"],
-["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Uotford","Vulverhempton"],
-["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Derbi Kaunti","Şeffild Yunayted"],
-["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Bristol Siti","Stok Siti"],
-["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Börnli","Linkoln Siti"],
-["england","gb-eng","İngiltərə Çempionşip","23:45",23,"Milluoll","Portsmut"]
-];
-const DETAIL={
-"Hull Siti":"Lids favoritdir, amma Hull evdə çətin rəqibdir.",
-"Tottenhem":"Brayton formada güclüdür, Tottenhem evdə qol tapır.",
-"Everton":"Mançester Siti çempionluq yarışındadır və favoritdir.",
-"Benfika":"Lissabon derbisidir, Benfika evdə favoritdir.",
-"Kaza Pia":"Famalikao səfərdə bir qədər üstün görünür.",
-"Reksem":"Reksem evdə formada daha yaxşıdır."
-};
+document.getElementById('countries').innerHTML=countries.map((c,i)=>'<button class="'+(i===0?'active':'')+'" onclick="filterGames(\\''+c[0]+'\\',this)">'+(c[2]?'<img class="flag" src="https://flagcdn.com/w40/'+c[2]+'.png" alt="">':'')+c[1]+'</button>').join('');
+const R=[];
+const DETAIL={};
 </script>
 <script>
 function makePick(g){
@@ -249,43 +206,90 @@ const note='<div class="note">Qeyd: Süni intellektlə hazırlanmış idman təh
 </script>
 <script>
 const box=document.getElementById('games');
-R.forEach(function(g,i){
-const p=makePick(g);
-const scene=DETAIL[g[5]]||"Komandaların yoxlanılmış son forma və oyun statistikası əldə edildikdə təhlil yenilənəcək.";
-const d=document.createElement('details');
-d.className='card'+(i<4?' main-game':'');
-d.dataset.cat=g[0];d.dataset.time=g[4];d.dataset.home=g[5];d.dataset.away=g[6];
-d.innerHTML='<summary>'
-+'<div class="top"><span class="league"><img class="flag-sm" src="https://flagcdn.com/w40/'+g[1]+'.png" alt="">'+g[2]+'</span><span class="time">29.12 • '+g[3]+'</span></div>'
-+'<div class="teams"><span class="num">'+(i+1)+'</span>'+g[5]+' - '+g[6]+'</div>'
-+'<div class="pick">Seçim: <b>'+p.pick+'</b></div>'
-+'<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>'
-+'<div class="body"><p><b>Oyunun mənzərəsi:</b> '+scene+'</p>'
-+'<p><b>Forma və statistika:</b> Bu oyun üçün təsdiqlənmiş son forma, ev/səfər göstəriciləri və qarşılıqlı oyun statistikası hazırda mövcud deyil.</p>'
-+'<p><b>Açar amil:</b> Komandaların təsdiqlənmiş heyəti və son oyun göstəriciləri təhlil üçün vacibdir.</p>'
-+'<p><b>Qeyd:</b> Etibarlı statistik məlumat olmadan əminlik faizi, alternativ seçim və hesab proqnozu göstərilmir.</p>'
-+'<div class="share" data-t="'+g[5]+' - '+g[6]+'" data-p="'+p.pick+'"></div>'+note+'</div>';
-box.appendChild(d);
-if(i===7){const a=document.createElement('a');a.className='ownad tg';a.href='https://t.me/bolqol';a.target='_blank';a.innerHTML='<b>📣 Telegram kanalımız</b><span>Seçimləri qaçırmamaq üçün qoşul →</span>';box.appendChild(a);}
-});
+function leagueCountry(match){
+ const raw=String(match.league?.country||'').toLowerCase();
+ const name=String(match.league?.name||'').toLowerCase();
+ if(/azerbaijan|azerbaycan/.test(raw))return 'azerbaijan';
+ if(/turkey|türkiye/.test(raw))return 'turkiye';
+ if(/england/.test(raw))return 'england';
+ if(/scotland/.test(raw))return 'scotland';
+ if(/spain/.test(raw))return 'spain';
+ if(/italy/.test(raw))return 'italy';
+ if(/germany/.test(raw))return 'germany';
+ if(/france/.test(raw))return 'france';
+ if(/netherlands/.test(raw))return 'netherlands';
+ if(/portugal/.test(raw))return 'portugal';
+ if(/belgium/.test(raw))return 'belgium';
+ if(/egypt/.test(raw))return 'egypt';
+ if(/premier league/.test(name))return 'england';
+ return 'all';
+}
+function flagCode(cat){return ({azerbaijan:'az',turkiye:'tr',england:'gb-eng',scotland:'gb-sct',spain:'es',italy:'it',germany:'de',france:'fr',netherlands:'nl',portugal:'pt',belgium:'be',egypt:'eg'})[cat]||'';}
+function clockOf(date){return new Date(date).toLocaleTimeString('az-AZ',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Baku'});}
+function fixtureStatus(match){
+ const s=String(match.fixture?.status?.short||'NS').toUpperCase();
+ return ({NS:'Başlamayıb',LIVE:'CANLI',1H:'CANLI',2H:'CANLI',HT:'Fasilə',FT:'Bitib',PST:'Təxirə salınıb',CANC:'Ləğv edilib'})[s]||'Başlamayıb';
+}
+function renderFixtureCards(fixtures){
+ box.innerHTML='';
+ const todayKey=localDate(new Date());
+ const matches=fixtures.filter(m=>m?.fixture?.date&&m?.teams?.home?.name&&m?.teams?.away?.name)
+  .filter(m=>localDate(new Date(m.fixture.date))===todayKey)
+  .sort((a,b)=>new Date(a.fixture.date)-new Date(b.fixture.date));
+ R.length=0;
+ matches.forEach((m,i)=>{
+  const cat=leagueCountry(m), flag=flagCode(cat);
+  const home=m.teams.home.name,away=m.teams.away.name,league=m.league?.name||'Futbol';
+  R.push([cat,flag,league,clockOf(m.fixture.date),Number(clockOf(m.fixture.date).slice(0,2)),home,away]);
+  const d=document.createElement('details');
+  d.className='card'+(i<4?' main-game':'');
+  d.dataset.cat=cat;d.dataset.time=Number(clockOf(m.fixture.date).slice(0,2));
+  d.dataset.home=home;d.dataset.away=away;
+  d.dataset.homeId=m.teams.home.id||'';d.dataset.awayId=m.teams.away.id||'';
+  d.dataset.fixtureId=m.fixture.id||'';d.dataset.date=m.fixture.date;
+  const status=fixtureStatus(m);
+  d.innerHTML='<summary><div class="top"><span class="league">'+(flag?'<img class="flag-sm" src="https://flagcdn.com/w40/'+flag+'.png" alt="">':'')+league+'</span><span class="time">'+clockOf(m.fixture.date)+' • '+status+'</span></div>'
+   +'<div class="teams"><span class="num">'+(i+1)+'</span>'+home+' - '+away+'</div>'
+   +'<div class="pick">BOLQOL proqnozu: <b>Statistik məlumat yoxlanılır</b></div>'
+   +'<div class="open">Ətraflı analizi açmaq üçün bas ▾</div></summary>'
+   +'<div class="body"><p><b>Oyunun mənzərəsi:</b> Komandaların son oyun statistikası yoxlanılır.</p>'
+   +'<p><b>Forma və statistika:</b> Təsdiqlənmiş məlumat əldə ediləndən sonra göstəriləcək.</p>'
+   +'<p><b>Açar amil:</b> Son nəticələr və ev/səfər göstəriciləri əsasında qiymətləndirilir.</p>'
+   +'<p><b>Qeyd:</b> Etibarlı məlumat çatışmadıqda yekun seçim və faiz göstərilmir.</p>'
+   +'<div class="share" data-t="'+home+' - '+away+'" data-p="Statistik məlumat yoxlanılır"></div>'+note+'</div>';
+  box.appendChild(d);
+ });
+ if(!matches.length){
+  box.innerHTML='<div class="empty" style="display:block">Bu gün üçün API mənbələrində təsdiqlənmiş oyun tapılmadı. Köhnə və uydurma oyunlar göstərilmir.</div>';
+ }
+ document.querySelector('.live').innerHTML='<span class="dot"></span> '+matches.length+' FUTBOL OYUNU TAPILDI';
+ document.getElementById('gamesTitle').textContent='Bugünün oyunları';
+ document.getElementById('gamesDate').textContent=fmtDate(new Date());
+ document.querySelectorAll('.share').forEach(el=>{
+  const b=document.createElement('a');b.className='zg';b.href='#';b.title='Şəkli paylaş';
+  b.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>';
+  b.onclick=e=>{e.preventDefault();shareMatchImage(el.closest('.card'));};
+  const w=document.createElement('a');w.className='wa';w.target='_blank';w.title='WhatsApp kanalımız';w.href='https://whatsapp.com/channel/0029VbEaQBA0QeajmBqeIT01';w.innerHTML='<img src="https://cdn.simpleicons.org/whatsapp/ffffff">';
+  const t=document.createElement('a');t.className='ch';t.target='_blank';t.title='Telegram kanalımız';t.href='https://t.me/bolqol';t.innerHTML='<img src="https://cdn.simpleicons.org/telegram/ffffff">';
+  el.appendChild(b);el.appendChild(w);el.appendChild(t);
+ });
+}
+window.bolqolFixturesReady=(async()=>{
+ const day=localDate(new Date());
+ try{
+  const response=await fetch('https://bolqol.onrender.com/api/key-fixtures?from='+day+'&to='+day,{cache:'no-store'});
+  if(!response.ok)throw new Error('API HTTP '+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data))throw new Error('API cavabının formatı yanlışdır');
+  renderFixtureCards(data);
+ }catch(error){
+  console.error('BOLQOL oyun siyahısı:',error);
+  box.innerHTML='<div class="empty" style="display:block">Oyun məlumatlarını yükləmək mümkün olmadı. Bir qədər sonra yenidən yoxlayın.</div>';
+  document.querySelector('.live').innerHTML='<span class="dot"></span> OYUN MƏLUMATLARI ƏLÇATAN DEYİL';
+ }
+})();
 </script>
-<script>
-document.querySelectorAll('.share').forEach(function(el){
-const b=document.createElement('a');
-b.className='zg';b.href='#';b.title='Şəkli paylaş';
-b.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>';
-b.onclick=function(e){e.preventDefault();shareMatchImage(el.closest('.card'));};
-const w=document.createElement('a');
-w.className='wa';w.target='_blank';w.title='WhatsApp kanalımız';
-w.href='https://whatsapp.com/channel/0029VbEaQBA0QeajmBqeIT01';
-w.innerHTML='<img src="https://cdn.simpleicons.org/whatsapp/ffffff">';
-const c=document.createElement('a');
-c.className='ch';c.target='_blank';c.title='Telegram kanalımız';
-c.href='https://t.me/bolqol';
-c.innerHTML='<img src="https://cdn.simpleicons.org/telegram/ffffff">';
-el.appendChild(b);el.appendChild(w);el.appendChild(c);
-});
-</script>
+
 <script>
 let currentCat='all',currentTime='all',onlyRisk=false,onlyFav=false,favs=[];
 try{favs=JSON.parse(localStorage.getItem('bolqolFavs')||'[]');}catch(e){}
@@ -413,27 +417,19 @@ fetch('https://bolqol.goatcounter.com/counter/TOTAL.json').then(r=>r.json())
   const picks=document.getElementById('dailyPicks');
   picks.innerHTML=predicted.length?predicted.slice().sort((a,b)=>Number(b.dataset.conf)-Number(a.dataset.conf)).slice(0,3).map(card=>'<div class="krow"><span class="game">'+card.dataset.home+' - '+card.dataset.away+'</span><br><span class="pick2">Seçim: '+card.dataset.pick+'</span></div>').join(''):'<div class="krow">Hələlik kifayət qədər yoxlanılmış statistikası olan oyun tapılmadı. Məlumat əldə edilən kimi seçimlər burada və oyun kartlarında eyni vaxtda görünəcək.</div>';
   const ticker=document.getElementById('tickerItems');
-  const items=predicted.map(card=>'<span>'+card.querySelector('.time').textContent.replace('29.12 • ','')+' '+card.dataset.home+' - '+card.dataset.away+': <i>'+card.dataset.pick+'</i></span>');
+  const items=predicted.map(card=>'<span>'+card.querySelector('.time').textContent+' '+card.dataset.home+' - '+card.dataset.away+': <i>'+card.dataset.pick+'</i></span>');
   ticker.innerHTML=items.length?items.concat(items).join(''):'<span>BOLQOL: təsdiqlənmiş futbol statistikaları yoxlanılır.</span>';
  }
  async function run(){
-  const selectedDay=window.gamesDay instanceof Date?window.gamesDay:new Date();
-  const date=selectedDay.getFullYear()+'-'+String(selectedDay.getMonth()+1).padStart(2,'0')+'-'+String(selectedDay.getDate()).padStart(2,'0');
+  await window.bolqolFixturesReady;
   const cards=[...document.querySelectorAll('#games .card')];if(!cards.length)return;
-  let fixtures=[];
-  const responses=await Promise.allSettled([get(API+'/api/fixtures?date='+date),get(API+'/api/key-fixtures?from='+date+'&to='+date)]);
-  responses.forEach(r=>{if(r.status==='fulfilled')fixtures.push(...arr(r.value));});
-  const unique=[...new Map(fixtures.map((m,i)=>[String(m.fixture?.id||m.id||i),m])).values()];
   await Promise.all(cards.map(async card=>{
-   const local=R.find(g=>same(g[5],card.dataset.home)&&same(g[6],card.dataset.away));if(!local)return;
-   const match=unique.find(m=>same(local[5],m.teams?.home?.name)&&same(local[6],m.teams?.away?.name))||unique.find(m=>same(local[5],m.teams?.away?.name)&&same(local[6],m.teams?.home?.name));
-   if(!match?.teams?.home?.id||!match?.teams?.away?.id){card.dataset.predictionStatus='fixture-not-mapped';return;}
-   const direct=same(local[5],match.teams.home.name);
-   const homeId=direct?match.teams.home.id:match.teams.away.id,awayId=direct?match.teams.away.id:match.teams.home.id;
+   const homeId=card.dataset.homeId,awayId=card.dataset.awayId;
+   if(!homeId||!awayId){card.dataset.predictionStatus='fixture-not-mapped';return;}
    try{
     const [hf,af,hs,as]=await Promise.all([get(API+'/api/team-form/'+homeId),get(API+'/api/team-form/'+awayId),get(API+'/api/team-splits/'+homeId),get(API+'/api/team-splits/'+awayId)]);
     const p=calculate(avgForm(arr(hf.matches)),avgForm(arr(af.matches)),hs.home,as.away);
-    if(p)render(card,local[5],local[6],p);else card.dataset.predictionStatus='stats-insufficient';
+    if(p)render(card,card.dataset.home,card.dataset.away,p);else card.dataset.predictionStatus='stats-insufficient';
    }catch(e){card.dataset.predictionStatus='stats-unavailable';console.warn('BOLQOL statistika:',local[5]+' - '+local[6],e.message);}
   }));
   refreshHighlights();
