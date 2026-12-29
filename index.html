@@ -185,10 +185,11 @@ Proqnozlar analizdir, qazanc zəmanəti deyil.<br>Məsuliyyətli oynayın • 18
 <a class="stickyown" href="https://t.me/bolqol" target="_blank">📣 Telegram-a qoşul</a>
 <script>
 const months=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
-function fmtDate(d){return d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear();}
-function localDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function fmtDate(d){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baku',day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d);const day=Number(p.find(x=>x.type==='day').value),month=Number(p.find(x=>x.type==='month').value)-1,year=p.find(x=>x.type==='year').value;return day+' '+months[month]+' '+year;}
+function localDate(d){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Baku',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);return p.find(x=>x.type==='year').value+'-'+p.find(x=>x.type==='month').value+'-'+p.find(x=>x.type==='day').value;}
 const today=new Date();
-const gamesDay=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+const [bakuYear,bakuMonth,bakuDay]=localDate(today).split('-').map(Number);
+const gamesDay=new Date(bakuYear,bakuMonth-1,bakuDay);
 document.getElementById('todayDate').textContent='📅 '+fmtDate(today);
 document.getElementById('gamesDate').textContent=fmtDate(gamesDay);
 document.getElementById('gamesTitle').textContent='Bugünün oyunları';
