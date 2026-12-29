@@ -271,7 +271,7 @@ function renderFixtureCards(fixtures){
   box.appendChild(d);
  });
  if(!matches.length){
-  box.innerHTML='<div class="empty" style="display:block">Bu gün üçün API mənbələrində təsdiqlənmiş oyun tapılmadı. Köhnə və uydurma oyunlar göstərilmir.</div>';
+  box.innerHTML='<div class="empty" style="display:block">Yaxın 7 gün üçün API mənbələrində təsdiqlənmiş oyun tapılmadı. Məlumat mənbələri yenidən yoxlanılır; köhnə və uydurma oyunlar göstərilmir.</div>';
  }
  document.querySelector('.live').innerHTML='<span class="dot"></span> '+matches.length+' FUTBOL OYUNU TAPILDI';
  document.getElementById('gamesTitle').textContent='Yaxın günlərin oyunları';
