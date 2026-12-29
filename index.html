@@ -551,5 +551,108 @@ fetch('https://bolqol.goatcounter.com/counter/TOTAL.json').then(r=>r.json())
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
-</body>
+<style>
+body.dark .krow,body.dark .pick,body.dark .note,body.dark .body .alt,body.dark .empty,body.dark .date{background:#0f2a3d;color:#e2e8f0}
+body.dark .pick b,body.dark .info h3{color:#7dd3fc}
+</style>
+<script id="BOLQOL_FIXES">
+(function(){
+const realFetch=window.fetch.bind(window);
+window.fetch=(u,o)=>{
+ if(!String(u).includes('/api/team-splits/'))return realFetch(u,o);
+ const empty=()=>new Response('{}');
+ return realFetch(u,o).then(r=>r.ok?r:empty(),empty);
+};
+
+const clean=s=>String(s||'').replace(/[<>"]/g,'');
+const url=s=>/^https:\/\//i.test(s||'')?clean(s):'';
+const originalRender=window.renderFixtureCards;
+window.renderFixtureCards=list=>originalRender(list.map(m=>({...m,
+ league:{...m.league,name:clean(m.league?.name),logo:url(m.league?.logo)},
+ teams:{home:{...m.teams?.home,name:clean(m.teams?.home?.name),logo:url(m.teams?.home?.logo)},
+        away:{...m.teams?.away,name:clean(m.teams?.away?.name),logo:url(m.teams?.away?.logo)}}})));
+
+const originalCountry=window.leagueCountry;
+window.leagueCountry=m=>{
+ const n=String(m.league?.name||'').toLowerCase();
+ const c=String(m.league?.country||'').toLowerCase();
+ if(/uefa/.test(n)||c==='europe'){
+  if(/conference/.test(n))return 'uecl';
+  if(/europa league/.test(n))return 'uel';
+  if(/champions league/.test(n))return 'ucl';
+ }
+ if(/world cup/.test(n)&&!/club|qualif/.test(n))return 'worldcup';
+ if(c&&!/england/.test(c)&&/premier league/.test(n))return originalCountry({league:{country:c,name:''}});
+ return originalCountry(m);
+};
+
+window.fixtureStatus=m=>{
+ const s=String(m.fixture?.status?.short||'NS').toUpperCase();
+ return ({NS:'Başlamayıb',LIVE:'CANLI','1H':'CANLI','2H':'CANLI',ET:'CANLI',BT:'CANLI',P:'CANLI',HT:'Fasilə',FT:'Bitib',AET:'Bitib',PEN:'Bitib',PST:'Təxirə salınıb',CANC:'Ləğv edilib',ABD:'Dayandırılıb',SUSP:'Dayandırılıb'})[s]||s;
+};
+
+let ids=[];
+try{ids=JSON.parse(localStorage.getItem('bolqolFavIds'))||[];}catch(e){}
+const key=c=>c.dataset.fixtureId||c.dataset.home+'|'+c.dataset.away+'|'+c.dataset.date;
+
+window.applyFilters=function(){
+ const q=document.getElementById('search').value.toLocaleLowerCase('az').trim();
+ let visible=0;
+ cards.forEach(c=>{
+  const h=Number(c.dataset.time);
+  const time=currentTime==='all'||(currentTime==='day'&&h>=6&&h<18)||(currentTime==='evening'&&h>=18)||(currentTime==='night'&&(h>=22||h<6));
+  const text=[c.dataset.home,c.dataset.away,c.querySelector('.league').textContent].join(' ').toLocaleLowerCase('az');
+  const show=(currentCat==='all'||c.dataset.cat===currentCat)&&time&&(!onlyFav||ids.includes(key(c)))&&text.includes(q);
+  c.style.display=show?'':'none';
+  if(show)visible++;
+ });
+ document.getElementById('empty').style.display=visible?'none':'block';
+};
+
+window.sortCards=function(){
+ const byTime=document.getElementById('sort').value==='time';
+ [...cards].sort((a,b)=>byTime?new Date(a.dataset.date)-new Date(b.dataset.date):a.dataset.idx-b.dataset.idx)
+  .forEach(c=>document.getElementById('games').appendChild(c));
+};
+
+window.bolqolFixturesReady.then(()=>{
+ cards.forEach(c=>{
+  const b=c.querySelector('.favbtn');
+  if(!b)return;
+  b.textContent=ids.includes(key(c))?'❤️':'🤍';
+  b.onclick=e=>{
+   e.preventDefault();e.stopPropagation();
+   const k=key(c);
+   ids=ids.includes(k)?ids.filter(x=>x!==k):[...ids,k];
+   b.textContent=ids.includes(k)?'❤️':'🤍';
+   try{localStorage.setItem('bolqolFavIds',JSON.stringify(ids));}catch(err){}
+   applyFilters();
+  };
+ });
+ applyFilters();
+});
+
+window.drawMatchImage=function(card){
+ const home=card.dataset.home,away=card.dataset.away,teams=home+' - '+away;
+ const pick=card.querySelector('.pick b').textContent.trim();
+ const canvas=document.createElement('canvas');
+ canvas.width=canvas.height=1080;
+ const x=canvas.getContext('2d');
+ const g=x.createLinearGradient(0,0,1080,1080);
+ g.addColorStop(0,'#0a2a5e');g.addColorStop(1,'#1673e6');
+ x.fillStyle=g;x.fillRect(0,0,1080,1080);
+ x.textAlign='center';
+ const text=(t,y,size,color)=>{x.fillStyle=color;x.font='bold '+size+'px Arial';x.fillText(t,540,y,880);};
+ text('BOLQOL',140,72,'#fff');
+ x.fillStyle='#fff';roundRect(x,70,230,940,560,36);x.fill();
+ text(card.querySelector('.league').textContent.trim(),310,32,'#1673e6');
+ text(card.querySelector('.time').textContent.trim(),375,32,'#64748b');
+ text(home,500,54,'#0a2a5e');text('VS',600,44,'#dc2626');text(away,700,54,'#0a2a5e');
+ x.fillStyle='#f59e0b';roundRect(x,110,830,860,130,28);x.fill();
+ text(pick,908,40,'#0a2a5e');
+ text('bolqol.az  •  t.me/bolqol',1030,32,'#fff');
+ imgData={canvas,home,away,teams,pick};
+};
+})();
+</script></body>
 </html>
