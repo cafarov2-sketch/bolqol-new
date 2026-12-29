@@ -427,15 +427,20 @@ fetch('https://bolqol.goatcounter.com/counter/TOTAL.json').then(r=>r.json())
  async function run(){
   await window.bolqolFixturesReady;
   const cards=[...document.querySelectorAll('#games .card')];if(!cards.length)return;
-  await Promise.all(cards.map(async card=>{
-   const homeId=card.dataset.homeId,awayId=card.dataset.awayId;
-   if(!homeId||!awayId){card.dataset.predictionStatus='fixture-not-mapped';return;}
-   try{
-    const [hf,af,hs,as]=await Promise.all([get(API+'/api/team-form/'+homeId),get(API+'/api/team-form/'+awayId),get(API+'/api/team-splits/'+homeId),get(API+'/api/team-splits/'+awayId)]);
-    const p=calculate(avgForm(arr(hf.matches)),avgForm(arr(af.matches)),hs.home,as.away);
-    if(p)render(card,card.dataset.home,card.dataset.away,p);else card.dataset.predictionStatus='stats-insufficient';
-   }catch(e){card.dataset.predictionStatus='stats-unavailable';console.warn('BOLQOL statistika:',card.dataset.home+' - '+card.dataset.away,e.message);}
-  }));
+  let nextIndex=0;
+  async function predictionWorker(){
+   while(nextIndex<cards.length){
+    const card=cards[nextIndex++];
+    const homeId=card.dataset.homeId,awayId=card.dataset.awayId;
+    if(!homeId||!awayId){card.dataset.predictionStatus='fixture-not-mapped';continue;}
+    try{
+     const [hf,af,hs,as]=await Promise.all([get(API+'/api/team-form/'+homeId),get(API+'/api/team-form/'+awayId),get(API+'/api/team-splits/'+homeId),get(API+'/api/team-splits/'+awayId)]);
+     const p=calculate(avgForm(arr(hf.matches)),avgForm(arr(af.matches)),hs.home,as.away);
+     if(p)render(card,card.dataset.home,card.dataset.away,p);else card.dataset.predictionStatus='stats-insufficient';
+    }catch(e){card.dataset.predictionStatus='stats-unavailable';console.warn('BOLQOL statistika:',card.dataset.home+' - '+card.dataset.away,e.message);}
+   }
+  }
+  await Promise.all(Array.from({length:Math.min(3,cards.length)},()=>predictionWorker()));
   refreshHighlights();
  }
  function start(){run().catch(e=>{console.error('BOLQOL prediction model:',e);refreshHighlights();});}
