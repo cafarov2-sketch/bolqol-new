@@ -20,15 +20,9 @@ header{position:sticky;top:0;background:rgba(255,255,255,.96);padding:10px 18px;
 .headright{display:flex;gap:8px;align-items:center}
 .date{font-size:13px;color:#0a2a5e;background:#fff;border:1.5px solid #9ec8f5;padding:8px 13px;border-radius:12px;font-weight:bold;white-space:nowrap}
 .darkbtn{background:#eef6ff;border:1.5px solid #c9def7;width:38px;height:38px;border-radius:12px;cursor:pointer}
-.hero{text-align:center;min-height:270px;padding:62px 16px 48px;color:#fff;background:linear-gradient(90deg,rgba(3,16,38,.82),rgba(3,16,38,.38)),url('https://image.dnevnik.hr/media/images/1920x1080/Nov2023/62668680-opus-arena.jpg') center 48%/cover no-repeat;border-radius:0 0 28px 28px;box-shadow:0 12px 32px rgba(3,16,38,.22);text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.hero{text-align:center;padding:20px 16px 16px;color:#0a2a5e}
 .hero .live{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.42);backdrop-filter:blur(8px)}
 .hero h1 .gold{color:#facc15}
-.logo{cursor:pointer;display:flex;align-items:center;gap:9px;font-size:28px;font-weight:900;color:#0a2a5e;letter-spacing:.5px}
-.logo .qol{color:#1673e6}
-.brand-mark{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(145deg,#1673e6,#082b62);box-shadow:inset 0 2px 5px rgba(255,255,255,.35),0 4px 12px rgba(10,42,94,.25);border:2px solid #dbeafe;flex-shrink:0}
-.brand-mark svg{width:29px;height:29px;display:block}
-body.dark .logo{color:#f8fafc}
-@media(max-width:760px){.hero{min-height:225px;padding:48px 12px 36px;background-position:center}.logo{font-size:21px}.brand-mark{width:36px;height:36px}.brand-mark svg{width:25px;height:25px}}
 .hero .live{display:inline-flex;gap:8px;background:#fff;color:#1456a0;font-weight:bold;font-size:12px;padding:7px 15px;border-radius:999px;border:1px solid #c9def7}
 .hero .dot{width:8px;height:8px;border-radius:50%;background:#22c55e}
 .hero h1{font-size:34px;margin:12px 0 4px;font-weight:900}.hero h1 .gold{color:#1673e6}
@@ -122,7 +116,7 @@ body.dark::before,body.dark::after{opacity:.10}
 .share img{width:26px!important;height:26px!important}</style>
 </head>
 <body>
-<header><div class="logo" onclick="location.reload()"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><circle cx="32" cy="32" r="29" fill="#fff"/><path d="M32 15 42 22 38 34 26 34 22 22Z" fill="#102f5e"/><path d="m22 22-10-2-5 12 8 9 11-7M42 22l10-2 5 12-8 9-11-7M26 34l-4 13 10 7 10-7-4-13M22 22l-7-10 12-7 5 10M42 22l7-10-12-7-5 10" fill="none" stroke="#102f5e" stroke-width="3" stroke-linejoin="round"/></svg></span><span>BOL<span class="qol">QOL</span><sup>®</sup></span></div>
+<header><div class="logo" onclick="location.reload()">⚽ BOL<span class="qol">QOL</span><sup>®</sup></div>
 <div class="headright"><div class="date" id="todayDate">📅 Tarix yüklənir...</div><button class="darkbtn" onclick="toggleDark()">🌙</button></div></header>
 <section class="hero"><div class="live"><span class="dot"></span> SABAHIN 16 OYUNU HAZIRDIR</div><h1>QOLUNUZ <span class="gold">BOL OLSUN</span></h1></section>
 <div class="ticker"><div class="track" id="tickerItems"><span>BOLQOL statistik təhlilləri yenilənir...</span></div></div>
