@@ -691,7 +691,6 @@ window.drawMatchImage=function(card){
    days.get(d).push(p);
   });
   const wrap=document.createElement('div');
-  wrap.className='info';
   days.forEach(list=>{
    const box=document.createElement('details');
    const head=document.createElement('summary');
@@ -709,7 +708,7 @@ window.drawMatchImage=function(card){
    head.textContent='📅 '+fmtDate(new Date(list[0].kickoff))+': '+list.length+' proqnozdan '+won+'-i tutdu';
    wrap.appendChild(box);
   });
-  h.after(wrap);
+  document.getElementById('archive').prepend(wrap);
  }catch(e){console.warn('Nəticələr:',e);}
 })();
   </script>
