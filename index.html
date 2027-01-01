@@ -654,29 +654,7 @@ window.drawMatchImage=function(card){
  imgData={canvas,home,away,teams,pick};
 };
 })();
- <script>
-(async function(){
- const day=localDate(new Date(Date.now()-86400000));
- const box=document.createElement('div');
- box.className='info';
- box.textContent='Yüklənir...';
- const title=document.createElement('h2');
- title.className='mt';
- title.textContent='⚽ Dünənin nəticələri';
- document.getElementById('sportsNews').before(title,box);
- try{
-  const r=await fetch('https://bolqol.onrender.com/api/fixtures?date='+day);
-  if(!r.ok)throw new Error(r.status);
-  const done=(await r.json()).filter(m=>m.goals?.home!=null&&m.goals?.away!=null);
-  box.textContent=done.length?'':'Dünən üçün nəticə tapılmadı.';
-  done.forEach(m=>{
-   const p=document.createElement('p');
-   p.textContent=m.teams.home.name+' '+m.goals.home+' - '+m.goals.away+' '+m.teams.away.name;
-   box.appendChild(p);
-  });
- }catch(e){box.textContent='Nəticələri yükləmək mümkün olmadı.';}
-})();
-</script>
+  </script>
   <script>
 (async function(){
  const day=localDate(new Date(Date.now()-86400000));
@@ -700,5 +678,5 @@ window.drawMatchImage=function(card){
  }catch(e){box.textContent='Nəticələri yükləmək mümkün olmadı.';}
 })();
 </script>
-</script></body>
+</body>
 </html>
