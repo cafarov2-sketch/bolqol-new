@@ -678,5 +678,40 @@ window.drawMatchImage=function(card){
  }catch(e){box.textContent='Nəticələri yükləmək mümkün olmadı.';}
 })();
 </script>
+  <script>
+(async function(){
+ const h=[...document.querySelectorAll('#home h2')].find(x=>x.textContent.includes('📊'));
+ try{
+  const r=await fetch('https://bolqol.onrender.com/api/predictions/history');
+  const data=await r.json();
+  const days=new Map();
+  data.predictions.filter(p=>p.settled).forEach(p=>{
+   const d=localDate(new Date(p.kickoff));
+   if(!days.has(d))days.set(d,[]);
+   days.get(d).push(p);
+  });
+  const wrap=document.createElement('div');
+  wrap.className='info';
+  days.forEach(list=>{
+   const box=document.createElement('details');
+   const head=document.createElement('summary');
+   box.appendChild(head);
+   let won=0;
+   list.forEach(p=>{
+    const a=p.actual_home_goals,b=p.actual_away_goals;
+    const ok=p.predicted_result===(a>b?'1':a<b?'2':'X');
+    if(ok)won++;
+    const pick={'1':p.home_team+' qalib','2':p.away_team+' qalib','X':'Heç-heçə'}[p.predicted_result];
+    const row=document.createElement('p');
+    row.textContent=(ok?'✅ ':'❌ ')+p.home_team+' '+a+'-'+b+' '+p.away_team+' • '+pick;
+    box.appendChild(row);
+   });
+   head.textContent='📅 '+fmtDate(new Date(list[0].kickoff))+': '+list.length+' proqnozdan '+won+'-i tutdu';
+   wrap.appendChild(box);
+  });
+  h.after(wrap);
+ }catch(e){console.warn('Nəticələr:',e);}
+})();
+  </script>
 </body>
 </html>
