@@ -581,7 +581,9 @@ window.fetch=(u,o)=>{
 const clean=s=>String(s||'').replace(/[<>"]/g,'');
 const url=s=>/^https:\/\//i.test(s||'')?clean(s):'';
 const originalRender=window.renderFixtureCards;
+const utc=d=>/^\d{4}-\d\d-\d\d \d\d:\d\d(:\d\d)?$/.test(d||'')?d.replace(' ','T')+'Z':d;
 window.renderFixtureCards=list=>originalRender(list.map(m=>({...m,
+ fixture:{...m.fixture,date:utc(m.fixture?.date)},
  league:{...m.league,name:clean(m.league?.name),logo:url(m.league?.logo)},
  teams:{home:{...m.teams?.home,name:clean(m.teams?.home?.name),logo:url(m.teams?.home?.logo)},
         away:{...m.teams?.away,name:clean(m.teams?.away?.name),logo:url(m.teams?.away?.logo)}}})));
@@ -676,7 +678,7 @@ window.drawMatchImage=function(card){
  try{
   const r=await fetch('https://bolqol.onrender.com/api/key-fixtures?from='+ago(2)+'&to='+ago(0));
   if(!r.ok)throw new Error(r.status);
-  const done=(await r.json()).filter(m=>localDate(new Date(m.fixture.date))===ago(1)&&/^(FT|AET|PEN|FT_PEN)$/.test(m.fixture.status.short)&&m.goals.home!=null&&m.goals.away!=null);
+  const done=(await r.json()).filter(m=>localDate(new Date(/Z|[+]\d\d:/.test(m.fixture.date)?m.fixture.date:m.fixture.date.replace(' ','T')+'Z'))===ago(1)&&/^(FT|AET|PEN|FT_PEN)$/.test(m.fixture.status.short)&&m.goals.home!=null&&m.goals.away!=null);
   box.textContent=done.length?'':'Dünən üçün nəticə tapılmadı.';
   done.forEach(m=>{
    const p=document.createElement('p');
@@ -702,6 +704,8 @@ window.drawMatchImage=function(card){
   days.forEach(list=>{
    const box=document.createElement('details');
    const head=document.createElement('summary');
+   box.style.marginTop='12px';
+   head.style.cssText='cursor:pointer;font-weight:bold;color:#1456a0';
    box.appendChild(head);
    let won=0;
    list.forEach(p=>{
